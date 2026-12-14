@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMERICS = ROOT / "numerics"
-MANIFEST_HASH = "31b0f3ec49497dd07b52c316e6fef5a4b73f9fc51a3d5c897aeeb05f0536dc9f"
+MANIFEST_HASH = "d2ca515b08eaa4e731dc458b21851fb50a8f1bea0b0345a1b0b95ec8ec82a82d"
 
 
 class ReproductionTests(unittest.TestCase):

@@ -23,6 +23,8 @@ python -B ring-crosscheck.py --output gibbs-report.json
 python -B replay.py --report replay-report.json
 ```
 
+For the 20-seed sampling study, `replay.py` pools archived summaries. To draw new trials, use the [regeneration commands](#large-scans-and-sampling-records) and check the [reference environment](#sampling-across-processors) first.
+
 | Question in v0.29 | Start here | What to look for |
 |---|---|---|
 | How do the three separable stationary states in Table I give different currents at fixed marginals and resources? | [edge_checks.py](edge_checks.py), function `table_i`. Run `python -B replay.py --report replay-report.json`. | Open `table_I.rows` in the report. The pre-pulse current runs from paper level 2 to level 1 for a positive sign. The field `level2_initial_slope_in_Delta_over_hbar` gives the independently calculated level-2 slope after flipping level 1. The optimized discord proof is in SM S5. |
@@ -84,7 +86,7 @@ Extract the complete ZIP into one directory. With Python, NumPy and SciPy instal
 python -B replay.py --report replay-report.json
 ```
 
-The replay verifies the package digests and compares the outputs of the twelve original programs with fourteen archived reference records. It also reconstructs Table I and regenerates the endpoint companion. It runs offline with Python, NumPy and SciPy. The tested versions are Python 3.12.13, NumPy 2.5.4 and SciPy 1.18.1. Use these versions to reproduce the synthetic count tables. The results record model tolerances, code digests, environment and seeds. The comparison permits roundoff in continuous quantities and requires exact agreement on counts, settings and schedule structure.
+The replay verifies the package digests and compares the outputs of the twelve original programs with fourteen archived reference records. It also reconstructs Table I and regenerates the endpoint companion. It runs offline with Python, NumPy and SciPy. The results record model tolerances, code digests, environment and seeds. The comparison permits roundoff in continuous quantities and requires exact agreement on counts, settings and schedule structure.
 
 ## Two inputs at one delay
 
@@ -130,7 +132,21 @@ python -B support/regenerate.py scan new-scan-output
 python -B support/regenerate.py statistics new-seed-00 --seed 0
 ```
 
-For all twenty seeds run the statistics command separately with indices 0 through 19 and distinct destinations that do not yet exist. The two output summaries for each seed are in its records directory alongside compressed raw trials. Compare the metrics to the corresponding archived per-seed JSON. The package contains summaries and generating code; raw per-trial streams are created by the optional commands. The `checks-replayed.json`, `probe.json` and other reference files listed above are used for numerical regression of the smaller models. This release supports the specified model, scan and measurement results; numerical examples do not establish the general analytical propositions. The external-data archive has no assigned public identifier in this local release.
+For seed 0, the statistics command draws 38,116 signed-current trials and 51,236 witness trials. It writes compressed raw trials and two summaries in `new-seed-00/records/`. Compare the `conditions` arrays in `a1_j_readout-summary.json` (145 rows) and `a1_w_protocol-summary.json` (164 rows) with the corresponding files in [support/statistics/seed-00/](support/statistics/seed-00/). To regenerate all twenty seeds, run the command separately with indices 0 through 19 and a different new destination for each.
+
+### Sampling across processors
+
+**Verified environment.** Python 3.12.13, NumPy 2.5.4 and SciPy 1.18.1 reproduced all 309 seed-0 condition summaries exactly on Windows 11 (AMD Ryzen 9 9950X) and Windows Server 2022 (Intel Xeon Platinum 8573C). Both libraries used the OpenBLAS `SkylakeX` kernel. The regeneration script sets the thread count to one.
+
+A fixed seed and identical package versions can still give different samples. The CPU can affect which OpenBLAS kernel runs. Small changes in the computed probabilities can alter a multinomial draw and the random generator state used for later draws. On the same Ryzen system, the first signed-current condition (`C-MC`, `chiral+`, 708) gave 363 detections in 400 trials with `SkylakeX`, 366 with `Haswell` and 363 on returning to `SkylakeX`.
+
+The default comparison requires exact counts and uses `math.isclose` with relative tolerance `1e-9` and absolute tolerance `2e-10` for continuous statistics. In a full `Haswell` run, 34 summaries matched exactly, another 226 passed within tolerance and 49 failed, including 8 with different counts. This comparison tests repeatability for a fixed seed. It does not establish whether the sampling distributions are equivalent.
+
+The [full repository](https://github.com/ToelUl/quantum-undercurrents#regenerate-seed-0) includes a Windows probe and a checker under `tests/`. These tools are separate from the ZIP. Run the probe before regenerating on Windows and record the kernels if the check fails. The repository's `--exact` check requires equality of every field in all 309 condition summaries.
+
+## Scope of the numerical checks
+
+The `checks-replayed.json`, `probe.json` and other reference files listed above are used for numerical regression of the smaller models. This release supports the specified model, scan and measurement results. Numerical examples do not establish the general analytical propositions. The external-data archive has no assigned public identifier in this local release.
 
 For the proposed finite-range interaction in SM S2 F, 11,669 counts are independent accepted relative-position outcomes in an ideal calibrated setting. The two-sided Hoeffding interval at 95% confidence then has half-width below half the signal. This count excludes calibration, auxiliary measurements, preparation failures and loss. The effective pair-lifetime estimate assumes exponential survival using scales taken from distinct experimental settings.
 

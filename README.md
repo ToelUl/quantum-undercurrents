@@ -8,7 +8,7 @@ The Python code and tests use the [MIT License](LICENSE). Copyright (c) 2026 Qia
 
 Original documentation and licensable numerical data use [CC BY 4.0](numerics/LICENSE-DATA.md). The article, manuscript excerpts, artwork and third-party content are excluded. See the [scope and suggested credit](numerics/LICENSE-DATA.md) and [citation metadata](CITATION.cff).
 
-## Reproduce the paper
+## Replay the archived results
 
 Start in the repository root with Python **3.12.13**. In a virtual environment, install NumPy and SciPy at the versions used to generate the reference data. The replay and measurement functions then run offline.
 
@@ -18,6 +18,8 @@ python -c "from pathlib import Path; Path('results').mkdir(exist_ok=True)"
 python -B numerics/replay.py --report results/replay.json
 python -B numerics/ring-crosscheck.py --output results/gibbs.json
 ```
+
+The replay verifies 105 file digests and recomputes 14 reference records. For the large sampling study it pools the archived summaries of 1,787,040 trials across 20 seeds. It draws no new trials for that study. To test the sampling code itself, [regenerate seed 0](#regenerate-seed-0).
 
 ### From a question to the calculation
 
@@ -32,14 +34,22 @@ python -B numerics/ring-crosscheck.py --output results/gibbs.json
 | Can entanglement survive at zero block current? | SM S4 A–B, Eq. (S23), Table S10, Fig. S1 | Compare `witness` and `negativity` in [a1_common.py](numerics/support/statistics/generators/a1_common.py). The case key `table_v_low_temperature` identifies the Gibbs row of SM Table S10. |
 | How many independent measurements are needed? | SM S2 G–I, Tables S7–S9 | [regenerate.py](numerics/support/regenerate.py) runs the witness and signed-current simulations. The marginal-gap test uses independent momentum data. |
 
-The replay checks 105 file digests, recomputes 14 reference records and reaggregates the archived statistical summaries. To generate **new raw trials for seed 0** and compare all 309 condition summaries, run the following commands. The output directory `results/seed-00` must be new. The signed-current and witness protocols generate 38,116 and 51,236 synthetic trials, respectively.
+## Regenerate seed 0
+
+**Reference environment.** All 309 condition summaries matched exactly on Windows 11 (AMD Ryzen 9 9950X) and Windows Server 2022 (Intel Xeon Platinum 8573C). Both runs used Python 3.12.13, NumPy 2.5.4 and SciPy 1.18.1. Both libraries used the single-threaded OpenBLAS `SkylakeX` kernel during sampling.
+
+On Windows, first run `python -B tests/probe_seed_zero.py`. It reports the two kernels and checks 400 trials of the first signed-current condition. If it explicitly recommends `SkylakeX` after testing that kernel, set `$env:OPENBLAS_CORETYPE = 'SkylakeX'` in the same PowerShell session before regeneration. If the probe fails, record its output and check the environment before attempting an exact comparison. Never force a kernel that the CPU or operating system cannot run.
+
+Use a new output directory. The following commands draw 38,116 signed-current trials and 51,236 witness trials, then check all 309 summaries.
 
 ```shell
 python -B numerics/support/regenerate.py statistics results/seed-00 --seed 0
 python -B tests/check_seed_zero.py results/seed-00
 ```
 
-The seed check requires exact integer counts and uses the supplement's numerical tolerances for continuous statistics. It also reports how many condition summaries match exactly, including their floating-point values.
+The default check requires exact counts and uses `math.isclose` with relative tolerance `1e-9` and absolute tolerance `2e-10` for continuous statistics. For the stricter check used in CI, run `python -B tests/check_seed_zero.py results/seed-00 --exact`. It requires equality of every field in all 309 condition summaries.
+
+**Why a fixed seed can give different counts.** Different processors can select different OpenBLAS kernels. Small rounding differences in the input probabilities can change the sampled counts and subsequent random draws. On the same Ryzen system, switching to `Haswell` gave 366 detections in the first 400 trials (reference 363). In the full seed-0 run, 49 of 309 summaries failed even the default check. See the [sampling comparison](numerics/README.md#sampling-across-processors) for details.
 
 ## Use your own measurements
 
@@ -70,6 +80,6 @@ The positive orientation is `k1 -> k0 -> k2 -> k1`. In this zero-flux example tw
 
 ## Verify the checkout and standalone ZIP
 
-`python -B -m unittest discover -s tests -v` checks the supplement manifest, replay, Gibbs cross-check and both measurement imports. The seed-0 commands above exercise the longer sampling test. On Windows, `python -B tests/probe_seed_zero.py` checks the BLAS kernels. After generation, add `--exact` to `tests/check_seed_zero.py results/seed-00` to require exact agreement on every condition field. The [file manifest](numerics/manifest-sha256.json) covers the numerical files inside the supplement.
+`python -B -m unittest discover -s tests -v` checks the [supplement manifest](numerics/manifest-sha256.json), replay, Gibbs cross-check and both measurement imports. Run the separate seed-0 commands above to test fresh sampling.
 
 The standalone `Quantum-Undercurrents-numerics-v029-r5.zip` contains the 106 files in `numerics/`, including the manifest. Compare the ZIP’s SHA-256 with the separate `.sha256` file before extraction. On Windows use `Get-FileHash -Algorithm SHA256 Quantum-Undercurrents-numerics-v029-r5.zip`. On Linux use `sha256sum -c Quantum-Undercurrents-numerics-v029-r5.zip.sha256`. GitHub’s automatic source archives contain the full repository and have different checksums.

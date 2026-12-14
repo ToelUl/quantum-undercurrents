@@ -1,0 +1,105 @@
+{
+  "classes": [
+    {
+      "class": "C1 ring n=1, V symmetric (V0, V+-1=0.7)",
+      "tested": 778,
+      "protected": 778,
+      "max_protected_J": 9.3e-13,
+      "unprotected": 0,
+      "raw": "C1 ring n=1, V symmetric (V0, V+-1=0.7)        valid=  778 | invariant:   778, max J=9.3e-13 | non-invariant:     0"
+    },
+    {
+      "class": "C1b ring n=1, onsite only",
+      "tested": 780,
+      "protected": 780,
+      "max_protected_J": 1.7e-14,
+      "unprotected": 0,
+      "raw": "C1b ring n=1, onsite only                      valid=  780 | invariant:   780, max J=1.7e-14 | non-invariant:     0"
+    },
+    {
+      "class": "C2 ring n=1, V_odd (V+1=0.7, V-1=-0.3)",
+      "tested": 781,
+      "protected": 0,
+      "max_protected_J": 0.0,
+      "unprotected": 781,
+      "raw": "C2 ring n=1, V_odd (V+1=0.7, V-1=-0.3)         valid=  781 | invariant:     0, max J=0.0e+00 | non-invariant:   781, J>1e-6: 100.0%, median J=3.33e-01"
+    },
+    {
+      "class": "C3 random mirror-symmetric, flux, no transl.",
+      "tested": 4025,
+      "protected": 4025,
+      "max_protected_J": 1.5e-13,
+      "unprotected": 0,
+      "raw": "C3 random mirror-symmetric, flux, no transl.   valid= 4025 | invariant:  4025, max J=1.5e-13 | non-invariant:     0"
+    },
+    {
+      "class": "C4a generic random, complex phases",
+      "tested": 4269,
+      "protected": 0,
+      "max_protected_J": 0.0,
+      "unprotected": 4269,
+      "raw": "C4a generic random, complex phases             valid= 4269 | invariant:     0, max J=0.0e+00 | non-invariant:  4269, J>1e-6:  99.7%, median J=4.52e-02"
+    },
+    {
+      "class": "C4b generic random, real H",
+      "tested": 4080,
+      "protected": 4080,
+      "max_protected_J": 0.0,
+      "unprotected": 0,
+      "raw": "C4b generic random, real H                     valid= 4080 | invariant:  4080, max J=0.0e+00 | non-invariant:     0"
+    },
+    {
+      "class": "C5 ring n=2 [F], V symmetric",
+      "tested": 2135,
+      "protected": 2135,
+      "max_protected_J": 2.6e-13,
+      "unprotected": 0,
+      "raw": "C5 ring n=2 [F], V symmetric                   valid= 2135 | invariant:  2135, max J=2.6e-13 | non-invariant:     0"
+    },
+    {
+      "class": "C5 ring n=2 [F], V_odd",
+      "tested": 2160,
+      "protected": 0,
+      "max_protected_J": 0.0,
+      "unprotected": 2160,
+      "raw": "C5 ring n=2 [F], V_odd                         valid= 2160 | invariant:     0, max J=0.0e+00 | non-invariant:  2160, J>1e-6: 100.0%, median J=2.38e-01"
+    },
+    {
+      "class": "C5 ring n=2 [B], V symmetric",
+      "tested": 2140,
+      "protected": 2140,
+      "max_protected_J": 3.3e-12,
+      "unprotected": 0,
+      "raw": "C5 ring n=2 [B], V symmetric                   valid= 2140 | invariant:  2140, max J=3.3e-12 | non-invariant:     0"
+    },
+    {
+      "class": "C5 ring n=2 [B], V_odd",
+      "tested": 2159,
+      "protected": 0,
+      "max_protected_J": 0.0,
+      "unprotected": 2159,
+      "raw": "C5 ring n=2 [B], V_odd                         valid= 2159 | invariant:     0, max J=0.0e+00 | non-invariant:  2159, J>1e-6: 100.0%, median J=2.43e-01"
+    },
+    {
+      "class": "C5c n=2 [F] random mirror-symmetric, flux",
+      "tested": 2812,
+      "protected": 2812,
+      "max_protected_J": 8.7e-12,
+      "unprotected": 0,
+      "raw": "C5c n=2 [F] random mirror-symmetric, flux      valid= 2812 | invariant:  2812, max J=8.7e-12 | non-invariant:     0"
+    },
+    {
+      "class": "C2b ring n=1, shifted mirror V(r)=V(1-r)",
+      "tested": 927,
+      "protected": 927,
+      "max_protected_J": 2e-13,
+      "unprotected": 0,
+      "raw": "C2b ring n=1, shifted mirror V(r)=V(1-r)       valid=  927 | invariant:   927, max J=2.0e-13 | non-invariant:     0"
+    }
+  ],
+  "tested": 27046,
+  "protected": 17677,
+  "unprotected": 9369,
+  "all_protected_below_original_bound": true,
+  "bound": 2e-11
+}

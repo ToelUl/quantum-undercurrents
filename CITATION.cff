@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this version. MIT covers the software. See the README for the separate CC BY 4.0 terms for documentation and reference data."
+type: software
+title: "Quantum Undercurrents: Numerical Supplement"
+authors:
+  - family-names: Lee
+    given-names: Qian-Rui
+  - family-names: Wang
+    given-names: Daw-Wei
+version: "v0.29-r5"
+repository-code: "https://github.com/ToelUl/quantum-undercurrents"
+license: MIT

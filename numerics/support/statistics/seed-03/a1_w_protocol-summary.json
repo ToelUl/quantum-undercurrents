@@ -1,0 +1,4445 @@
+{
+  "schema": "lineA-exact-statistics/1",
+  "script": "a1_w_protocol",
+  "seed_index": "3",
+  "trial_count": 51236,
+  "trial_sha256": "765927294f0aa17a31625c3d954c34f0e1fe13b2cdf37dc792b38f5b79c63655",
+  "conditions": [
+    {
+      "part": "A-power",
+      "condition": [
+        "mix",
+        840
+      ],
+      "n": 400,
+      "sum_error": 0.07411820665303775,
+      "sum_error2": 0.1043140277461203,
+      "min_error": -0.05189588902659764,
+      "max_error": 0.046422351994542865,
+      "coverage_count": 400,
+      "detection_count": 363,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.00018529551663259438,
+      "rmse": 0.01614884111524108,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.9075,
+      "detection_95ci": [
+        0.8747566869033432,
+        0.9340340574093116
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "A-power",
+      "condition": [
+        "gibbs",
+        2060
+      ],
+      "n": 400,
+      "sum_error": 0.09532164426023865,
+      "sum_error2": 0.05091365716713365,
+      "min_error": -0.034575027114248424,
+      "max_error": 0.0280564384976299,
+      "coverage_count": 400,
+      "detection_count": 357,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.00023830411065059662,
+      "rmse": 0.011282027429404437,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.8925,
+      "detection_95ci": [
+        0.8579371760441026,
+        0.921102202346237
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "ideal",
+        "contact"
+      ],
+      "n": 1,
+      "sum_error": 4.440892098500626e-16,
+      "sum_error2": 1.9721522630525295e-31,
+      "min_error": 4.440892098500626e-16,
+      "max_error": 4.440892098500626e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": 4.440892098500626e-16,
+      "rmse": 4.440892098500626e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "ideal",
+        "broken"
+      ],
+      "n": 1,
+      "sum_error": 0.0,
+      "sum_error2": 0.0,
+      "min_error": 0.0,
+      "max_error": 0.0,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": 0.0,
+      "rmse": 0.0
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "ideal",
+        "mix"
+      ],
+      "n": 1,
+      "sum_error": 0.0,
+      "sum_error2": 0.0,
+      "min_error": 0.0,
+      "max_error": 0.0,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.0,
+      "rmse": 0.0
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "ideal",
+        "gibbs"
+      ],
+      "n": 1,
+      "sum_error": -2.220446049250313e-16,
+      "sum_error2": 4.930380657631324e-32,
+      "min_error": -2.220446049250313e-16,
+      "max_error": -2.220446049250313e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -2.220446049250313e-16,
+      "rmse": 2.220446049250313e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "ideal",
+        "U0"
+      ],
+      "n": 1,
+      "sum_error": 1.6653345369377348e-16,
+      "sum_error2": 2.7733391199176196e-32,
+      "min_error": 1.6653345369377348e-16,
+      "max_error": 1.6653345369377348e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 1.6653345369377348e-16,
+      "rmse": 1.6653345369377348e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "ideal",
+        "prod01"
+      ],
+      "n": 1,
+      "sum_error": 8.326672684688674e-17,
+      "sum_error2": 6.933347799794049e-33,
+      "min_error": 8.326672684688674e-17,
+      "max_error": 8.326672684688674e-17,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 8.326672684688674e-17,
+      "rmse": 8.326672684688674e-17
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area +5% (common)",
+        "contact"
+      ],
+      "n": 1,
+      "sum_error": -0.0040896348032120056,
+      "sum_error2": 1.6725112823642898e-05,
+      "min_error": -0.0040896348032120056,
+      "max_error": -0.0040896348032120056,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.0040896348032120056,
+      "rmse": 0.0040896348032120056
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area +5% (common)",
+        "broken"
+      ],
+      "n": 1,
+      "sum_error": -0.0044500660352677635,
+      "sum_error2": 1.980308771824375e-05,
+      "min_error": -0.0044500660352677635,
+      "max_error": -0.0044500660352677635,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.0044500660352677635,
+      "rmse": 0.0044500660352677635
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area +5% (common)",
+        "mix"
+      ],
+      "n": 1,
+      "sum_error": -0.002302607640302934,
+      "sum_error2": 5.3020019451814454e-06,
+      "min_error": -0.002302607640302934,
+      "max_error": -0.002302607640302934,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.002302607640302934,
+      "rmse": 0.002302607640302934
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area +5% (common)",
+        "gibbs"
+      ],
+      "n": 1,
+      "sum_error": -0.001385869940005835,
+      "sum_error2": 1.9206354906117764e-06,
+      "min_error": -0.001385869940005835,
+      "max_error": -0.001385869940005835,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.001385869940005835,
+      "rmse": 0.001385869940005835
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area +5% (common)",
+        "U0"
+      ],
+      "n": 1,
+      "sum_error": -0.0020519432341435384,
+      "sum_error2": 4.210471036147444e-06,
+      "min_error": -0.0020519432341435384,
+      "max_error": -0.0020519432341435384,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.0020519432341435384,
+      "rmse": 0.0020519432341435384
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area +5% (common)",
+        "prod01"
+      ],
+      "n": 1,
+      "sum_error": 5.551115123125783e-17,
+      "sum_error2": 3.0814879110195774e-33,
+      "min_error": 5.551115123125783e-17,
+      "max_error": 5.551115123125783e-17,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 5.551115123125783e-17,
+      "rmse": 5.551115123125783e-17
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area 5% rms (random)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -2.2899039502954657,
+      "sum_error2": 0.016902835474470936,
+      "min_error": -0.02045900489200725,
+      "max_error": 9.519926609546925e-05,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.005724759875738664,
+      "rmse": 0.006500545260682163
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area 5% rms (random)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -2.208480757982809,
+      "sum_error2": 0.015392300376964601,
+      "min_error": -0.019457121870126493,
+      "max_error": -0.0007719158978278795,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.005521201894957023,
+      "rmse": 0.006203285495800713
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area 5% rms (random)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -1.1448654280725514,
+      "sum_error2": 0.006493904755641844,
+      "min_error": -0.016647026585520253,
+      "max_error": 0.00228794043810826,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.0028621635701813787,
+      "rmse": 0.004029238375810571
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area 5% rms (random)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -0.6582577906758478,
+      "sum_error2": 0.003269405064482993,
+      "min_error": -0.011440830821568104,
+      "max_error": 0.005737583867671425,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.0016456444766896193,
+      "rmse": 0.0028589355818569055
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area 5% rms (random)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -0.8209842519601784,
+      "sum_error2": 0.002011859565925866,
+      "min_error": -0.005635260462397651,
+      "max_error": -0.0004538683445138858,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.002052460629900446,
+      "rmse": 0.0022426878772612707
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "pulse area 5% rms (random)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -0.13229235300503714,
+      "sum_error2": 0.0011682163223372477,
+      "min_error": -0.013621482363851134,
+      "max_error": 0.002929214690867099,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.00033073088251259284,
+      "rmse": 0.0017089589830780372
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase offset 0.2/-0.1 rad (common)",
+        "contact"
+      ],
+      "n": 1,
+      "sum_error": 5.551115123125783e-16,
+      "sum_error2": 3.0814879110195774e-31,
+      "min_error": 5.551115123125783e-16,
+      "max_error": 5.551115123125783e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": 5.551115123125783e-16,
+      "rmse": 5.551115123125783e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase offset 0.2/-0.1 rad (common)",
+        "broken"
+      ],
+      "n": 1,
+      "sum_error": 1.1102230246251565e-16,
+      "sum_error2": 1.232595164407831e-32,
+      "min_error": 1.1102230246251565e-16,
+      "max_error": 1.1102230246251565e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": 1.1102230246251565e-16,
+      "rmse": 1.1102230246251565e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase offset 0.2/-0.1 rad (common)",
+        "mix"
+      ],
+      "n": 1,
+      "sum_error": 1.6653345369377348e-16,
+      "sum_error2": 2.7733391199176196e-32,
+      "min_error": 1.6653345369377348e-16,
+      "max_error": 1.6653345369377348e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 1.6653345369377348e-16,
+      "rmse": 1.6653345369377348e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase offset 0.2/-0.1 rad (common)",
+        "gibbs"
+      ],
+      "n": 1,
+      "sum_error": -5.551115123125783e-17,
+      "sum_error2": 3.0814879110195774e-33,
+      "min_error": -5.551115123125783e-17,
+      "max_error": -5.551115123125783e-17,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -5.551115123125783e-17,
+      "rmse": 5.551115123125783e-17
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase offset 0.2/-0.1 rad (common)",
+        "U0"
+      ],
+      "n": 1,
+      "sum_error": 2.220446049250313e-16,
+      "sum_error2": 4.930380657631324e-32,
+      "min_error": 2.220446049250313e-16,
+      "max_error": 2.220446049250313e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 2.220446049250313e-16,
+      "rmse": 2.220446049250313e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase offset 0.2/-0.1 rad (common)",
+        "prod01"
+      ],
+      "n": 1,
+      "sum_error": 1.6653345369377348e-16,
+      "sum_error2": 2.7733391199176196e-32,
+      "min_error": 1.6653345369377348e-16,
+      "max_error": 1.6653345369377348e-16,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 1.6653345369377348e-16,
+      "rmse": 1.6653345369377348e-16
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase 0.1 rad rms (random)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -3.534970178815284,
+      "sum_error2": 0.45982668185105147,
+      "min_error": -0.11554399239243951,
+      "max_error": 0.08013361332891245,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.00883742544703821,
+      "rmse": 0.03390526072201228
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase 0.1 rad rms (random)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -1.9460427989143718,
+      "sum_error2": 0.3928887605232883,
+      "min_error": -0.0945341482912826,
+      "max_error": 0.08498270654024931,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.004865106997285929,
+      "rmse": 0.03134041960963862
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase 0.1 rad rms (random)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -0.9803823470268538,
+      "sum_error2": 0.006443741665628668,
+      "min_error": -0.01173934121014586,
+      "max_error": 0.010783310673267987,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.0024509558675671343,
+      "rmse": 0.004013645993865387
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase 0.1 rad rms (random)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -0.6285526177460428,
+      "sum_error2": 0.0028843855544799235,
+      "min_error": -0.010581664887125752,
+      "max_error": 0.0059069787667277995,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.001571381544365107,
+      "rmse": 0.0026853237954108642
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase 0.1 rad rms (random)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.1748935444504438,
+      "sum_error2": 0.09997870495954668,
+      "min_error": -0.04798303885469374,
+      "max_error": 0.04275104256829432,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.0004372338611261095,
+      "rmse": 0.015809704690438298
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "phase 0.1 rad rms (random)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -0.055119358873748164,
+      "sum_error2": 0.0076151946275403596,
+      "min_error": -0.016530498446509334,
+      "max_error": 0.0256926287001516,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.00013779839718437042,
+      "rmse": 0.004363254126091088
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "misassignment r = 3%",
+        "contact"
+      ],
+      "n": 1,
+      "sum_error": -0.10651809455152494,
+      "sum_error2": 0.011346104466887608,
+      "min_error": -0.10651809455152494,
+      "max_error": -0.10651809455152494,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.10651809455152494,
+      "rmse": 0.10651809455152494
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "misassignment r = 3%",
+        "broken"
+      ],
+      "n": 1,
+      "sum_error": -0.1064242873511767,
+      "sum_error2": 0.01132612893820583,
+      "min_error": -0.1064242873511767,
+      "max_error": -0.1064242873511767,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.1064242873511767,
+      "rmse": 0.1064242873511767
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "misassignment r = 3%",
+        "mix"
+      ],
+      "n": 1,
+      "sum_error": -0.06606202490078467,
+      "sum_error2": 0.004364191133991893,
+      "min_error": -0.06606202490078467,
+      "max_error": -0.06606202490078467,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.06606202490078467,
+      "rmse": 0.06606202490078467
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "misassignment r = 3%",
+        "gibbs"
+      ],
+      "n": 1,
+      "sum_error": -0.05282680405577328,
+      "sum_error2": 0.002790671226747064,
+      "min_error": -0.05282680405577328,
+      "max_error": -0.05282680405577328,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.05282680405577328,
+      "rmse": 0.05282680405577328
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "misassignment r = 3%",
+        "U0"
+      ],
+      "n": 1,
+      "sum_error": -0.029324999999999823,
+      "sum_error2": 0.0008599556249999896,
+      "min_error": -0.029324999999999823,
+      "max_error": -0.029324999999999823,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.029324999999999823,
+      "rmse": 0.029324999999999823
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "misassignment r = 3%",
+        "prod01"
+      ],
+      "n": 1,
+      "sum_error": -0.029324999999999934,
+      "sum_error2": 0.0008599556249999961,
+      "min_error": -0.029324999999999934,
+      "max_error": -0.029324999999999934,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.029324999999999934,
+      "rmse": 0.029324999999999934
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "atom loss 5%",
+        "contact"
+      ],
+      "n": 1,
+      "sum_error": -0.1343007441747509,
+      "sum_error2": 0.01803668988589189,
+      "min_error": -0.1343007441747509,
+      "max_error": -0.1343007441747509,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.1343007441747509,
+      "rmse": 0.1343007441747509
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "atom loss 5%",
+        "broken"
+      ],
+      "n": 1,
+      "sum_error": -0.1341967805256008,
+      "sum_error2": 0.01800877590343627,
+      "min_error": -0.1341967805256008,
+      "max_error": -0.1341967805256008,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.1341967805256008,
+      "rmse": 0.1341967805256008
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "atom loss 5%",
+        "mix"
+      ],
+      "n": 1,
+      "sum_error": -0.08946452035040059,
+      "sum_error2": 0.008003900401527242,
+      "min_error": -0.08946452035040059,
+      "max_error": -0.08946452035040059,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.08946452035040059,
+      "rmse": 0.08946452035040059
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "atom loss 5%",
+        "gibbs"
+      ],
+      "n": 1,
+      "sum_error": -0.07479633015558856,
+      "sum_error2": 0.005594491004743807,
+      "min_error": -0.07479633015558856,
+      "max_error": -0.07479633015558856,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.07479633015558856,
+      "rmse": 0.07479633015558856
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "atom loss 5%",
+        "U0"
+      ],
+      "n": 1,
+      "sum_error": -0.04874999999999985,
+      "sum_error2": 0.0023765624999999855,
+      "min_error": -0.04874999999999985,
+      "max_error": -0.04874999999999985,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.04874999999999985,
+      "rmse": 0.04874999999999985
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "atom loss 5%",
+        "prod01"
+      ],
+      "n": 1,
+      "sum_error": -0.048749999999999905,
+      "sum_error2": 0.0023765624999999907,
+      "min_error": -0.048749999999999905,
+      "max_error": -0.048749999999999905,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.048749999999999905,
+      "rmse": 0.048749999999999905
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "residual interaction kappa=0.2",
+        "contact"
+      ],
+      "n": 1,
+      "sum_error": -0.0024495741767168733,
+      "sum_error2": 6.000413647238148e-06,
+      "min_error": -0.0024495741767168733,
+      "max_error": -0.0024495741767168733,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.0024495741767168733,
+      "rmse": 0.0024495741767168733
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "residual interaction kappa=0.2",
+        "broken"
+      ],
+      "n": 1,
+      "sum_error": -0.002459067259627634,
+      "sum_error2": 6.047011787372563e-06,
+      "min_error": -0.002459067259627634,
+      "max_error": -0.002459067259627634,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.002459067259627634,
+      "rmse": 0.002459067259627634
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "residual interaction kappa=0.2",
+        "mix"
+      ],
+      "n": 1,
+      "sum_error": 0.0007711432260680273,
+      "sum_error2": 5.946618751106047e-07,
+      "min_error": 0.0007711432260680273,
+      "max_error": 0.0007711432260680273,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.0007711432260680273,
+      "rmse": 0.0007711432260680273
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "residual interaction kappa=0.2",
+        "gibbs"
+      ],
+      "n": 1,
+      "sum_error": 0.0009632099070549516,
+      "sum_error2": 9.277733250488084e-07,
+      "min_error": 0.0009632099070549516,
+      "max_error": 0.0009632099070549516,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.0009632099070549516,
+      "rmse": 0.0009632099070549516
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "residual interaction kappa=0.2",
+        "U0"
+      ],
+      "n": 1,
+      "sum_error": -0.003818716490338825,
+      "sum_error2": 1.4582595633585672e-05,
+      "min_error": -0.003818716490338825,
+      "max_error": -0.003818716490338825,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.003818716490338825,
+      "rmse": 0.003818716490338825
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "residual interaction kappa=0.2",
+        "prod01"
+      ],
+      "n": 1,
+      "sum_error": -0.023556389641527925,
+      "sum_error2": 0.0005549034929434841,
+      "min_error": -0.023556389641527925,
+      "max_error": -0.023556389641527925,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.023556389641527925,
+      "rmse": 0.023556389641527925
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "combined*",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -36.45984754389549,
+      "sum_error2": 3.4049482817525347,
+      "min_error": -0.1294451256969833,
+      "max_error": -0.04271974543368717,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.09114961885973873,
+      "rmse": 0.09226250974464838
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "combined*",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -36.827282314658696,
+      "sum_error2": 3.4852110435499926,
+      "min_error": -0.15466894026694733,
+      "max_error": -0.04826648655611676,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.09206820578664673,
+      "rmse": 0.09334359972100381
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "combined*",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -23.56085454019469,
+      "sum_error2": 1.3883486082055252,
+      "min_error": -0.0641400772419598,
+      "max_error": -0.05572109719654311,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.058902136350486724,
+      "rmse": 0.05891410290001718
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "combined*",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -19.282120181504357,
+      "sum_error2": 0.9299078297389336,
+      "min_error": -0.05196724891446336,
+      "max_error": -0.045585349414868526,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.048205300453760896,
+      "rmse": 0.04821586434304931
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "combined*",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -12.343520888141489,
+      "sum_error2": 0.4023945986642358,
+      "min_error": -0.05143596164710579,
+      "max_error": -0.008403642214891316,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.030858802220353723,
+      "rmse": 0.03171729018470193
+    },
+    {
+      "part": "B-systematic",
+      "condition": [
+        "combined*",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -14.095662044846316,
+      "sum_error2": 0.4974714731649225,
+      "min_error": -0.039271698030866026,
+      "max_error": -0.027388793192220928,
+      "coverage_count": 0,
+      "detection_count": 0,
+      "has_interval": false,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.03523915511211579,
+      "rmse": 0.035265828827808744
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "ideal",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -0.23008706918284116,
+      "sum_error2": 0.1356706466466834,
+      "min_error": -0.07223512957201006,
+      "max_error": 0.048913769323629785,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.000575217672957103,
+      "rmse": 0.018416748263922936,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "ideal",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": 0.11576808317396403,
+      "sum_error2": 0.1342530072858198,
+      "min_error": -0.04428551470376796,
+      "max_error": 0.062037052458404074,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": 0.0002894202079349101,
+      "rmse": 0.018320276150062518,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "ideal",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -0.0038581479401728624,
+      "sum_error2": 0.19366641840061838,
+      "min_error": -0.0710158569755881,
+      "max_error": 0.06840910688960233,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -9.645369850432156e-06,
+      "rmse": 0.022003773449150624,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "ideal",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 1.1507953739084458,
+      "sum_error2": 0.21935238366273674,
+      "min_error": -0.058042159181914355,
+      "max_error": 0.06800760611113765,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.0028769884347711145,
+      "rmse": 0.02341753529210198,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "ideal",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.3765212327254616,
+      "sum_error2": 0.15770363829748638,
+      "min_error": -0.05273799388691813,
+      "max_error": 0.07307753394478073,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.000941303081813654,
+      "rmse": 0.01985595869616262,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "ideal",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 7.8944331103429235,
+      "sum_error2": 0.28587107431810116,
+      "min_error": -0.040550196281708084,
+      "max_error": 0.06989698359119234,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.019736082775857307,
+      "rmse": 0.02673345630095841,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area +5% (common)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -1.6287431224299547,
+      "sum_error2": 0.15235700028706878,
+      "min_error": -0.06034682110170053,
+      "max_error": 0.04843183023677711,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.004071857806074886,
+      "rmse": 0.01951646742414395,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area +5% (common)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -1.395289071940097,
+      "sum_error2": 0.14468319782475683,
+      "min_error": -0.04747358625400355,
+      "max_error": 0.044219984559869974,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.0034882226798502425,
+      "rmse": 0.019018622309775544,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area +5% (common)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": 0.4571652251778361,
+      "sum_error2": 0.16505157538952514,
+      "min_error": -0.049301341218122796,
+      "max_error": 0.06389982351253998,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.0011429130629445903,
+      "rmse": 0.02031327000937596,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area +5% (common)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 0.09712767284590207,
+      "sum_error2": 0.1812633211271502,
+      "min_error": -0.06829806154650042,
+      "max_error": 0.05422716602818367,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.00024281918211475518,
+      "rmse": 0.021287515186556544,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area +5% (common)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.4623965817125507,
+      "sum_error2": 0.14588633879907406,
+      "min_error": -0.06805800542629037,
+      "max_error": 0.05446991139002394,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.0011559914542813767,
+      "rmse": 0.019097535102669275,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area +5% (common)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 7.557697827602995,
+      "sum_error2": 0.260270470620188,
+      "min_error": -0.030497095552547038,
+      "max_error": 0.08217663673061387,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.018894244569007488,
+      "rmse": 0.0255083550341936,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area 5% rms (random)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -2.4281400279381224,
+      "sum_error2": 0.14363879469556667,
+      "min_error": -0.06484947173991351,
+      "max_error": 0.04079914017289299,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.006070350069845306,
+      "rmse": 0.018949854530811487,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area 5% rms (random)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -2.4105905453801686,
+      "sum_error2": 0.16549417922947673,
+      "min_error": -0.05881717544139531,
+      "max_error": 0.060770313442635726,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.006026476363450422,
+      "rmse": 0.0203404879015645,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area 5% rms (random)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -0.399770771255391,
+      "sum_error2": 0.17602510854788525,
+      "min_error": -0.059495924170869297,
+      "max_error": 0.06517117823282015,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.0009994269281384776,
+      "rmse": 0.02097767316385955,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area 5% rms (random)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -0.06741774638566761,
+      "sum_error2": 0.20065627571955014,
+      "min_error": -0.07822432397480295,
+      "max_error": 0.06868240739951148,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.00016854436596416903,
+      "rmse": 0.022397336656372235,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area 5% rms (random)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.09947220612224311,
+      "sum_error2": 0.1847822283933961,
+      "min_error": -0.08355433224230618,
+      "max_error": 0.07934686076897118,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.0002486805153056078,
+      "rmse": 0.021493151722897463,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "pulse area 5% rms (random)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 7.711331154582298,
+      "sum_error2": 0.276866611847079,
+      "min_error": -0.0305572752015682,
+      "max_error": 0.08332674676294016,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.019278327886455743,
+      "rmse": 0.026309057938620636,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase offset 0.2/-0.1 rad (common)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -0.06373920413403511,
+      "sum_error2": 0.13686979999577117,
+      "min_error": -0.05972584381732593,
+      "max_error": 0.05208472161218414,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.00015934801033508779,
+      "rmse": 0.018497959346625993,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase offset 0.2/-0.1 rad (common)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -0.2332585874679468,
+      "sum_error2": 0.1289537906123452,
+      "min_error": -0.04636028661546365,
+      "max_error": 0.04101647037151912,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.000583146468669867,
+      "rmse": 0.01795506826862162,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase offset 0.2/-0.1 rad (common)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": 0.9735733084924938,
+      "sum_error2": 0.19408684577697835,
+      "min_error": -0.07078629270512682,
+      "max_error": 0.05836749750370318,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.0024339332712312346,
+      "rmse": 0.022027644323496007,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase offset 0.2/-0.1 rad (common)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 1.006696760581054,
+      "sum_error2": 0.19456402180988222,
+      "min_error": -0.07003592534621367,
+      "max_error": 0.06212383695292223,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.002516741901452635,
+      "rmse": 0.022054705949631374,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase offset 0.2/-0.1 rad (common)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.4763816970163918,
+      "sum_error2": 0.16702260006044564,
+      "min_error": -0.0590114183080277,
+      "max_error": 0.0727223095095127,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.0011909542425409796,
+      "rmse": 0.020434199278442845,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase offset 0.2/-0.1 rad (common)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 8.417873069781056,
+      "sum_error2": 0.3070388772994578,
+      "min_error": -0.03146935912494203,
+      "max_error": 0.07603075897801626,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.021044682674452638,
+      "rmse": 0.027705544449597892,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase 0.1 rad rms (random)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -0.8494157371749302,
+      "sum_error2": 0.559755105794277,
+      "min_error": -0.1348823177135643,
+      "max_error": 0.11487517804371183,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.0021235393429373255,
+      "rmse": 0.037408391631901156,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase 0.1 rad rms (random)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -2.218746949025677,
+      "sum_error2": 0.6134181630714057,
+      "min_error": -0.11747753154808949,
+      "max_error": 0.09595783711917272,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.005546867372564193,
+      "rmse": 0.0391605082663455,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase 0.1 rad rms (random)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -0.18079561961536644,
+      "sum_error2": 0.1701338630302392,
+      "min_error": -0.07025534171802383,
+      "max_error": 0.08154587314987227,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.0004519890490384161,
+      "rmse": 0.020623643169323844,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase 0.1 rad rms (random)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 0.3279630401948369,
+      "sum_error2": 0.1869786178555095,
+      "min_error": -0.06877878929166922,
+      "max_error": 0.05971146469205346,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.0008199076004870923,
+      "rmse": 0.021620512127116086,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase 0.1 rad rms (random)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.7409370657976395,
+      "sum_error2": 0.25659529145726445,
+      "min_error": -0.06717765054078761,
+      "max_error": 0.08425724377602789,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.0018523426644940987,
+      "rmse": 0.025327617903055176,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "phase 0.1 rad rms (random)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 8.240810168908004,
+      "sum_error2": 0.2934036938403446,
+      "min_error": -0.03602835862282505,
+      "max_error": 0.07113302696502366,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.02060202542227001,
+      "rmse": 0.027083375613111107,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "misassignment r = 3%",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -41.57829716891785,
+      "sum_error2": 4.469653959316974,
+      "min_error": -0.16712676303706786,
+      "max_error": -0.05630133099300738,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.10394574292229462,
+      "rmse": 0.10570778068946692,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "misassignment r = 3%",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -42.158482839796136,
+      "sum_error2": 4.592329532314502,
+      "min_error": -0.15821692968064183,
+      "max_error": -0.044850480153775796,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.10539620709949034,
+      "rmse": 0.10714860629418498,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "misassignment r = 3%",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -25.393428152041142,
+      "sum_error2": 1.8143592032507907,
+      "min_error": -0.12781654137477494,
+      "max_error": 0.001532862449774186,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.06348357038010286,
+      "rmse": 0.06734907577782323,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "misassignment r = 3%",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -20.83682186689964,
+      "sum_error2": 1.3182839996916993,
+      "min_error": -0.12153224512799807,
+      "max_error": 0.016862271185763833,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.0520920546672491,
+      "rmse": 0.057408274658181886,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "misassignment r = 3%",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -11.374245075470805,
+      "sum_error2": 0.47007278325763285,
+      "min_error": -0.08075686940916565,
+      "max_error": 0.03567437971987919,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.028435612688677014,
+      "rmse": 0.034280927031573726,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "misassignment r = 3%",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -3.387846789440137,
+      "sum_error2": 0.16140519427818145,
+      "min_error": -0.06814441812068592,
+      "max_error": 0.049996473763582294,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.008469616973600342,
+      "rmse": 0.020087632655329337,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "atom loss 5%",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -53.24229417061292,
+      "sum_error2": 7.225099039351566,
+      "min_error": -0.20201970303298122,
+      "max_error": -0.07270600122053184,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.1331057354265323,
+      "rmse": 0.1343977217008492,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "atom loss 5%",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -53.16392929616485,
+      "sum_error2": 7.212016389712595,
+      "min_error": -0.1941410798630402,
+      "max_error": -0.0755048371673761,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.13290982324041212,
+      "rmse": 0.1342759880778447,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "atom loss 5%",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -34.67763251690342,
+      "sum_error2": 3.184600533656089,
+      "min_error": -0.16153797734345215,
+      "max_error": -0.023867969192297223,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.08669408129225856,
+      "rmse": 0.08922724546986881,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "atom loss 5%",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -29.053213419834712,
+      "sum_error2": 2.3248209122048853,
+      "min_error": -0.14165731303205942,
+      "max_error": -0.006843984702669281,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.07263303354958678,
+      "rmse": 0.07623681709326678,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "atom loss 5%",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -19.079228858741924,
+      "sum_error2": 1.0590640575605044,
+      "min_error": -0.09449705313011492,
+      "max_error": 0.007798236897288147,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.047698072146854814,
+      "rmse": 0.05145541899451661,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "atom loss 5%",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -11.437206467210613,
+      "sum_error2": 0.445729450625769,
+      "min_error": -0.08466031682521563,
+      "max_error": 0.02539062230451894,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.028593016168026533,
+      "rmse": 0.033381486284532365,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "residual interaction kappa=0.2",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -0.5845111696207343,
+      "sum_error2": 0.13287112875533952,
+      "min_error": -0.06347898664664764,
+      "max_error": 0.04403414758857427,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.001461277924051836,
+      "rmse": 0.0182257461270684,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "residual interaction kappa=0.2",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -1.7074776902922157,
+      "sum_error2": 0.15596464831704918,
+      "min_error": -0.06474041328031199,
+      "max_error": 0.06073719567369473,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.004268694225730539,
+      "rmse": 0.0197461799037845,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "residual interaction kappa=0.2",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": 0.8529050472941658,
+      "sum_error2": 0.19283748556255748,
+      "min_error": -0.056021120673656166,
+      "max_error": 0.06895864926111966,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.0021322626182354145,
+      "rmse": 0.02195663257210435,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "residual interaction kappa=0.2",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 1.2871457570481057,
+      "sum_error2": 0.1952451393149097,
+      "min_error": -0.06607168481473008,
+      "max_error": 0.06197483405302451,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.0032178643926202644,
+      "rmse": 0.022093276087698586,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "residual interaction kappa=0.2",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -0.6932767602338199,
+      "sum_error2": 0.14692307715106928,
+      "min_error": -0.07859476306381907,
+      "max_error": 0.05885100520055658,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.0017331919005845497,
+      "rmse": 0.019165273096871674,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "residual interaction kappa=0.2",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -1.0501251877384905,
+      "sum_error2": 0.10365763393686056,
+      "min_error": -0.041995161281953325,
+      "max_error": 0.060062747088889645,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.0026253129693462264,
+      "rmse": 0.016097952815254224,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "combined*",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -37.102119416634494,
+      "sum_error2": 3.696506814045002,
+      "min_error": -0.16345048901615256,
+      "max_error": -0.02921025976429692,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.09275529854158623,
+      "rmse": 0.0961315090649913,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "combined*",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -36.5486489809455,
+      "sum_error2": 3.551971589573451,
+      "min_error": -0.15295885250919905,
+      "max_error": -0.02510038911866397,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.09137162245236376,
+      "rmse": 0.09423337505328792,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "combined*",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -23.334996676906748,
+      "sum_error2": 1.5329432955765787,
+      "min_error": -0.12194975231923555,
+      "max_error": 0.007706577819159455,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.05833749169226687,
+      "rmse": 0.061906043638254304,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "combined*",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -18.17094090680058,
+      "sum_error2": 1.0090411112556184,
+      "min_error": -0.09949387605348259,
+      "max_error": 0.015008579591681892,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.04542735226700145,
+      "rmse": 0.05022551919232937,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "combined*",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -11.797855442275347,
+      "sum_error2": 0.5119064771575681,
+      "min_error": -0.08040825446480221,
+      "max_error": 0.027874617700155757,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.029494638605688368,
+      "rmse": 0.03577381993712609,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        500,
+        "combined*",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -6.206620487935234,
+      "sum_error2": 0.23344511770763152,
+      "min_error": -0.07229780815936032,
+      "max_error": 0.03645992111530083,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.015516551219838083,
+      "rmse": 0.024158079275246176,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "ideal",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": 0.45366574322992825,
+      "sum_error2": 0.03264247113678562,
+      "min_error": -0.02179338503768824,
+      "max_error": 0.02703365110023248,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": 0.0011341643580748207,
+      "rmse": 0.009033613775337313,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "ideal",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -0.2630821342158295,
+      "sum_error2": 0.03256767302498569,
+      "min_error": -0.0254034215494211,
+      "max_error": 0.02766435330464201,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.0006577053355395737,
+      "rmse": 0.009023257868556359,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "ideal",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": 0.40602235337392717,
+      "sum_error2": 0.04381027967741746,
+      "min_error": -0.029427347676188542,
+      "max_error": 0.027454065643003567,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.0010150558834348179,
+      "rmse": 0.010465452651153874,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "ideal",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 0.35909859655703413,
+      "sum_error2": 0.04750720012062511,
+      "min_error": -0.031184207935715358,
+      "max_error": 0.034821115735559516,
+      "coverage_count": 400,
+      "detection_count": 339,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.0008977464913925853,
+      "rmse": 0.010898073238034454,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.8475,
+      "detection_95ci": [
+        0.8084608648788435,
+        0.8812977676909731
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "ideal",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.4910478595997987,
+      "sum_error2": 0.03817430599305867,
+      "min_error": -0.024431042099734623,
+      "max_error": 0.03733255219858134,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.0012276196489994966,
+      "rmse": 0.009769123040613557,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "ideal",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 3.9623167068026452,
+      "sum_error2": 0.06966041464706163,
+      "min_error": -0.012565309333882557,
+      "max_error": 0.035532886403302766,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.009905791767006613,
+      "rmse": 0.013196629744660342,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area +5% (common)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -1.6623816902383424,
+      "sum_error2": 0.04016888010556755,
+      "min_error": -0.0265865322845118,
+      "max_error": 0.02796523255056249,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.004155954225595856,
+      "rmse": 0.010021087778475891,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area +5% (common)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -1.58853345272325,
+      "sum_error2": 0.03820302046487541,
+      "min_error": -0.02753161327987641,
+      "max_error": 0.020373691866760635,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.0039713336318081245,
+      "rmse": 0.009772796486277022,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area +5% (common)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -1.107193190243768,
+      "sum_error2": 0.051479422020901264,
+      "min_error": -0.03260342438472108,
+      "max_error": 0.028073533798193273,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.00276798297560942,
+      "rmse": 0.011344538556162307,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area +5% (common)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -0.6495708523015917,
+      "sum_error2": 0.04780041137784323,
+      "min_error": -0.034841864141317236,
+      "max_error": 0.034261929754528464,
+      "coverage_count": 400,
+      "detection_count": 314,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.0016239271307539793,
+      "rmse": 0.010931652594397979,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.785,
+      "detection_95ci": [
+        0.7414517139179753,
+        0.8242726847695605
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area +5% (common)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -0.9449387438645042,
+      "sum_error2": 0.04345835328931864,
+      "min_error": -0.03613084545611417,
+      "max_error": 0.025200893196481444,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.0023623468596612606,
+      "rmse": 0.010423333594551054,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area +5% (common)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 3.4153208669315163,
+      "sum_error2": 0.06519036355293438,
+      "min_error": -0.023224738288067037,
+      "max_error": 0.032091213820422515,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.00853830216732879,
+      "rmse": 0.012766201818956801,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area 5% rms (random)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -2.2627376826463212,
+      "sum_error2": 0.0526427116002154,
+      "min_error": -0.033445270295982765,
+      "max_error": 0.020467619186274155,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.005656844206615803,
+      "rmse": 0.011471999782101571,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area 5% rms (random)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -2.0530985346821486,
+      "sum_error2": 0.04935257039950744,
+      "min_error": -0.03591732711613427,
+      "max_error": 0.023771851179369974,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.005132746336705372,
+      "rmse": 0.011107719207774772,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area 5% rms (random)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -0.7650455591801588,
+      "sum_error2": 0.05349685165260149,
+      "min_error": -0.03679195480253672,
+      "max_error": 0.03063304277384926,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.001912613897950397,
+      "rmse": 0.011564693213894769,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area 5% rms (random)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -0.14992719936735838,
+      "sum_error2": 0.05533414390851979,
+      "min_error": -0.040166952346023244,
+      "max_error": 0.030537247721141192,
+      "coverage_count": 400,
+      "detection_count": 322,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.0003748179984183959,
+      "rmse": 0.011761605322884266,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.805,
+      "detection_95ci": [
+        0.7627212070568138,
+        0.8426967480764742
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area 5% rms (random)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -0.4950188229683302,
+      "sum_error2": 0.04375727859928934,
+      "min_error": -0.03251129632507638,
+      "max_error": 0.027148594239933932,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.0012375470574208256,
+      "rmse": 0.010459120254506273,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "pulse area 5% rms (random)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 3.5937743138418554,
+      "sum_error2": 0.06239630789416364,
+      "min_error": -0.013293153622131598,
+      "max_error": 0.036694098979632994,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.008984435784604639,
+      "rmse": 0.012489626485023846,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase offset 0.2/-0.1 rad (common)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": 0.13622035732094295,
+      "sum_error2": 0.03282992573973535,
+      "min_error": -0.025416533880417758,
+      "max_error": 0.02670457733966969,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": 0.0003405508933023574,
+      "rmse": 0.009059515127717287,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase offset 0.2/-0.1 rad (common)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": 0.3259932187895004,
+      "sum_error2": 0.03189326553472743,
+      "min_error": -0.029813782597482352,
+      "max_error": 0.02523737163254902,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": 0.000814983046973751,
+      "rmse": 0.008929342855821955,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase offset 0.2/-0.1 rad (common)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": 0.13123795058740945,
+      "sum_error2": 0.042314054406977025,
+      "min_error": -0.026698420877332818,
+      "max_error": 0.03132855114101807,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.0003280948764685236,
+      "rmse": 0.010285190130349686,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase offset 0.2/-0.1 rad (common)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 0.015750051051067193,
+      "sum_error2": 0.052625891751880385,
+      "min_error": -0.035611545931021005,
+      "max_error": 0.03911118627375498,
+      "coverage_count": 400,
+      "detection_count": 319,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 3.9375127627667984e-05,
+      "rmse": 0.011470166929025093,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.7975,
+      "detection_95ci": [
+        0.7547278713800812,
+        0.8358052274395471
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase offset 0.2/-0.1 rad (common)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.5026432669406669,
+      "sum_error2": 0.040474813041691114,
+      "min_error": -0.03375012762058288,
+      "max_error": 0.03140468235204963,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.0012566081673516672,
+      "rmse": 0.010059176537084324,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase offset 0.2/-0.1 rad (common)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 4.058484285433753,
+      "sum_error2": 0.07904172814343446,
+      "min_error": -0.015379363069474739,
+      "max_error": 0.03665678420352081,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.010146210713584382,
+      "rmse": 0.014057180384365356,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase 0.1 rad rms (random)",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -2.606949416405558,
+      "sum_error2": 0.49091078068731986,
+      "min_error": -0.08505815778861825,
+      "max_error": 0.09564095989267785,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.006517373541013896,
+      "rmse": 0.035032512780534306,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase 0.1 rad rms (random)",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -2.027809104209469,
+      "sum_error2": 0.37296645837896697,
+      "min_error": -0.08815018638999772,
+      "max_error": 0.06741885072993725,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.005069522760523673,
+      "rmse": 0.030535489941172018,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase 0.1 rad rms (random)",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -1.166334224750537,
+      "sum_error2": 0.05848568319582836,
+      "min_error": -0.045685230394257315,
+      "max_error": 0.029194968343543737,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.0029158355618763426,
+      "rmse": 0.012091906714392519,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase 0.1 rad rms (random)",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -0.17597113383172985,
+      "sum_error2": 0.05203101217964769,
+      "min_error": -0.031077263331154903,
+      "max_error": 0.03424489845952333,
+      "coverage_count": 400,
+      "detection_count": 320,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.00043992783457932465,
+      "rmse": 0.011405153679329323,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.8,
+      "detection_95ci": [
+        0.7573899502566424,
+        0.8381047995504862
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase 0.1 rad rms (random)",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": 0.12383606045971429,
+      "sum_error2": 0.13271771215822184,
+      "min_error": -0.06235754526370746,
+      "max_error": 0.05118084672771017,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": 0.00030959015114928574,
+      "rmse": 0.018215221118491935,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "phase 0.1 rad rms (random)",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": 4.092507339922983,
+      "sum_error2": 0.07844315135885693,
+      "min_error": -0.015327300352300621,
+      "max_error": 0.04109082015069487,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": 0.010231268349807459,
+      "rmse": 0.014003852269898535,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "misassignment r = 3%",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -42.44634010548608,
+      "sum_error2": 4.542998935434797,
+      "min_error": -0.13297809296775376,
+      "max_error": -0.07367160203832368,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.1061158502637152,
+      "rmse": 0.10657155970795863,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "misassignment r = 3%",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -42.62133186081343,
+      "sum_error2": 4.578322457952976,
+      "min_error": -0.13390620781469553,
+      "max_error": -0.07128591046025745,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.10655332965203357,
+      "rmse": 0.1069850744023784,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "misassignment r = 3%",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -26.231181853556116,
+      "sum_error2": 1.7605812776194285,
+      "min_error": -0.09282855657317168,
+      "max_error": -0.03654322729155607,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.0655779546338903,
+      "rmse": 0.06634344876510846,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "misassignment r = 3%",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -20.97492400308376,
+      "sum_error2": 1.1551638406543052,
+      "min_error": -0.08210686518525301,
+      "max_error": -0.016777940778442635,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.0524373100077094,
+      "rmse": 0.0537392742939069,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "misassignment r = 3%",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -11.385596777949049,
+      "sum_error2": 0.35980553546503485,
+      "min_error": -0.055474276166423586,
+      "max_error": 0.004918548440576709,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.028463991944872622,
+      "rmse": 0.02999189621652134,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "misassignment r = 3%",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -7.765363728849551,
+      "sum_error2": 0.18096107457542304,
+      "min_error": -0.043964526429017714,
+      "max_error": 0.004082773468616185,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.01941340932212388,
+      "rmse": 0.02126975990552215,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "atom loss 5%",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -53.60418672961976,
+      "sum_error2": 7.217920156536647,
+      "min_error": -0.16109790820180825,
+      "max_error": -0.10852549790906174,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.1340104668240494,
+      "rmse": 0.13433093609195768,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "atom loss 5%",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -53.32177343565665,
+      "sum_error2": 7.143684982530219,
+      "min_error": -0.16756787719739952,
+      "max_error": -0.10612550121992426,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.13330443358914162,
+      "rmse": 0.1336383644629249,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "atom loss 5%",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -35.63022424322209,
+      "sum_error2": 3.2177976694185295,
+      "min_error": -0.11845482394149609,
+      "max_error": -0.055867914872042734,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.08907556060805522,
+      "rmse": 0.0896911042051904,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "atom loss 5%",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -29.82597299431664,
+      "sum_error2": 2.269819881369699,
+      "min_error": -0.10968590552061366,
+      "max_error": -0.04407209405945661,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.0745649324857916,
+      "rmse": 0.075329607083963,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "atom loss 5%",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -19.567329947025158,
+      "sum_error2": 0.9971447264839787,
+      "min_error": -0.07629758206520981,
+      "max_error": -0.021539176274991856,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.048918324867562896,
+      "rmse": 0.049928567135558245,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "atom loss 5%",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -15.808439256187729,
+      "sum_error2": 0.6518597364733792,
+      "min_error": -0.06616442048584031,
+      "max_error": -0.015345690305951731,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.03952109814046932,
+      "rmse": 0.040368915531426505,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "residual interaction kappa=0.2",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -0.8189958042308433,
+      "sum_error2": 0.03454546993054635,
+      "min_error": -0.028464478911237823,
+      "max_error": 0.026998840782054945,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.0020474895105771084,
+      "rmse": 0.009293205842246575,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "residual interaction kappa=0.2",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -1.0774982038255514,
+      "sum_error2": 0.03928848406752442,
+      "min_error": -0.027564978855731836,
+      "max_error": 0.02215739523268312,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.0026937455095638785,
+      "rmse": 0.00991066143952113,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "residual interaction kappa=0.2",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": 0.8277403155270764,
+      "sum_error2": 0.04479479798899897,
+      "min_error": -0.029258299734259974,
+      "max_error": 0.027243875638622295,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": 0.002069350788817691,
+      "rmse": 0.010582390796625185,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "residual interaction kappa=0.2",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": 0.10737871329087922,
+      "sum_error2": 0.04512435724193819,
+      "min_error": -0.029623990808030076,
+      "max_error": 0.03405894926328301,
+      "coverage_count": 400,
+      "detection_count": 336,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": 0.00026844678322719803,
+      "rmse": 0.01062124724807993,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.84,
+      "detection_95ci": [
+        0.8003289954198556,
+        0.8745470154913524
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "residual interaction kappa=0.2",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -1.4840471336781957,
+      "sum_error2": 0.04898611209575125,
+      "min_error": -0.030098602133934615,
+      "max_error": 0.029263192743782862,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.0037101178341954894,
+      "rmse": 0.011066403220530966,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "residual interaction kappa=0.2",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -5.400538179607643,
+      "sum_error2": 0.10715205578793728,
+      "min_error": -0.04022267053010206,
+      "max_error": 0.010429838500720878,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.013501345449019106,
+      "rmse": 0.01636704431074356,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "combined*",
+        "contact"
+      ],
+      "n": 400,
+      "sum_error": -36.99595704487171,
+      "sum_error2": 3.5492101393689026,
+      "min_error": -0.14214777481425944,
+      "max_error": -0.03964544550006277,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8774435299974472,
+      "truth_max": 0.8774435299974472,
+      "bias": -0.09248989261217927,
+      "rmse": 0.0941967374616672,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "combined*",
+        "broken"
+      ],
+      "n": 400,
+      "sum_error": -36.793073105263154,
+      "sum_error2": 3.501619435209446,
+      "min_error": -0.1419943745905734,
+      "max_error": -0.0455744456464936,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.8763772361600083,
+      "truth_max": 0.8763772361600083,
+      "bias": -0.09198268276315788,
+      "rmse": 0.09356307277993607,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "combined*",
+        "mix"
+      ],
+      "n": 400,
+      "sum_error": -23.317585871316517,
+      "sum_error2": 1.4009466767412855,
+      "min_error": -0.08784641608209398,
+      "max_error": -0.02369624685891425,
+      "coverage_count": 400,
+      "detection_count": 400,
+      "has_interval": true,
+      "truth_min": 0.4175848241066722,
+      "truth_max": 0.4175848241066722,
+      "bias": -0.058293964678291295,
+      "rmse": 0.059180796647672916,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 1.0,
+      "detection_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "combined*",
+        "gibbs"
+      ],
+      "n": 400,
+      "sum_error": -18.620372828735896,
+      "sum_error2": 0.9150766523794706,
+      "min_error": -0.07810167173020999,
+      "max_error": -0.014398008771418225,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": 0.26714184774962313,
+      "truth_max": 0.26714184774962313,
+      "bias": -0.04655093207183974,
+      "rmse": 0.04782981947434755,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "power"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "combined*",
+        "U0"
+      ],
+      "n": 400,
+      "sum_error": -12.452554105438535,
+      "sum_error2": 0.4503103285995333,
+      "min_error": -0.06279472478724513,
+      "max_error": 0.002064376593844397,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -3.3306690738754696e-16,
+      "truth_max": -3.3306690738754696e-16,
+      "bias": -0.031131385263596337,
+      "rmse": 0.0335525829333426,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    },
+    {
+      "part": "C-MC",
+      "condition": [
+        2000,
+        "combined*",
+        "prod01"
+      ],
+      "n": 400,
+      "sum_error": -10.369360956728801,
+      "sum_error2": 0.30092027570496627,
+      "min_error": -0.05376086049573481,
+      "max_error": -2.3979608211321946e-06,
+      "coverage_count": 400,
+      "detection_count": 0,
+      "has_interval": true,
+      "truth_min": -2.220446049250313e-16,
+      "truth_max": -2.220446049250313e-16,
+      "bias": -0.025923402391822004,
+      "rmse": 0.027428100358253316,
+      "coverage": 1.0,
+      "coverage_95ci": [
+        0.9908201954163347,
+        1.0
+      ],
+      "detection": 0.0,
+      "detection_95ci": [
+        0.0,
+        0.00917980458366526
+      ],
+      "detection_interpretation": "false-positive rate"
+    }
+  ],
+  "interval_policy": "Exact Clopper-Pearson marginal 95% intervals; descriptive, not simultaneous certification",
+  "noisy_coverage_policy": "Nominal ideal measurement intervals evaluated under specified error models; no asserted hardware guarantee"
+}

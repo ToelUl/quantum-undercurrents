@@ -1,0 +1,107 @@
+{
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_sha256": "fa875630ed825e15b17643acdde84f7949aebbedb541f1eaf189c3a9a5d84668",
+  "script_sha256": "4a73f4fcd5613f4469bb342a6b3b85db439c582a9a99103e2310aaf35ee55468",
+  "random_seed": 771804,
+  "SIs": "normalized with Delta=hbar=1",
+  "dark": [
+    {
+      "sign": 1,
+      "probabilities": [
+        0.621209344379746,
+        0.16304721538701822
+      ],
+      "current": 0.11454053224818192,
+      "entropy_rate": -0.15878689397785806,
+      "purity_rate": 0.08181466589207709
+    },
+    {
+      "sign": -1,
+      "probabilities": [
+        0.1630472153870182,
+        0.6212093443797456
+      ],
+      "current": -0.11454053224818192,
+      "entropy_rate": 0.15878689397785806,
+      "purity_rate": -0.08181466589207709
+    }
+  ],
+  "budget": {
+    "n_per_endpoint": 20000,
+    "read_risk": 0.04,
+    "calibration_risk": 0.01,
+    "cap": 0.21,
+    "difference_halfwidth": 0.015174271293851465,
+    "halfwidth_in_current": 0.05629356782346286,
+    "guaranteed_sign_margin": 0.0019533966012561937,
+    "calibration_is_hypothesis": true,
+    "cases": [
+      {
+        "model": "nominal",
+        "state": 1,
+        "difference_bias": 0.20750135963903632,
+        "compatible": true
+      },
+      {
+        "model": "nominal",
+        "state": -1,
+        "difference_bias": 0.20432395609696685,
+        "compatible": true
+      },
+      {
+        "model": "double decoherence",
+        "state": 1,
+        "difference_bias": 0.3126509363195888,
+        "compatible": false
+      },
+      {
+        "model": "double decoherence",
+        "state": -1,
+        "difference_bias": 0.30953552516090543,
+        "compatible": false
+      },
+      {
+        "model": "ideal",
+        "state": 1,
+        "difference_bias": 6.994405055138486e-15,
+        "compatible": true
+      },
+      {
+        "model": "ideal",
+        "state": -1,
+        "difference_bias": 7.549516567451064e-15,
+        "compatible": true
+      }
+    ]
+  },
+  "exact_white_noise_boundary": 0.21436918440897065,
+  "cluster_check": {
+    "sum_of_edges": 0.10881877781551225,
+    "probability_derivative": 0.21763755563102444
+  },
+  "controls": {
+    "offset_mirror": {
+      "physical_current": 0.22364658159682851,
+      "W_tightW_negativity": [
+        0.2248454694838842,
+        0.2745945374645889,
+        0.5873632599597078
+      ]
+    },
+    "asymmetric": {
+      "physical_current": 0.13218280648777264,
+      "W_tightW_negativity": [
+        0.8763772361600084,
+        0.8763884302869025,
+        0.8768021949204159
+      ]
+    }
+  },
+  "random_witness_tests": 64,
+  "gap_count_at_rounded_gap": 24124423,
+  "warnings": [],
+  "status": "passed"
+}

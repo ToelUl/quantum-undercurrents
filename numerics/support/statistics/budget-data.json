@@ -1,0 +1,259 @@
+{
+  "schema": "lineA-shot-budget-data/1",
+  "confidence": 0.95,
+  "power_policy": "power09 denotes existing normal-approximation planning estimate; empirical power separately recorded in aggregate.json",
+  "rows": [
+    {
+      "observable": "W",
+      "state": "contact",
+      "interval": "Hoeffding_half_power",
+      "settings": 13,
+      "shots_per_setting": 172,
+      "total_shots": 2236,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 11,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "contact",
+      "interval": "Hoeffding_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 188,
+      "total_shots": 2444,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 11,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "contact",
+      "interval": "Gaussian_half_power",
+      "settings": 13,
+      "shots_per_setting": 27,
+      "total_shots": 351,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 11,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "contact",
+      "interval": "Gaussian_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 34,
+      "total_shots": 442,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 11,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "broken",
+      "interval": "Hoeffding_half_power",
+      "settings": 13,
+      "shots_per_setting": 173,
+      "total_shots": 2249,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 12,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "broken",
+      "interval": "Hoeffding_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 189,
+      "total_shots": 2457,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 12,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "broken",
+      "interval": "Gaussian_half_power",
+      "settings": 13,
+      "shots_per_setting": 27,
+      "total_shots": 351,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 12,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "broken",
+      "interval": "Gaussian_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 34,
+      "total_shots": 442,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 12,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "mix",
+      "interval": "Hoeffding_half_power",
+      "settings": 13,
+      "shots_per_setting": 758,
+      "total_shots": 9854,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 13,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "mix",
+      "interval": "Hoeffding_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 840,
+      "total_shots": 10920,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 13,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "mix",
+      "interval": "Gaussian_half_power",
+      "settings": 13,
+      "shots_per_setting": 151,
+      "total_shots": 1963,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 13,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "mix",
+      "interval": "Gaussian_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 188,
+      "total_shots": 2444,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 13,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "gibbs",
+      "interval": "Hoeffding_half_power",
+      "settings": 13,
+      "shots_per_setting": 1852,
+      "total_shots": 24076,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 14,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "gibbs",
+      "interval": "Hoeffding_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 2060,
+      "total_shots": 26780,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 14,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "gibbs",
+      "interval": "Gaussian_half_power",
+      "settings": 13,
+      "shots_per_setting": 381,
+      "total_shots": 4953,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 14,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "W",
+      "state": "gibbs",
+      "interval": "Gaussian_approx_power09",
+      "settings": 13,
+      "shots_per_setting": 479,
+      "total_shots": 6227,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_w_protocol.stdout.txt",
+      "source_line": 14,
+      "source_sha256": "6b4b0898134fd694de1f8be2c818b0cebb2b479d4c124be3519dccda4f2c5e45"
+    },
+    {
+      "observable": "J^(T)",
+      "state": "chiral+",
+      "interval": "Hoeffding_half_power",
+      "settings": 12,
+      "shots_per_setting": 370,
+      "total_shots": 4440,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_j_readout.stdout.txt",
+      "source_line": 42,
+      "source_sha256": "c145dbf183a3186bd9a1e974037f75ae465de8fca273323c1f85da04569c41b1"
+    },
+    {
+      "observable": "J^(T)",
+      "state": "chiral+",
+      "interval": "Hoeffding_approx_power09",
+      "settings": 12,
+      "shots_per_setting": 708,
+      "total_shots": 8496,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_j_readout.stdout.txt",
+      "source_line": 42,
+      "source_sha256": "c145dbf183a3186bd9a1e974037f75ae465de8fca273323c1f85da04569c41b1"
+    },
+    {
+      "observable": "J^(T)",
+      "state": "chiral+",
+      "interval": "Gaussian_approx_power09",
+      "settings": 12,
+      "shots_per_setting": 349,
+      "total_shots": 4188,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_j_readout.stdout.txt",
+      "source_line": 42,
+      "source_sha256": "c145dbf183a3186bd9a1e974037f75ae465de8fca273323c1f85da04569c41b1"
+    },
+    {
+      "observable": "J^(T)",
+      "state": "gibbs",
+      "interval": "Hoeffding_half_power",
+      "settings": 36,
+      "shots_per_setting": 1054,
+      "total_shots": 37944,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_j_readout.stdout.txt",
+      "source_line": 44,
+      "source_sha256": "c145dbf183a3186bd9a1e974037f75ae465de8fca273323c1f85da04569c41b1"
+    },
+    {
+      "observable": "J^(T)",
+      "state": "gibbs",
+      "interval": "Hoeffding_approx_power09",
+      "settings": 36,
+      "shots_per_setting": 1821,
+      "total_shots": 65556,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_j_readout.stdout.txt",
+      "source_line": 44,
+      "source_sha256": "c145dbf183a3186bd9a1e974037f75ae465de8fca273323c1f85da04569c41b1"
+    },
+    {
+      "observable": "J^(T)",
+      "state": "gibbs",
+      "interval": "Gaussian_approx_power09",
+      "settings": 36,
+      "shots_per_setting": 666,
+      "total_shots": 23976,
+      "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_j_readout.stdout.txt",
+      "source_line": 44,
+      "source_sha256": "c145dbf183a3186bd9a1e974037f75ae465de8fca273323c1f85da04569c41b1"
+    }
+  ],
+  "Schmidt_gap_extra": {
+    "state": "chiral+",
+    "settings": 1,
+    "shots": 719,
+    "source": "runs\\A\\20261108-completion-statistics-v1\\original\\a1_j_readout.stdout.txt",
+    "source_line": 46,
+    "source_sha256": "c145dbf183a3186bd9a1e974037f75ae465de8fca273323c1f85da04569c41b1"
+  },
+  "units": "individual preparations/shots; elapsed time not inferred",
+  "cost_accounting": "J correlator totals count 12 per occupied measured sector; population-resolution measurement is additional. W includes its population setting in13."
+}

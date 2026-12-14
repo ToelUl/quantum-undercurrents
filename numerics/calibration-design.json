@@ -1,0 +1,21 @@
+{
+  "injection": "before both preparation programs; hardware A=0, B=cos(pi/6)|0> +/- sin(pi/6)|1>, or B=1",
+  "weights": [
+    0.6666666666666666,
+    0.6666666666666666,
+    -0.3333333333333333
+  ],
+  "cell_order": [
+    "arm +,-",
+    "probe +,-,1",
+    "u=pi/2,3pi/2"
+  ],
+  "n_per_cell": 8000000,
+  "synthetic_seed": 250021,
+  "bit_generator": "PCG64",
+  "counting_failure": 0.005,
+  "systematic_failure": 0.005,
+  "systematic_budget": 0.00025,
+  "calibration_cap": 0.21,
+  "source": "nominal circuit, independent binomial trials; physical validation separately required"
+}

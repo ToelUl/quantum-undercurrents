@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "numerical_supplement": "v0.29-r5",
+  "table_I_source_sha256": "ab8fefcd2520b86f5e913ae0b64444fdcd06ad3204484d6320187bbf52ca851c",
+  "table_I": {
+    "reference": "Table I; Appendix A 4 e; Proposition III.1",
+    "level_labels": "paper levels 1, 2, 3 in the common product basis",
+    "preflip_edge": {
+      "source_A_level": 2,
+      "destination_A_level": 1
+    },
+    "flipped_A_level": 1,
+    "monitored_pre_pulse_A_level": 2,
+    "marginal_A_diagonal": [
+      0.35333333333333333,
+      0.3333333333333333,
+      0.31333333333333335
+    ],
+    "marginal_B_diagonal": [
+      0.3333333333333333,
+      0.31333333333333335,
+      0.35333333333333333
+    ],
+    "separability_certificate": "Trace(rho^2) <= 1/8 for these two-qutrit states",
+    "absolute_check_tolerance": 1e-13,
+    "rows": [
+      {
+        "preparation": "uncoupled_12_23",
+        "J_1_from_2_over_Delta": 0.0,
+        "level2_initial_slope_in_Delta_over_hbar": 0.0,
+        "imag_rho_22_11": 0.0,
+        "I_K": 0.04,
+        "C_spec_nats": 0.0038535426445012178,
+        "mutual_information_nats": 0.008214491109844957,
+        "purity": 0.11351111111111109,
+        "stationarity_residual_over_Delta": 0.0
+      },
+      {
+        "preparation": "paired_plus",
+        "J_1_from_2_over_Delta": 0.004581621289927275,
+        "level2_initial_slope_in_Delta_over_hbar": 0.00916324257985455,
+        "imag_rho_22_11": 0.01603567451474546,
+        "I_K": 0.04,
+        "C_spec_nats": 0.0038535426445012178,
+        "mutual_information_nats": 0.008214491109844957,
+        "purity": 0.1135111111111111,
+        "stationarity_residual_over_Delta": 6.27575872941372e-19
+      },
+      {
+        "preparation": "paired_minus",
+        "J_1_from_2_over_Delta": -0.004581621289927275,
+        "level2_initial_slope_in_Delta_over_hbar": -0.00916324257985455,
+        "imag_rho_22_11": -0.01603567451474546,
+        "I_K": 0.04,
+        "C_spec_nats": 0.0038535426445012178,
+        "mutual_information_nats": 0.008214491109844957,
+        "purity": 0.1135111111111111,
+        "stationarity_residual_over_Delta": 6.27575872941372e-19
+      }
+    ]
+  },
+  "momentum_block_labels": {
+    "file": "block-labels.json",
+    "cases_verified": [
+      "zero_flux_snapshot",
+      "one_radian_snapshot",
+      "two_radians_ground_state",
+      "flux_drift_1p02",
+      "small_flux_splitting",
+      "nonuniform_bonds",
+      "geometry_corner",
+      "minus_one_radian_snapshot",
+      "table_v_low_temperature",
+      "same_hamiltonian_separable_thermal",
+      "ivc_small_phi_B"
+    ],
+    "grouping_rules_verified": true
+  },
+  "archive_checks": {
+    "scan_classes": 12,
+    "scan_states": 27046,
+    "seed_count": 20,
+    "pooled_conditions": 309,
+    "pooled_trials": 1787040
+  },
+  "python": "3.12.13 (main, Mar 20 2026, 00:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "files_verified": 105,
+  "result_comparisons": [
+    "circuit_results.json",
+    "circuit_schedule.json",
+    "triangle-results.json",
+    "geometry.json",
+    "round2-circuit-replay.json",
+    "probe.json",
+    "checks-replayed.json",
+    "round2-expected.json",
+    "isometry-expected.json",
+    "edge-expected.json",
+    "direct-circuit-expected.json",
+    "linresp_check.txt",
+    "certificate-results.json",
+    "xy-expected.json"
+  ],
+  "csv_verified_by": "isometry_check.py, all four columns at 401 angles",
+  "numeric_relative_tolerance": 1e-09,
+  "numeric_absolute_tolerance": 2e-10,
+  "stderr": []
+}

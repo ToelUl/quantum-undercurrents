@@ -1,0 +1,431 @@
+{
+  "ideal_checks": {
+    "unitary": 1.0167401235550159e-14,
+    "population": 1.0658141036401503e-14,
+    "marginal": 1.0685896612017136e-15,
+    "stationary": 2.6655753721528727e-16,
+    "no_kick": 7.809682991740087e-15,
+    "slope": 4.718447854656915e-16,
+    "mixture": 1.1102230246251565e-16
+  },
+  "stage_resources": {
+    "prepare_plus": {
+      "counts": {
+        "frame": 3,
+        "rotation": 8,
+        "entangler": 1
+      },
+      "sequential_us": 0.82
+    },
+    "prepare_minus": {
+      "counts": {
+        "frame": 3,
+        "rotation": 8,
+        "entangler": 1
+      },
+      "sequential_us": 0.82
+    },
+    "evolution": {
+      "counts": {
+        "frame": 16,
+        "rotation": 40,
+        "entangler": 6
+      },
+      "sequential_us": 4.68
+    },
+    "kick": {
+      "counts": {
+        "frame": 1
+      },
+      "sequential_us": 0.0
+    }
+  },
+  "models": {
+    "illustrative": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "initial_marginal_trace_distances": [
+        0.0028764258867437654,
+        2.7755575615628914e-17
+      ],
+      "kick_peak": [
+        0.4801000271530759,
+        0.2276749557585592
+      ],
+      "peak_contrast": 0.25242507139451675,
+      "finite_difference_currents": [
+        0.06182951812608954,
+        -0.059377836464496646
+      ],
+      "no_kick_population_hold_drift": [
+        -0.008376001759226037,
+        0.002058011016560446
+      ],
+      "no_kick_joint_trace_drift": [
+        0.03657289556653727,
+        0.03632845828585917
+      ]
+    },
+    "ideal": {
+      "parameters": {
+        "time_scale": 0.0,
+        "pulse_us": 0.0,
+        "leak": 0.0,
+        "phase": 0.0,
+        "prep_angle": 0.0,
+        "split": 0.0,
+        "read_flip": 0.0,
+        "arm_bias": 0.0
+      },
+      "initial_marginal_trace_distances": [
+        3.479585196585397e-16,
+        0.0
+      ],
+      "kick_peak": [
+        0.6212093443797558,
+        0.16304721538702097
+      ],
+      "peak_contrast": 0.4581621289927349,
+      "finite_difference_currents": [
+        0.11542098349576388,
+        -0.11280199292691048
+      ],
+      "no_kick_population_hold_drift": [
+        -5.551115123125783e-17,
+        1.1102230246251565e-16
+      ],
+      "no_kick_joint_trace_drift": [
+        9.202559266753164e-16,
+        9.026464926233954e-16
+      ]
+    },
+    "double_decoherence": {
+      "parameters": {
+        "time_scale": 2.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "initial_marginal_trace_distances": [
+        0.0030426775643655176,
+        5.553147382207216e-17
+      ],
+      "kick_peak": [
+        0.39911120003182515,
+        0.2492676136973741
+      ],
+      "peak_contrast": 0.14984358633445105,
+      "finite_difference_currents": [
+        0.035746741229856036,
+        -0.03433792675502423
+      ],
+      "no_kick_population_hold_drift": [
+        -0.011807887010508,
+        0.004560252214026672
+      ],
+      "no_kick_joint_trace_drift": [
+        0.04848392978914471,
+        0.04835493485123171
+      ]
+    },
+    "five_percent_leak_per_gate": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.05,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "initial_marginal_trace_distances": [
+        0.002813633650590993,
+        5.552809085534446e-17
+      ],
+      "kick_peak": [
+        0.39871210270120716,
+        0.19472319934743926
+      ],
+      "peak_contrast": 0.2039889033537679,
+      "finite_difference_currents": [
+        0.05124500862249082,
+        -0.04930012975009834
+      ],
+      "no_kick_population_hold_drift": [
+        -0.014338586178136936,
+        0.0008245197642675062
+      ],
+      "no_kick_joint_trace_drift": [
+        0.04650360722683787,
+        0.047190586031891774
+      ]
+    },
+    "phase_0.15rad": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.15,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "initial_marginal_trace_distances": [
+        0.027436834960680032,
+        5.556530850346873e-17
+      ],
+      "kick_peak": [
+        0.49311659471672925,
+        0.22986116684244973
+      ],
+      "peak_contrast": 0.2632554278742795,
+      "finite_difference_currents": [
+        0.06569184323443944,
+        -0.053361272410502224
+      ],
+      "no_kick_population_hold_drift": [
+        -0.004109312225384354,
+        0.018302640249065638
+      ],
+      "no_kick_joint_trace_drift": [
+        0.05697357511144733,
+        0.05855613541560424
+      ]
+    },
+    "arm_drift_0.015": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.015
+      },
+      "initial_marginal_trace_distances": [
+        0.0028764258867437654,
+        2.7755575615628914e-17
+      ],
+      "kick_peak": [
+        0.49310002715307594,
+        0.21467495575855922
+      ],
+      "peak_contrast": 0.2784250713945167,
+      "finite_difference_currents": [
+        0.06182951812608954,
+        -0.059377836464496646
+      ],
+      "no_kick_population_hold_drift": [
+        -0.008376001759226037,
+        0.002058011016560446
+      ],
+      "no_kick_joint_trace_drift": [
+        0.03657289556653727,
+        0.03632845828585917
+      ]
+    },
+    "arm_drift_minus_0.015": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": -0.015
+      },
+      "initial_marginal_trace_distances": [
+        0.0028764258867437654,
+        2.7755575615628914e-17
+      ],
+      "kick_peak": [
+        0.4631000271530759,
+        0.2446749557585592
+      ],
+      "peak_contrast": 0.21842507139451672,
+      "finite_difference_currents": [
+        0.06182951812608954,
+        -0.059377836464496646
+      ],
+      "no_kick_population_hold_drift": [
+        -0.008376001759226037,
+        0.002058011016560446
+      ],
+      "no_kick_joint_trace_drift": [
+        0.03657289556653727,
+        0.03632845828585917
+      ]
+    },
+    "prep_0.15rad": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.15,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "initial_marginal_trace_distances": [
+        0.0028764258867437923,
+        2.8610614221624256e-17
+      ],
+      "kick_peak": [
+        0.480433695497096,
+        0.23280003551771106
+      ],
+      "peak_contrast": 0.24763365997938497,
+      "finite_difference_currents": [
+        0.06071489567198792,
+        -0.05821526154254113
+      ],
+      "no_kick_population_hold_drift": [
+        -0.006452989427002065,
+        0.0026497106746742327
+      ],
+      "no_kick_joint_trace_drift": [
+        0.034330818809989574,
+        0.03353549188898364
+      ]
+    },
+    "splitting_0.15": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.15,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "initial_marginal_trace_distances": [
+        0.0028764258867437654,
+        2.7755575615628914e-17
+      ],
+      "kick_peak": [
+        0.42341034187699106,
+        0.2586564939800515
+      ],
+      "peak_contrast": 0.16475384789693953,
+      "finite_difference_currents": [
+        0.04516052427568289,
+        -0.043763493507053
+      ],
+      "no_kick_population_hold_drift": [
+        0.040887962075541406,
+        -0.047427828134630035
+      ],
+      "no_kick_joint_trace_drift": [
+        0.08732341295868284,
+        0.08554746543524185
+      ]
+    },
+    "read_flip_0.10": {
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.1,
+        "arm_bias": 0.002
+      },
+      "initial_marginal_trace_distances": [
+        0.0028764258867437654,
+        2.7755575615628914e-17
+      ],
+      "kick_peak": [
+        0.4837500226275633,
+        0.2727291297987994
+      ],
+      "peak_contrast": 0.2110208928287639,
+      "finite_difference_currents": [
+        0.05152459843840792,
+        -0.04948153038708066
+      ],
+      "no_kick_population_hold_drift": [
+        -0.006980001466021624,
+        0.0017150091804670753
+      ],
+      "no_kick_joint_trace_drift": [
+        0.03657289556653727,
+        0.03632845828585917
+      ]
+    }
+  },
+  "budgets": {
+    "read_failure": 0.04,
+    "calibration_failure": 0.01,
+    "peak": {
+      "shots_per_arm": 512,
+      "systematic_cap": 0.02,
+      "halfwidth_stat": 0.08741092570426678,
+      "modeled_mean_contrast": 0.25242507139451675,
+      "lower_bound_on_good_event": 0.05760321998598318,
+      "exact_binomial_exclusion_probability": 0.9999997385382016
+    },
+    "early": {
+      "shots_per_arm_per_endpoint": 1000000,
+      "simultaneous_difference_halfwidth": 0.0021459660262893475,
+      "curvature_J": 0.01694077317947346,
+      "max_systematic_population_difference_for_joint_sign": 0.00843918693292826,
+      "infinite_sample_systematic_threshold": 0.012731118985506955,
+      "actual_endpoint_difference_errors": [
+        0.0160774396109018,
+        0.01602724693872376
+      ],
+      "illustrative_systematic_cap": 0.02,
+      "joint_sign_design_margin_in_J": -0.038536043556905805
+    },
+    "marginal": {
+      "levels": 4,
+      "observables_per_side_per_arm": 16,
+      "settings_per_arm": 32,
+      "shots_per_setting": 1000000,
+      "simultaneous_difference_halfwidth": 0.005432406062962478,
+      "trace_distance_radius": 0.017178776333869505,
+      "assumed_trace_calibration_cap": 0.005,
+      "zero_nominal_tomography_bias_upper": 0.04223397855448277,
+      "upper_bound_on_good_event": 0.047233978554482775
+    },
+    "no_kick": {
+      "shots_per_arm_per_endpoint": 200000,
+      "systematic_difference_cap": 0.004,
+      "max_local_drift_upper_on_good_event": 0.0219730535836022
+    },
+    "detector_calibration": {
+      "binary_cells": 16,
+      "failure": 0.005,
+      "cell_halfwidth": 0.005,
+      "shots_per_cell": 175282,
+      "total_shots": 2804512
+    }
+  },
+  "runtime": {
+    "python": "3.12.13 (main, Mar 20 2026, 00:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "script_sha256": "99a21487f8f4a4c709540242ac31748e8564af5bfe7de5897fe6a7549f21b7e5",
+    "seed": null
+  }
+}

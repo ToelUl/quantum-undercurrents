@@ -1,0 +1,5 @@
+K=+2.094 Vs=0.0: J_exact/lam = -0.30996198   two-term formula = -0.30996198   first term only = -0.33772817
+K=+2.094 Vs=0.7: J_exact/lam = -0.31979215   two-term formula = -0.31979215   first term only = -0.34418052
+K=-2.094 Vs=0.0: J_exact/lam = -0.30996198   two-term formula = -0.30996198   first term only = -0.45396391
+K=-2.094 Vs=0.7: J_exact/lam = -0.31979215   two-term formula = -0.31979215   first term only = -0.45445367
+lam = 0.5: exact |J| = 0.15470250219967577

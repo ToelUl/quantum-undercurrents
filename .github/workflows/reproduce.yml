@@ -1,0 +1,26 @@
+name: Reproduce the numerical supplement
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.11.0"
+          enable-cache: false
+      - name: Install the pinned Python and numerical dependencies
+        run: |
+          uv venv --managed-python --python (Get-Content .python-version)
+          uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+          Add-Content -Path $env:GITHUB_PATH -Value (Resolve-Path '.venv/Scripts').Path
+      - run: python -B -m unittest discover -s tests -v
+      - name: Check the r5 seed-0 reference condition and CPU capabilities
+        run: python -B tests/probe_seed_zero.py
+      - run: python -B numerics/support/regenerate.py statistics results/seed-00 --seed 0
+      - run: python -B tests/check_seed_zero.py results/seed-00 --exact

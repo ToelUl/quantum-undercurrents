@@ -1,0 +1,1777 @@
+{
+  "edition": "v029-r5",
+  "source_sha256": {
+    "triangle_check.py": "0a685c9408ec70c309ae1ad37457dacf7bb39f45237570a1781913352d78d50d",
+    "ring-crosscheck.py": "cb332468a44a6c783e1f2b57e78fdf8d5f7d29e71a379a63e07cb60897ea6554",
+    "block_labels.py": "d4ec049cefe9198ea6997204838c38ddcb72dc92c1b1234a47e6cddc3a07fc0b",
+    "support/statistics/generators/marginal_groups.py": "48541d428f919f6a1ab1c98054698d9cd4211704c6ec2ff2e9c3bf205cb5a130"
+  },
+  "units": "Energies and currents in t, twists in radians, probabilities dimensionless.",
+  "convention": "Matrix [destination, source]; indices start at 0. k_m(site a)=exp(2 pi i a m/3)/sqrt(3).",
+  "projector_key": "Sum Fourier projectors for momentum_members; otherwise use the complex site_projector. A single_edge_matrix_entry exists only for two single-mode blocks.",
+  "grouping": {
+    "triangle_check.spectral_groups": {
+      "absolute_tolerance": 1e-10,
+      "rule": "Sort by ascending weight. Each group starts at the smallest unassigned weight and includes weights within the absolute tolerance of that minimum, including equality.",
+      "output_order": "Descending block weight."
+    },
+    "ring-crosscheck.momentum_groups": {
+      "absolute_tolerance": 1e-10,
+      "rule": "Sort by ascending weight. Each group starts at the smallest unassigned weight and includes weights within the absolute tolerance of that minimum, including equality.",
+      "output_order": "Ascending momentum indices within blocks and smallest momentum index first among blocks."
+    },
+    "support/statistics/generators/a1_common.py:block_currents": {
+      "default_absolute_tolerance": 1e-09,
+      "rule": "Sort by ascending weight. Each group starts at the smallest unassigned weight and includes weights within the absolute tolerance of that minimum, including equality.",
+      "output_order": "Ascending block weight."
+    }
+  },
+  "interpretation": "Numerical grouping tolerances act on model weights. Independent experimental intervals and systematic errors determine observable splittings.",
+  "threshold_example": {
+    "momentum_weights": [
+      0.3333333332583333,
+      0.3333333333333333,
+      0.3333333334083333
+    ],
+    "adjacent_groups": [
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "representative_groups": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "spectral_groups": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "momentum_groups": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "interpretation": "Both triangle entry points produce the same partition (shown by mode index). adjacent_groups illustrates the historical adjacent-gap rule only."
+  },
+  "cases": {
+    "zero_flux_snapshot": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": 0,
+        "phi_B": 0.0,
+        "temperature": 1,
+        "V_by_displacement": [
+          -8.0,
+          -1.0,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.5675723314594427,
+        0.21621383427027868,
+        0.2162138342702787
+      ],
+      "min_gap_between_momentum_probabilities": 2.7755575615628914e-17,
+      "min_gap_between_marginal_eigenvalues": 0.0,
+      "momentum_offdiagonal_norm": 5.006672678642503e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.5675723314594425
+          ],
+          "total_probability": 0.5675723314594425,
+          "min_external_gap": 0.35135849718916395,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 2,
+          "eigenvalues": [
+            0.21621383427027857,
+            0.21621383427027857
+          ],
+          "total_probability": 0.43242766854055714,
+          "min_external_gap": 0.35135849718916395,
+          "momentum_members": [
+            1,
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.0,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.07958861174275797,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.07958861174275811,
+          "destination_block": 1,
+          "source_block": 1,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.07958861174275793,
+          "destination_block": 1,
+          "source_block": 0,
+          "single_edge_matrix_entry": null
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -5.598449010835998e-17,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Model calculation; identifying separate modes in a preparation requires independent marginal data.",
+      "zero_current_basis": "Translation and time reversal give p1=p2 exactly. Stationary balance of two complementary blocks gives exactly zero external current; the matrix retains roundoff.",
+      "triangle_source": "triangle-results.json / physics[0]",
+      "snapshot_over_t": 0.07958861174275798,
+      "doublet_rotation": {
+        "source_k_group": [
+          1,
+          2
+        ],
+        "destination_k_group": [
+          0
+        ],
+        "unitary": {
+          "real": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.7071067811865475
+            ]
+          ],
+          "imaginary": [
+            [
+              0.0,
+              0.7071067811865475
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "site_projector_before": {
+          "real": [
+            [
+              0.6666666666666656,
+              -0.3333333333333336,
+              -0.33333333333333337
+            ],
+            [
+              -0.3333333333333336,
+              0.6666666666666669,
+              -0.33333333333333287
+            ],
+            [
+              -0.33333333333333337,
+              -0.33333333333333287,
+              0.6666666666666674
+            ]
+          ],
+          "imaginary": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "site_projector_after": {
+          "real": [
+            [
+              0.6666666666666655,
+              -0.33333333333333354,
+              -0.33333333333333337
+            ],
+            [
+              -0.33333333333333354,
+              0.6666666666666667,
+              -0.3333333333333328
+            ],
+            [
+              -0.33333333333333337,
+              -0.3333333333333328,
+              0.6666666666666672
+            ]
+          ],
+          "imaginary": [
+            [
+              0.0,
+              -1.7175209963055168e-17,
+              -8.587604981527584e-18
+            ],
+            [
+              1.7175209963055168e-17,
+              -8.587604981527732e-18,
+              -8.587604981527695e-18
+            ],
+            [
+              8.587604981527584e-18,
+              -4.293802490763866e-18,
+              -4.2938024907638476e-18
+            ]
+          ]
+        },
+        "projector_difference_norm": 2.953023848532765e-16,
+        "current_before_over_t": 0.0,
+        "current_after_over_t": 6.388906289249011e-17
+      },
+      "ring_crosscheck": {
+        "source": "ring-crosscheck.py / zero_flux_snapshot",
+        "grouping_rule": "ring-crosscheck.momentum_groups",
+        "fixed_edges_in_all_oriented_currents_order": [
+          {
+            "source_k": 1,
+            "destination_k": 0,
+            "current_over_t": 0.07958861174275807,
+            "destination_block": 0,
+            "source_block": 1,
+            "single_edge_matrix_entry": null
+          },
+          {
+            "source_k": 0,
+            "destination_k": 2,
+            "current_over_t": 0.07958861174275808,
+            "destination_block": 1,
+            "source_block": 0,
+            "single_edge_matrix_entry": null
+          },
+          {
+            "source_k": 2,
+            "destination_k": 1,
+            "current_over_t": 0.07958861174275798,
+            "destination_block": 1,
+            "source_block": 1,
+            "single_edge_matrix_entry": null
+          }
+        ],
+        "momentum_groups_in_producer_order": [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "spectral_matrix_index_for_each_group": [
+          0,
+          1
+        ],
+        "snapshot_over_t": 0.07958861174275804,
+        "snapshot_matches_each_oriented_current": {
+          "expected": 0.07958861174275804,
+          "tolerance": 1e-12,
+          "max_abs_error": 5.551115123125783e-17,
+          "passed": true
+        }
+      }
+    },
+    "one_radian_snapshot": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": 1,
+        "phi_B": 0.0,
+        "temperature": 1,
+        "V_by_displacement": [
+          -8.0,
+          -1.0,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.5497090718160504,
+        0.25742464834080386,
+        0.19286627984314694
+      ],
+      "min_gap_between_momentum_probabilities": 0.06455836849765692,
+      "min_gap_between_marginal_eigenvalues": 0.06455836849765692,
+      "momentum_offdiagonal_norm": 3.9326664038943715e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.5497090718160503
+          ],
+          "total_probability": 0.5497090718160503,
+          "min_external_gap": 0.2922844234752465,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.2574246483408038
+          ],
+          "total_probability": 0.2574246483408038,
+          "min_external_gap": 0.06455836849765692,
+          "momentum_members": [
+            1
+          ]
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.1928662798431469
+          ],
+          "total_probability": 0.1928662798431469,
+          "min_external_gap": 0.06455836849765692,
+          "momentum_members": [
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          2.0816681711721685e-17,
+          0.08041393129749208,
+          -0.08041393129749197
+        ],
+        [
+          -0.08041393129749222,
+          -1.734723475976807e-17,
+          0.08041393129749201
+        ],
+        [
+          0.0804139312974921,
+          -0.080413931297492,
+          2.3201926491189795e-17
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.08041393129749222,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.08041393129749227,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": [
+            0,
+            1
+          ]
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.08041393129749205,
+          "destination_block": 1,
+          "source_block": 2,
+          "single_edge_matrix_entry": [
+            1,
+            2
+          ]
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.0804139312974921,
+          "destination_block": 2,
+          "source_block": 0,
+          "single_edge_matrix_entry": [
+            2,
+            0
+          ]
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": 3.686287386450715e-17,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "triangle-results.json / protocol: synthetic independent marginal counts with the stated calibration. Positive minimum_gap_lower separates all three weights in that example.",
+      "triangle_source": "triangle-results.json / physics[1]",
+      "snapshot_over_t": 0.0804139312974921,
+      "ring_crosscheck": {
+        "source": "ring-crosscheck.py / one_radian_snapshot",
+        "grouping_rule": "ring-crosscheck.momentum_groups",
+        "fixed_edges_in_all_oriented_currents_order": [
+          {
+            "source_k": 1,
+            "destination_k": 0,
+            "current_over_t": 0.08041393129749211,
+            "destination_block": 0,
+            "source_block": 1,
+            "single_edge_matrix_entry": [
+              0,
+              1
+            ]
+          },
+          {
+            "source_k": 0,
+            "destination_k": 2,
+            "current_over_t": 0.08041393129749161,
+            "destination_block": 2,
+            "source_block": 0,
+            "single_edge_matrix_entry": [
+              2,
+              0
+            ]
+          },
+          {
+            "source_k": 2,
+            "destination_k": 1,
+            "current_over_t": 0.08041393129749232,
+            "destination_block": 1,
+            "source_block": 2,
+            "single_edge_matrix_entry": [
+              1,
+              2
+            ]
+          }
+        ],
+        "momentum_groups_in_producer_order": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "spectral_matrix_index_for_each_group": [
+          0,
+          1,
+          2
+        ],
+        "snapshot_over_t": 0.08041393129749198,
+        "snapshot_matches_each_oriented_current": {
+          "expected": 0.08041393129749198,
+          "tolerance": 1e-12,
+          "max_abs_error": 3.7470027081099033e-16,
+          "passed": true
+        }
+      },
+      "synthetic_gap_lower_bound": 0.04022854761363756
+    },
+    "two_radians_ground_state": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": 2,
+        "phi_B": 0.0,
+        "temperature": 0,
+        "V_by_displacement": [
+          -8.0,
+          -1.0,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.6324523652676637,
+        0.22490011330207732,
+        0.14264752143025955
+      ],
+      "min_gap_between_momentum_probabilities": 0.08225259187181777,
+      "min_gap_between_marginal_eigenvalues": 0.08225259187181772,
+      "momentum_offdiagonal_norm": 1.193346412605428e-15,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.6324523652676636
+          ],
+          "total_probability": 0.6324523652676636,
+          "min_external_gap": 0.4075522519655863,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.22490011330207724
+          ],
+          "total_probability": 0.22490011330207724,
+          "min_external_gap": 0.08225259187181772,
+          "momentum_members": [
+            1
+          ]
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.14264752143025952
+          ],
+          "total_probability": 0.14264752143025952,
+          "min_external_gap": 0.08225259187181772,
+          "momentum_members": [
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          -1.6479873021779667e-17,
+          0.07487561315439843,
+          -0.07487561315439831
+        ],
+        [
+          -0.07487561315439847,
+          3.469446951953614e-18,
+          0.07487561315439781
+        ],
+        [
+          0.07487561315439822,
+          -0.07487561315439782,
+          1.6479873021779667e-17
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.07487561315439847,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.07487561315439872,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": [
+            0,
+            1
+          ]
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.0748756131543978,
+          "destination_block": 1,
+          "source_block": 2,
+          "single_edge_matrix_entry": [
+            1,
+            2
+          ]
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.07487561315439825,
+          "destination_block": 2,
+          "source_block": 0,
+          "single_edge_matrix_entry": [
+            2,
+            0
+          ]
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": 1.5005358067199381e-16,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Model calculation; identifying separate modes in a preparation requires independent marginal data.",
+      "triangle_source": "triangle-results.json / physics[2]",
+      "snapshot_over_t": 0.07487561315439821
+    },
+    "flux_drift_1p02": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": 1.02,
+        "phi_B": 0.0,
+        "temperature": 1,
+        "V_by_displacement": [
+          -8.0,
+          -1.0,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.5489932235022293,
+        0.258462598020181,
+        0.19254417847759064
+      ],
+      "min_gap_between_momentum_probabilities": 0.06591841954259037,
+      "min_gap_between_marginal_eigenvalues": 0.06591841954259045,
+      "momentum_offdiagonal_norm": 3.697866088822979e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.5489932235022292
+          ],
+          "total_probability": 0.5489932235022292,
+          "min_external_gap": 0.2905306254820482,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.258462598020181
+          ],
+          "total_probability": 0.258462598020181,
+          "min_external_gap": 0.06591841954259045,
+          "momentum_members": [
+            1
+          ]
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.19254417847759056
+          ],
+          "total_probability": 0.19254417847759056,
+          "min_external_gap": 0.06591841954259045,
+          "momentum_members": [
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          1.6046192152785466e-17,
+          0.08044476761784564,
+          -0.08044476761784573
+        ],
+        [
+          -0.0804447676178456,
+          -2.168404344971009e-17,
+          0.08044476761784514
+        ],
+        [
+          0.08044476761784572,
+          -0.08044476761784514,
+          2.7755575615628914e-17
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.08044476761784573,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.08044476761784564,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": [
+            0,
+            1
+          ]
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.08044476761784522,
+          "destination_block": 1,
+          "source_block": 2,
+          "single_edge_matrix_entry": [
+            1,
+            2
+          ]
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.08044476761784583,
+          "destination_block": 2,
+          "source_block": 0,
+          "single_edge_matrix_entry": [
+            2,
+            0
+          ]
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -2.5196858488563123e-16,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Model calculation; identifying separate modes in a preparation requires independent marginal data.",
+      "triangle_source": "triangle-results.json / geometry.perturbations[0] / flux drift +0.02",
+      "snapshot_over_t": 0.08044476761784553
+    },
+    "small_flux_splitting": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": 0.02,
+        "phi_B": 0.0,
+        "temperature": 1,
+        "V_by_displacement": [
+          -8.0,
+          -1.0,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.5675651362764389,
+        0.21684563989890507,
+        0.21558922382465617
+      ],
+      "min_gap_between_momentum_probabilities": 0.001256416074248895,
+      "min_gap_between_marginal_eigenvalues": 0.0012564160742488673,
+      "momentum_offdiagonal_norm": 4.951173478087481e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.5675651362764389
+          ],
+          "total_probability": 0.5675651362764389,
+          "min_external_gap": 0.35071949637753386,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.216845639898905
+          ],
+          "total_probability": 0.216845639898905,
+          "min_external_gap": 0.0012564160742488673,
+          "momentum_members": [
+            1
+          ]
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.21558922382465615
+          ],
+          "total_probability": 0.21558922382465615,
+          "min_external_gap": 0.0012564160742488673,
+          "momentum_members": [
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          -9.446111427779957e-18,
+          0.07958896598203637,
+          -0.07958896598203652
+        ],
+        [
+          -0.07958896598203631,
+          7.24247051220317e-17,
+          0.07958896598203632
+        ],
+        [
+          0.07958896598203655,
+          -0.07958896598203635,
+          -1.734723475976807e-18
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.07958896598203655,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.07958896598203637,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": [
+            0,
+            1
+          ]
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.07958896598203632,
+          "destination_block": 1,
+          "source_block": 2,
+          "single_edge_matrix_entry": [
+            1,
+            2
+          ]
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.0795889659820364,
+          "destination_block": 2,
+          "source_block": 0,
+          "single_edge_matrix_entry": [
+            2,
+            0
+          ]
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -2.0298975174359857e-16,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "The ideal design in SM S2 H estimates about 2.4e7 independent momentum samples for the stated error probabilities. No sample supplied here.",
+      "triangle_source": "triangle-results.json / geometry.perturbations[1] / nominal zero flux +0.02",
+      "snapshot_over_t": 0.07958896598203632,
+      "ring_crosscheck": {
+        "source": "ring-crosscheck.py / small_flux_splitting",
+        "grouping_rule": "ring-crosscheck.momentum_groups",
+        "fixed_edges_in_all_oriented_currents_order": [
+          {
+            "source_k": 1,
+            "destination_k": 0,
+            "current_over_t": 0.07958896598203644,
+            "destination_block": 0,
+            "source_block": 1,
+            "single_edge_matrix_entry": [
+              0,
+              1
+            ]
+          },
+          {
+            "source_k": 0,
+            "destination_k": 2,
+            "current_over_t": 0.07958896598203657,
+            "destination_block": 2,
+            "source_block": 0,
+            "single_edge_matrix_entry": [
+              2,
+              0
+            ]
+          },
+          {
+            "source_k": 2,
+            "destination_k": 1,
+            "current_over_t": 0.07958896598203627,
+            "destination_block": 1,
+            "source_block": 2,
+            "single_edge_matrix_entry": [
+              1,
+              2
+            ]
+          }
+        ],
+        "momentum_groups_in_producer_order": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "spectral_matrix_index_for_each_group": [
+          0,
+          1,
+          2
+        ],
+        "snapshot_over_t": 0.07958896598203638,
+        "snapshot_matches_each_oriented_current": {
+          "expected": 0.07958896598203638,
+          "tolerance": 1e-12,
+          "max_abs_error": 1.942890293094024e-16,
+          "passed": true
+        }
+      }
+    },
+    "nonuniform_bonds": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": 1.0,
+        "phi_B": 0.0,
+        "temperature": 1,
+        "V_by_displacement": [
+          -8.0,
+          -1.0,
+          -0.5
+        ],
+        "nonuniform_bonds": 0.01
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.5497073020480775,
+        0.25742577297209823,
+        0.19286692497982444
+      ],
+      "min_gap_between_momentum_probabilities": 0.0645588479922738,
+      "min_gap_between_marginal_eigenvalues": 0.06456513172616274,
+      "momentum_offdiagonal_norm": 0.0014378228490796831,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.549709861866714
+          ],
+          "total_probability": 0.549709861866714,
+          "min_external_gap": 0.2922822269369897,
+          "momentum_members": null,
+          "site_projector": {
+            "real": [
+              [
+                0.33319957187872046,
+                0.33421253524082606,
+                0.3323791793423763
+              ],
+              [
+                0.33421253524082606,
+                0.3352340135327953,
+                0.33339516957273313
+              ],
+              [
+                0.3323791793423763,
+                0.33339516957273313,
+                0.33156641458848424
+              ]
+            ],
+            "imaginary": [
+              [
+                0.0,
+                -0.0013457623163758046,
+                -0.0013669418179807946
+              ],
+              [
+                0.0013457623163758046,
+                0.0,
+                -2.864864487477298e-05
+              ],
+              [
+                0.0013669418179807946,
+                2.864864487477298e-05,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.2574276349297243
+          ],
+          "total_probability": 0.2574276349297243,
+          "min_external_gap": 0.06456513172616274,
+          "momentum_members": null,
+          "site_projector": {
+            "real": [
+              [
+                0.33318338893206356,
+                -0.1626262783531073,
+                -0.17045205805663122
+              ],
+              [
+                -0.1626262783531073,
+                0.3269462464526639,
+                -0.16690864377083509
+              ],
+              [
+                -0.17045205805663122,
+                -0.16690864377083509,
+                0.3398703646152721
+              ]
+            ],
+            "imaginary": [
+              [
+                0.0,
+                -0.2872033286379771,
+                0.2901469554972984
+              ],
+              [
+                0.2872033286379771,
+                0.0,
+                -0.28854955315515907
+              ],
+              [
+                -0.2901469554972984,
+                0.28854955315515907,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.19286250320356157
+          ],
+          "total_probability": 0.19286250320356157,
+          "min_external_gap": 0.06456513172616274,
+          "momentum_members": null,
+          "site_projector": {
+            "real": [
+              [
+                0.3336170391892157,
+                -0.1715862568877187,
+                -0.16192712128574502
+              ],
+              [
+                -0.1715862568877187,
+                0.3378197400145407,
+                -0.16648652580189788
+              ],
+              [
+                -0.16192712128574502,
+                -0.16648652580189788,
+                0.32856322079624356
+              ]
+            ],
+            "imaginary": [
+              [
+                0.0,
+                0.288549090954353,
+                -0.2887800136793177
+              ],
+              [
+                -0.288549090954353,
+                0.0,
+                0.2885782018000339
+              ],
+              [
+                0.2887800136793177,
+                -0.2885782018000339,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          -2.905661822261152e-17,
+          0.08039737077357702,
+          -0.08039737077357725
+        ],
+        [
+          -0.08039737077357696,
+          4.336808689942018e-18,
+          0.08039737077357703
+        ],
+        [
+          0.08039737077357717,
+          -0.08039737077357709,
+          1.1709383462843448e-17
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.08039737077357725,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.080413269217805,
+          "destination_block": null,
+          "source_block": null,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.08041326921780494,
+          "destination_block": null,
+          "source_block": null,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.080413269217805,
+          "destination_block": null,
+          "source_block": null,
+          "single_edge_matrix_entry": null
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -2.0990154059319366e-16,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Momentum counts give only diagonal entries. The site projectors here come from the full marginal of the perturbed preparation.",
+      "triangle_source": "triangle-results.json / geometry.perturbations[2] / nonuniform bonds 0.01",
+      "snapshot_over_t": 0.08041317010778126
+    },
+    "geometry_corner": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": 1.0,
+        "phi_B": 0.0,
+        "temperature": 1,
+        "V_by_displacement": [
+          -8.00939115422646,
+          -1.0185277389353327,
+          -0.5152683651064922
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.549948411289422,
+        0.2573176237837221,
+        0.19273396492685635
+      ],
+      "min_gap_between_momentum_probabilities": 0.06458365885686573,
+      "min_gap_between_marginal_eigenvalues": 0.0645836588568657,
+      "momentum_offdiagonal_norm": 2.763786092191391e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.5499484112894217
+          ],
+          "total_probability": 0.5499484112894217,
+          "min_external_gap": 0.29263078750569976,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.25731762378372197
+          ],
+          "total_probability": 0.25731762378372197,
+          "min_external_gap": 0.0645836588568657,
+          "momentum_members": [
+            1
+          ]
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.19273396492685627
+          ],
+          "total_probability": 0.19273396492685627,
+          "min_external_gap": 0.0645836588568657,
+          "momentum_members": [
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          -1.474514954580286e-17,
+          0.08090518762021351,
+          -0.08090518762021374
+        ],
+        [
+          -0.08090518762021338,
+          -3.0357660829594124e-17,
+          0.08090518762021354
+        ],
+        [
+          0.08090518762021368,
+          -0.0809051876202135,
+          -2.211772431870429e-17
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.08090518762021374,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.08090518762021334,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": [
+            0,
+            1
+          ]
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.08090518762021351,
+          "destination_block": 1,
+          "source_block": 2,
+          "single_edge_matrix_entry": [
+            1,
+            2
+          ]
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.08090518762021365,
+          "destination_block": 2,
+          "source_block": 0,
+          "single_edge_matrix_entry": [
+            2,
+            0
+          ]
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -3.1138286393783687e-16,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Model calculation; identifying separate modes in a preparation requires independent marginal data.",
+      "triangle_source": "triangle-results.json / geometry.perturbations[3] / twist +0.1 deg and xi +0.5pct",
+      "snapshot_over_t": 0.08090518762021351
+    },
+    "minus_one_radian_snapshot": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": 0.7,
+        "phi_A": -1,
+        "phi_B": 0.0,
+        "temperature": 1,
+        "V_by_displacement": [
+          -8.0,
+          -1.0,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.5497090718160504,
+        0.19286627984314694,
+        0.25742464834080386
+      ],
+      "min_gap_between_momentum_probabilities": 0.06455836849765692,
+      "min_gap_between_marginal_eigenvalues": 0.06455836849765692,
+      "momentum_offdiagonal_norm": 3.521809703516169e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.5497090718160503
+          ],
+          "total_probability": 0.5497090718160503,
+          "min_external_gap": 0.2922844234752465,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.2574246483408038
+          ],
+          "total_probability": 0.2574246483408038,
+          "min_external_gap": 0.06455836849765692,
+          "momentum_members": [
+            2
+          ]
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.1928662798431469
+          ],
+          "total_probability": 0.1928662798431469,
+          "min_external_gap": 0.06455836849765692,
+          "momentum_members": [
+            1
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          -2.0816681711721685e-17,
+          -0.08041393129749208,
+          0.08041393129749197
+        ],
+        [
+          0.08041393129749222,
+          1.734723475976807e-17,
+          -0.08041393129749201
+        ],
+        [
+          -0.0804139312974921,
+          0.080413931297492,
+          -2.3201926491189795e-17
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.08041393129749222,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": 0.08041393129749219,
+          "destination_block": 0,
+          "source_block": 2,
+          "single_edge_matrix_entry": [
+            0,
+            2
+          ]
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": 0.08041393129749201,
+          "destination_block": 2,
+          "source_block": 1,
+          "single_edge_matrix_entry": [
+            2,
+            1
+          ]
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": 0.08041393129749219,
+          "destination_block": 1,
+          "source_block": 0,
+          "single_edge_matrix_entry": [
+            1,
+            0
+          ]
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -1.3314002678121994e-16,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Model calculation; identifying separate modes in a preparation requires independent marginal data.",
+      "triangle_source": "Sign and ordering control for Sec. V, Eq. (29), with the twist reversed",
+      "snapshot_over_t": 0.0804139312974921
+    },
+    "table_v_low_temperature": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": -1.0,
+        "phi_A": 0.0,
+        "phi_B": 0,
+        "temperature": 0.5,
+        "V_by_displacement": [
+          -8.0,
+          0.5,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.5717973063221483,
+        0.21410134683892604,
+        0.21410134683892604
+      ],
+      "min_gap_between_momentum_probabilities": 0.0,
+      "min_gap_between_marginal_eigenvalues": 6.106226635438361e-16,
+      "momentum_offdiagonal_norm": 1.0884680330317763e-15,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.5717973063221482
+          ],
+          "total_probability": 0.5717973063221482,
+          "min_external_gap": 0.3576959594832219,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 2,
+          "eigenvalues": [
+            0.21410134683892568,
+            0.2141013468389263
+          ],
+          "total_probability": 0.42820269367785196,
+          "min_external_gap": 0.3576959594832219,
+          "momentum_members": [
+            1,
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.0,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": -0.15870820030554114,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": -0.1587082003055416,
+          "destination_block": 1,
+          "source_block": 1,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": -0.15870820030554117,
+          "destination_block": 1,
+          "source_block": 0,
+          "single_edge_matrix_entry": null
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -5.679279059209106e-17,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Model calculation; identifying separate modes in a preparation requires independent marginal data.",
+      "zero_current_basis": "Translation and time reversal give p1=p2 exactly. Stationary balance of two complementary blocks gives exactly zero external current; the matrix retains roundoff.",
+      "ring_crosscheck": {
+        "source": "ring-crosscheck.py / table_v_low_temperature",
+        "grouping_rule": "ring-crosscheck.momentum_groups",
+        "fixed_edges_in_all_oriented_currents_order": [
+          {
+            "source_k": 1,
+            "destination_k": 0,
+            "current_over_t": -0.15870820030554128,
+            "destination_block": 0,
+            "source_block": 1,
+            "single_edge_matrix_entry": null
+          },
+          {
+            "source_k": 0,
+            "destination_k": 2,
+            "current_over_t": -0.15870820030554128,
+            "destination_block": 1,
+            "source_block": 0,
+            "single_edge_matrix_entry": null
+          },
+          {
+            "source_k": 2,
+            "destination_k": 1,
+            "current_over_t": -0.1587082003055416,
+            "destination_block": 1,
+            "source_block": 1,
+            "single_edge_matrix_entry": null
+          }
+        ],
+        "momentum_groups_in_producer_order": [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "spectral_matrix_index_for_each_group": [
+          0,
+          1
+        ],
+        "snapshot_over_t": -0.15870820030554125,
+        "snapshot_matches_each_oriented_current": {
+          "expected": -0.15870820030554125,
+          "tolerance": 1e-12,
+          "max_abs_error": 3.608224830031759e-16,
+          "passed": true
+        }
+      }
+    },
+    "same_hamiltonian_separable_thermal": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": -1.0,
+        "phi_A": 0.0,
+        "phi_B": 0,
+        "temperature": 12.74,
+        "V_by_displacement": [
+          -8.0,
+          0.5,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.38624722246944676,
+        0.3068763887652766,
+        0.30687638876527656
+      ],
+      "min_gap_between_momentum_probabilities": 5.551115123125783e-17,
+      "min_gap_between_marginal_eigenvalues": 0.0,
+      "momentum_offdiagonal_norm": 1.4236241254945028e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.38624722246944687
+          ],
+          "total_probability": 0.38624722246944687,
+          "min_external_gap": 0.07937083370417036,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 2,
+          "eigenvalues": [
+            0.3068763887652765,
+            0.3068763887652765
+          ],
+          "total_probability": 0.613752777530553,
+          "min_external_gap": 0.07937083370417036,
+          "momentum_members": [
+            1,
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.0,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": -0.01205261558141231,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": -0.012052615581412303,
+          "destination_block": 1,
+          "source_block": 1,
+          "single_edge_matrix_entry": null
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": -0.012052615581412265,
+          "destination_block": 1,
+          "source_block": 0,
+          "single_edge_matrix_entry": null
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": -2.6047970934098846e-17,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Model calculation; identifying separate modes in a preparation requires independent marginal data.",
+      "zero_current_basis": "Translation and time reversal give p1=p2 exactly. Stationary balance of two complementary blocks gives exactly zero external current; the matrix retains roundoff.",
+      "ring_crosscheck": {
+        "source": "ring-crosscheck.py / same_hamiltonian_separable_thermal",
+        "grouping_rule": "ring-crosscheck.momentum_groups",
+        "fixed_edges_in_all_oriented_currents_order": [
+          {
+            "source_k": 1,
+            "destination_k": 0,
+            "current_over_t": -0.012052615581412348,
+            "destination_block": 0,
+            "source_block": 1,
+            "single_edge_matrix_entry": null
+          },
+          {
+            "source_k": 0,
+            "destination_k": 2,
+            "current_over_t": -0.012052615581412428,
+            "destination_block": 1,
+            "source_block": 0,
+            "single_edge_matrix_entry": null
+          },
+          {
+            "source_k": 2,
+            "destination_k": 1,
+            "current_over_t": -0.012052615581412528,
+            "destination_block": 1,
+            "source_block": 1,
+            "single_edge_matrix_entry": null
+          }
+        ],
+        "momentum_groups_in_producer_order": [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "spectral_matrix_index_for_each_group": [
+          0,
+          1
+        ],
+        "snapshot_over_t": -0.012052615581412318,
+        "snapshot_matches_each_oriented_current": {
+          "expected": -0.012052615581412318,
+          "tolerance": 1e-12,
+          "max_abs_error": 2.0990154059319366e-16,
+          "passed": true
+        }
+      }
+    },
+    "ivc_small_phi_B": {
+      "parameters": {
+        "t_A": 1.0,
+        "t_B": -1.0,
+        "phi_A": 0.0,
+        "phi_B": 1e-06,
+        "temperature": 0.5,
+        "V_by_displacement": [
+          -8.0,
+          0.5,
+          -0.5
+        ],
+        "nonuniform_bonds": 0
+      },
+      "momentum_probabilities_k0_k1_k2": [
+        0.571797306322165,
+        0.2141013524751192,
+        0.21410134120271532
+      ],
+      "min_gap_between_momentum_probabilities": 1.1272403871442904e-08,
+      "min_gap_between_marginal_eigenvalues": 1.1272403871442904e-08,
+      "momentum_offdiagonal_norm": 5.42729082992441e-16,
+      "blocks_in_matrix_order": [
+        {
+          "matrix_index": 0,
+          "rank": 1,
+          "eigenvalues": [
+            0.571797306322165
+          ],
+          "total_probability": 0.571797306322165,
+          "min_external_gap": 0.3576959538470458,
+          "momentum_members": [
+            0
+          ]
+        },
+        {
+          "matrix_index": 1,
+          "rank": 1,
+          "eigenvalues": [
+            0.2141013524751192
+          ],
+          "total_probability": 0.2141013524751192,
+          "min_external_gap": 1.1272403871442904e-08,
+          "momentum_members": [
+            1
+          ]
+        },
+        {
+          "matrix_index": 2,
+          "rank": 1,
+          "eigenvalues": [
+            0.21410134120271532
+          ],
+          "total_probability": 0.21410134120271532,
+          "min_external_gap": 1.1272403871442904e-08,
+          "momentum_members": [
+            2
+          ]
+        }
+      ],
+      "complete_currents_destination_by_source_over_t": [
+        [
+          -2.0789113436266518e-17,
+          -0.15870820030553698,
+          0.15870820030553723
+        ],
+        [
+          0.15870820030553703,
+          4.5102810375396984e-17,
+          -0.15870820030553712
+        ],
+        [
+          -0.15870820030553723,
+          0.15870820030553706,
+          9.540979117872439e-18
+        ]
+      ],
+      "max_abs_complete_current_over_t": 0.15870820030553723,
+      "fixed_edges": [
+        {
+          "source_k": 1,
+          "destination_k": 0,
+          "current_over_t": -0.15870820030553706,
+          "destination_block": 0,
+          "source_block": 1,
+          "single_edge_matrix_entry": [
+            0,
+            1
+          ]
+        },
+        {
+          "source_k": 2,
+          "destination_k": 1,
+          "current_over_t": -0.15870820030553734,
+          "destination_block": 1,
+          "source_block": 2,
+          "single_edge_matrix_entry": [
+            1,
+            2
+          ]
+        },
+        {
+          "source_k": 0,
+          "destination_k": 2,
+          "current_over_t": -0.1587082003055373,
+          "destination_block": 2,
+          "source_block": 0,
+          "single_edge_matrix_entry": [
+            2,
+            0
+          ]
+        }
+      ],
+      "fixed_group_current_k0_from_k1_k2_over_t": 6.578100881768749e-17,
+      "grouping_rule": "triangle_check.spectral_groups",
+      "experimental_resolution": "Three exact blocks in the model. With the internal gap unresolved, the signed net current between the two complementary groups is exactly zero by stationarity.",
+      "triangle_source": "Sec. IV C and SM Table S4. Split partner of table_v_low_temperature (SM Table S10)"
+    }
+  }
+}

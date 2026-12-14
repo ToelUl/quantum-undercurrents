@@ -1,0 +1,362 @@
+{
+  "data_class": "deterministic model expectations and prospective resource design; no device shots",
+  "parameters": {
+    "time_scale": 1.0,
+    "pulse_us": 0.03,
+    "leak": 0.002,
+    "phase": 0.015,
+    "prep_angle": 0.02,
+    "split": 0.01,
+    "read_flip": 0.02,
+    "arm_bias": 0.002
+  },
+  "synthetic_nominal": {
+    "postprep_difference_error": {
+      "full_16": {
+        "min": -0.39125361657441105,
+        "max": 0.39324676002910397,
+        "norm": 0.39324676002910397
+      },
+      "logical_9": {
+        "min": -0.39125361657441093,
+        "max": 0.39324676002910386,
+        "norm": 0.39324676002910386
+      },
+      "paired_dark_2_postprep": {
+        "min": -0.19088328051552422,
+        "max": 0.18343778845571584,
+        "norm": 0.19088328051552422
+      }
+    },
+    "programs": {
+      "A": {
+        "probes": {
+          "reset": {
+            "device_model": [
+              0.4801000271530765,
+              0.22943925779938537
+            ],
+            "gate_ideal": [
+              0.621209344379756,
+              0.16304721538702094
+            ],
+            "D_model": 0.2506607693536911,
+            "D_ideal": 0.458162128992735,
+            "difference_error": -0.20750135963904393
+          },
+          "x_plus": {
+            "device_model": [
+              0.44500637054959435,
+              0.25576434913931856
+            ],
+            "gate_ideal": [
+              0.5551927225705323,
+              0.21157112582598137
+            ],
+            "D_model": 0.1892420214102758,
+            "D_ideal": 0.34362159674455095,
+            "difference_error": -0.15437957533427515
+          },
+          "x_minus": {
+            "device_model": [
+              0.44566118850043934,
+              0.2560910856191728
+            ],
+            "gate_ideal": [
+              0.5551927225705335,
+              0.2115711258259821
+            ],
+            "D_model": 0.18957010288126652,
+            "D_ideal": 0.34362159674455145,
+            "difference_error": -0.15405149386328493
+          },
+          "one": {
+            "device_model": [
+              0.3410350366408382,
+              0.3353930961188267
+            ],
+            "gate_ideal": [
+              0.3571428571428641,
+              0.3571428571428641
+            ],
+            "D_model": 0.0056419405220115015,
+            "D_ideal": 0.0,
+            "difference_error": 0.0056419405220115015
+          }
+        },
+        "signed_reconstruction": -0.2075013596390439,
+        "abs_reconstruction": 0.2075013596390439,
+        "max_reset_forward_discrepancy": 8.049116928532385e-16
+      },
+      "B": {
+        "probes": {
+          "reset": {
+            "device_model": [
+              0.22767495575855987,
+              0.48151312865432083
+            ],
+            "gate_ideal": [
+              0.16304721538702063,
+              0.6212093443797561
+            ],
+            "D_model": -0.25383817289576094,
+            "D_ideal": -0.45816212899273545,
+            "difference_error": 0.2043239560969745
+          },
+          "x_plus": {
+            "device_model": [
+              0.2526358215943042,
+              0.4462282997989262
+            ],
+            "gate_ideal": [
+              0.21157112582598112,
+              0.5551927225705324
+            ],
+            "D_model": -0.193592478204622,
+            "D_ideal": -0.3436215967445513,
+            "difference_error": 0.15002911853992928
+          },
+          "x_minus": {
+            "device_model": [
+              0.25320005282988933,
+              0.4434052450047489
+            ],
+            "gate_ideal": [
+              0.2115711258259816,
+              0.5551927225705332
+            ],
+            "D_model": -0.1902051921748596,
+            "D_ideal": -0.3436215967445516,
+            "difference_error": 0.15341640456969202
+          },
+          "one": {
+            "device_model": [
+              0.32864688157270755,
+              0.3347277036443879
+            ],
+            "gate_ideal": [
+              0.35714285714286353,
+              0.3571428571428635
+            ],
+            "D_model": -0.00608082207168037,
+            "D_ideal": 5.551115123125783e-17,
+            "difference_error": -0.006080822071680425
+          }
+        },
+        "signed_reconstruction": 0.20432395609697437,
+        "abs_reconstruction": 0.20432395609697437,
+        "max_reset_forward_discrepancy": 8.326672684688674e-16
+      }
+    }
+  },
+  "synthetic_double_decoherence": {
+    "postprep_difference_error": {
+      "full_16": {
+        "min": -0.5955651441912385,
+        "max": 0.597765295290482,
+        "norm": 0.597765295290482
+      },
+      "logical_9": {
+        "min": -0.5955651441912382,
+        "max": 0.5977652952904817,
+        "norm": 0.5977652952904817
+      },
+      "paired_dark_2_postprep": {
+        "min": -0.29405802615020077,
+        "max": 0.2869625061137586,
+        "norm": 0.29405802615020077
+      }
+    },
+    "programs": {
+      "A": {
+        "probes": {
+          "reset": {
+            "device_model": [
+              0.399111200031826,
+              0.2536000073586865
+            ],
+            "gate_ideal": [
+              0.621209344379756,
+              0.16304721538702094
+            ],
+            "D_model": 0.1455111926731395,
+            "D_ideal": 0.458162128992735,
+            "difference_error": -0.3126509363195955
+          },
+          "x_plus": {
+            "device_model": [
+              0.3797267320540864,
+              0.26769473330421595
+            ],
+            "gate_ideal": [
+              0.5551927225705323,
+              0.21157112582598137
+            ],
+            "D_model": 0.11203199874987047,
+            "D_ideal": 0.34362159674455095,
+            "difference_error": -0.23158959799468049
+          },
+          "x_minus": {
+            "device_model": [
+              0.3786626246909978,
+              0.2692612348045262
+            ],
+            "gate_ideal": [
+              0.5551927225705335,
+              0.2115711258259821
+            ],
+            "D_model": 0.10940138988647163,
+            "D_ideal": 0.34362159674455145,
+            "difference_error": -0.23422020685807982
+          },
+          "one": {
+            "device_model": [
+              0.3194451133946906,
+              0.31311191414142486
+            ],
+            "gate_ideal": [
+              0.3571428571428641,
+              0.3571428571428641
+            ],
+            "D_model": 0.006333199253265753,
+            "D_ideal": 0.0,
+            "difference_error": 0.006333199253265753
+          }
+        },
+        "signed_reconstruction": -0.31265093631959545,
+        "abs_reconstruction": 0.31265093631959545,
+        "max_reset_forward_discrepancy": 8.326672684688674e-16
+      },
+      "B": {
+        "probes": {
+          "reset": {
+            "device_model": [
+              0.2492676136973747,
+              0.3978942175291969
+            ],
+            "gate_ideal": [
+              0.16304721538702063,
+              0.6212093443797561
+            ],
+            "D_model": -0.1486266038318222,
+            "D_ideal": -0.45816212899273545,
+            "difference_error": 0.30953552516091326
+          },
+          "x_plus": {
+            "device_model": [
+              0.2620991465189152,
+              0.37850956193831853
+            ],
+            "gate_ideal": [
+              0.21157112582598112,
+              0.5551927225705324
+            ],
+            "D_model": -0.11641041541940333,
+            "D_ideal": -0.3436215967445513,
+            "difference_error": 0.22721118132514795
+          },
+          "x_minus": {
+            "device_model": [
+              0.26386339356677235,
+              0.3741533812711729
+            ],
+            "gate_ideal": [
+              0.2115711258259816,
+              0.5551927225705332
+            ],
+            "D_model": -0.11028998770440057,
+            "D_ideal": -0.3436215967445516,
+            "difference_error": 0.23333160904015104
+          },
+          "one": {
+            "device_model": [
+              0.3041222390792511,
+              0.31164323383139236
+            ],
+            "gate_ideal": [
+              0.35714285714286353,
+              0.3571428571428635
+            ],
+            "D_model": -0.007520994752141241,
+            "D_ideal": 5.551115123125783e-17,
+            "difference_error": -0.007520994752141297
+          }
+        },
+        "signed_reconstruction": 0.3095355251609131,
+        "abs_reconstruction": 0.3095355251609131,
+        "max_reset_forward_discrepancy": 6.106226635438361e-16
+      }
+    }
+  },
+  "design": {
+    "cap": 0.21,
+    "joint_sampling_risk": 0.005,
+    "joint_systematic_risk": 0.005,
+    "assumed_total_systematic_radius": 0.00025,
+    "aux_shots_per_cell": 8000000,
+    "aux_cells": 12,
+    "total_aux_shots": 96000000,
+    "simultaneous_sampling_radius": 0.0009140987178409621,
+    "predicted_upper_if_estimator_equals_bias": 0.20866545835688485,
+    "adverse_upper_if_physical_bias_is_model_bias": 0.2098295570747258,
+    "n_per_cell_strict_mean_margin_no_systematics": 1070703,
+    "n_per_cell_strict_99pct_event_margin_no_systematics": 4282809,
+    "n_per_cell_strict_99pct_event_margin_with_systematics": 6693710,
+    "sign_shots_per_cell": 20000,
+    "sign_cells": 4,
+    "sign_h": 0.015174271293851465,
+    "sign_margin": 0.007813586405024608
+  },
+  "nominal_seeded_demonstration": {
+    "sampling": "synthetic PCG64 binomial; never device data",
+    "seed": 250021,
+    "ordering": "A, B; x_plus, x_minus, one; pi/2, 3pi/2",
+    "model_counts": {
+      "A": {
+        "x_plus": [
+          3559526,
+          2047516
+        ],
+        "x_minus": [
+          3567706,
+          2049346
+        ],
+        "one": [
+          2726272,
+          2680824
+        ]
+      },
+      "B": {
+        "x_plus": [
+          2022792,
+          3567952
+        ],
+        "x_minus": [
+          2026514,
+          3549069
+        ],
+        "one": [
+          2629867,
+          2678387
+        ]
+      }
+    },
+    "bounds": {
+      "A": {
+        "estimated_bias": -0.20752496232606824,
+        "upper": 0.2086890610439092
+      },
+      "B": {
+        "estimated_bias": 0.20454087899273524,
+        "upper": 0.2057049777105762
+      }
+    },
+    "both_upper_below_cap": true
+  },
+  "seed_policy": "deterministic operator results; synthetic nominal counts use PCG64 seed 250021",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "circuit_sha256": "99a21487f8f4a4c709540242ac31748e8564af5bfe7de5897fe6a7549f21b7e5",
+  "script_sha256": "5a41e6bc3e24ac7ec208d33ac6c6cff97c62f4dfc30bb3d6fd2db9fd3316f182"
+}

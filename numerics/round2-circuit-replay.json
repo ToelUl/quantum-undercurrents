@@ -1,0 +1,148 @@
+{
+  "model_copy_sha256": "99a21487f8f4a4c709540242ac31748e8564af5bfe7de5897fe6a7549f21b7e5",
+  "python": "3.12.13 (main, Mar 20 2026, 00:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "sampling": "deterministic density operators, no shots or RNG",
+  "angles": [
+    1.5707963267948966,
+    4.71238898038469
+  ],
+  "cases": [
+    {
+      "model": "nominal",
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "state": 1,
+      "report": [
+        0.4801000271530759,
+        0.22943925779938457
+      ],
+      "difference": 0.25066076935369136,
+      "estimate": 0.06266519233842284,
+      "target": 0.11454053224818188,
+      "absolute_difference_bias": 0.20750135963903615
+    },
+    {
+      "model": "nominal",
+      "parameters": {
+        "time_scale": 1.0,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "state": -1,
+      "report": [
+        0.2276749557585592,
+        0.48151312865432
+      ],
+      "difference": -0.2538381728957608,
+      "estimate": -0.0634595432239402,
+      "target": -0.11454053224818188,
+      "absolute_difference_bias": 0.20432395609696669
+    },
+    {
+      "model": "double decoherence",
+      "parameters": {
+        "time_scale": 2,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "state": 1,
+      "report": [
+        0.39911120003182515,
+        0.25360000735868626
+      ],
+      "difference": 0.1455111926731389,
+      "estimate": 0.03637779816828472,
+      "target": 0.11454053224818188,
+      "absolute_difference_bias": 0.3126509363195886
+    },
+    {
+      "model": "double decoherence",
+      "parameters": {
+        "time_scale": 2,
+        "pulse_us": 0.03,
+        "leak": 0.002,
+        "phase": 0.015,
+        "prep_angle": 0.02,
+        "split": 0.01,
+        "read_flip": 0.02,
+        "arm_bias": 0.002
+      },
+      "state": -1,
+      "report": [
+        0.2492676136973741,
+        0.39789421752919635
+      ],
+      "difference": -0.14862660383182225,
+      "estimate": -0.03715665095795556,
+      "target": -0.11454053224818188,
+      "absolute_difference_bias": 0.30953552516090527
+    },
+    {
+      "model": "ideal",
+      "parameters": {
+        "time_scale": 0.0,
+        "pulse_us": 0.0,
+        "leak": 0.0,
+        "phase": 0.0,
+        "prep_angle": 0.0,
+        "split": 0.0,
+        "read_flip": 0.0,
+        "arm_bias": 0.0
+      },
+      "state": 1,
+      "report": [
+        0.6212093443797558,
+        0.16304721538702113
+      ],
+      "difference": 0.4581621289927347,
+      "estimate": 0.11454053224818367,
+      "target": 0.11454053224818188,
+      "absolute_difference_bias": 7.16093850883226e-15
+    },
+    {
+      "model": "ideal",
+      "parameters": {
+        "time_scale": 0.0,
+        "pulse_us": 0.0,
+        "leak": 0.0,
+        "phase": 0.0,
+        "prep_angle": 0.0,
+        "split": 0.0,
+        "read_flip": 0.0,
+        "arm_bias": 0.0
+      },
+      "state": -1,
+      "report": [
+        0.16304721538702097,
+        0.6212093443797562
+      ],
+      "difference": -0.45816212899273523,
+      "estimate": -0.11454053224818381,
+      "target": -0.11454053224818188,
+      "absolute_difference_bias": 7.716050021144838e-15
+    }
+  ],
+  "warnings": [],
+  "eta_sep": 0.21436918440897065
+}

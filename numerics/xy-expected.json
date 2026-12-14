@@ -1,0 +1,30 @@
+{
+  "data_class": "Exact ideal-model expectations; no sampled measurements.",
+  "Hilbert_space": "Two qutrits; 9 dimensions; hardware digits 0,1 addressed.",
+  "local_scores": [
+    -1,
+    0,
+    1
+  ],
+  "operator_norm_residual": 0.0,
+  "states": {
+    "plus": {
+      "X_A_Y_B": -0.8017837257372726,
+      "Y_A_X_B": -0.8017837257372726,
+      "inferred_J_over_Delta": 0.11454053224818182,
+      "projected_J_over_Delta": 0.11454053224818188
+    },
+    "minus": {
+      "X_A_Y_B": 0.8017837257372726,
+      "Y_A_X_B": 0.8017837257372726,
+      "inferred_J_over_Delta": -0.11454053224818182,
+      "projected_J_over_Delta": -0.11454053224818188
+    },
+    "equal_mixture": {
+      "X_A_Y_B": 0.0,
+      "Y_A_X_B": 0.0,
+      "inferred_J_over_Delta": -0.0,
+      "projected_J_over_Delta": 0.0
+    }
+  }
+}

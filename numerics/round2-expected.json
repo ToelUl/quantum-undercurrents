@@ -1,0 +1,57 @@
+{
+  "python": "3.12.13 (main, Mar 20 2026, 00:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "system": "Windows-11-10.0.26200-SP0",
+  "seed": null,
+  "inputs": {
+    "probe.json": "fa875630ed825e15b17643acdde84f7949aebbedb541f1eaf189c3a9a5d84668",
+    "geometry.json": "79348cafbe09a15fcb442645b35fa96587d4331de770d1c7848a23df97877b6d"
+  },
+  "script": "2a5bd284da32e94fe1490233770701e51ed6445c83f0b48e01697156047a86d0",
+  "gate_model": "arithmetic from release output",
+  "ideal_difference": 0.4581621289927275,
+  "h": 0.015174271293851465,
+  "capmax": 0.2139067932025123,
+  "margin": 0.007813586405024608,
+  "fit": {
+    "nominal": {
+      "gain": 0.5505681398837966,
+      "offset": -0.001588701771034734,
+      "biasmax": 0.20750135963903615
+    },
+    "double decoherence": {
+      "gain": 0.32099750054814113,
+      "offset": -0.0015577055793416783,
+      "biasmax": 0.3126509363195886
+    }
+  },
+  "tau_in_hopping_units_if_scales_combined": 8.095238095238095,
+  "ramp_survival_if_pair_lifetime_exponential": 0.539211679500719,
+  "tau_for_one_percent_loss": 497.4958123671104,
+  "branch": "positive eigenvalue of projected physical current, tA=1,tB=-1, zero flux, ground energy",
+  "v": [
+    -3.096854467215533,
+    -0.9977321506337034,
+    -1.5896168657575938
+  ],
+  "weights": [
+    0.9442532063037586,
+    0.042786809217380706,
+    0.012959984478861146
+  ],
+  "negativity": 0.3351728844125529,
+  "largest_J": 0.017451756408605263,
+  "relative_position_probabilities": [
+    0.5520825110765777,
+    0.1952512781693753,
+    0.2526662107540473
+  ],
+  "scores": [
+    -0.11390826653533435,
+    -0.2900680116448223,
+    0.4039762781801567
+  ],
+  "snapshot_mean": -0.017451756408605162,
+  "count": 11669,
+  "shot_assumptions": "ideal independent calibrated relative-position outcomes, two-sided 95% width below half signal; excludes loss and all auxiliary settings"
+}

@@ -1,0 +1,433 @@
+Detailed supporting records for Quantum Undercurrents
+
+The following material collects selected v0.23 tabulated values, methods, conventions
+and extended calculations corresponding to shortened passages in the article
+and Supplemental Material. Table numbers and labels in these excerpts refer
+to the v0.23 sources. The excerpts are UTF-8 text with LaTeX mathematics;
+they are supporting records, not standalone TeX source. The file contains
+summaries of the original runs. It does not contain 1,787,040 individual
+trials, or independently reproduce those statistics.
+
+Finite-matrix checks, scan parameters and additional band examples (v0.23 SM lines 48–215)
+
+\noindent\textbf{Reader route.} The proofs and analytical constructions are in main-paper Appendices~\ref{M-app:sec:defs}--\ref{M-app:kick}. Section~\ref{sec:numerics} gives numerical methods and verification; Sec.~\ref{sec:protocol} gives measurement estimators and statistical validation; Sec.~\ref{sec:systematics} gives systematic errors, preparation and scans; Sec.~\ref{sec:extensions} retains further structural properties. The readout sections specify theoretical protocols and their calibration models: local phase-flip dynamics, joint snapshots, and joint correlator measurements.
+
+\section{Numerical methods and verification}\label{sec:numerics}
+Bold symbols denote coordinate vectors; indexed entries are scalars. In particular, $\mathbf V=(V_0,V_1,V_2)$ collects the triangle interaction values $V_r=V(r)$, and $\mathbf p$ collects marginal probabilities. Abstract states retain ket notation.
+This section supplies numerical checks and data for Secs.~\ref{M-sec:model}--\ref{M-sec:witness} and Appendices~\ref{M-app:sec:defs}--\ref{M-app:kick}. Complete analytical proofs are in the main-paper appendices.
+
+\textit{Reproducibility.} The independent matrix checks in Secs.~\ref{sec:v014checks}, \ref{sec:v016checks}, \ref{sec:kick-budget} and \ref{sec:kickchecks} used Python 3.12.13, NumPy 2.5.4 and SciPy 1.18.1 in double precision. The correlation checks are deterministic. The triangle/snapshot, calibrated dark-pair (575 checks) and general phase-flip samples used seeds 16062026, 20261116018 and 2026111701, respectively. The scan ensembles used sequential seeds 20261105 (random couplings) and 20261106 (offset mirror).
+
+\textbf{Quantities and state labels.} All currents use $\hbar=1$. The physical species average is $j_{\rm avg}=(j_A+j_B)/2$, with $j_X=-\langle\partial H/\partial\phi_X\rangle$. True $J$ uses complete marginal spectral blocks [main-text Eq.~\eqref{M-eq:J}], whereas $J^{(T)}$ resolves momenta and $J^{\rm Fourier}[\rho;H_{\rm cal}]$ uses the specified calibration matrix [Eq.~\eqref{M-eq:Fourier-current}]. For a fixed position pairing, $c_{ab}=\langle aa|\rho|bb\rangle$, $q_{\rm leak}=1-\sum_a\langle aa|\rho|aa\rangle$, $W=\sum_{a<b}|c_{ab}|-q_{\rm leak}/2$, and $\Neg=(\|\rho^{T_B}\|_1-1)/2$. Here $\|\cdot\|_1$ is the trace norm and $\|\cdot\|_\infty$ the operator norm; unsubscripted operator norms below mean $\|\cdot\|_\infty$. Numerical tables use occupation-basis conjugation for $D_X=\tfrac12\|\rho_X-\rho_X^*\|_1$, $X=A,B$; Sec.~\ref{sec:PS} gives its more general reference-dependent form. The label $E_\chi$ means the energy of the selected chiral state. In the Hubbard notation, $\uparrow=A$ and $\downarrow=B$; a $C_3$ charge is an eigenvalue of translation, with $\omega=e^{2\pi i/3}$ and $\bar\omega=\omega^*$, and charge 1 denotes its neutral eigenvalue.
+
+\textbf{Scan ensembles.} All hopping graphs in Table~\ref{tab:scan} are nearest-neighbor cycles governed by Eq.~\eqref{M-eq:H}. In the translation-invariant classes, $t_A=t_B=t$ and the site energies vanish, except that the offset-mirror class uses $t_B=0.7t$. The five flux pairs are $(0,\pi)$, $(0.3,\pi)$, $(0.3,0.7)$, $(1.1,2.3)$ and $(0,0)$; the $n=2$ classes use the first, third and fourth pairs. Unlisted interaction separations have $V(r)=0$. For the offset-mirror class, each orbit $r\leftrightarrow1-r$ is assigned a Gaussian value of mean zero and standard deviation $t$, before setting $V(0)=V(1)=-8t$.
+
+In the random-coupling classes, each hopping $t_{X,a}/t$ is uniform on $[0.5,1.5]$, each site energy is Gaussian with mean zero and standard deviation $0.5t$, and $V(a,b)=-8t\delta_{ab}+\xi_{ab}$, with Gaussian $\xi_{ab}$ of mean zero and standard deviation $t$. Bond phases are uniform on $[-\pi,\pi]$ in the complex classes and zero in the real-$H$ class. Draws are independent across species, sites, bonds and ordered $A/B$ site pairs, except in the mirror classes: one draw per reflection orbit imposes $t_{X,a}=t_{X,-a-1}$, $\theta_{X,a}=\theta_{X,-a-1}$, $\epsilon_{X,a}=\epsilon_{X,-a}$ and $V(a,b)=V(-a,-b)$, with indices modulo $N$. Each instance draws $N$ uniformly from the integer ranges in the caption.
+
+\textbf{States included in the scan.} We select eigenstates that are nondegenerate in energy or distinguished by momentum or species-averaged physical current, have nonzero Schmidt weights separated by more than $10^{-7}$, and have Schmidt rank $r\ge3$. Candidate antiunitaries are $\Theta=(U_A\mathscr K)\otimes(U_B\mathscr K)$, where $U_A$ and $U_B$ range independently over $\mathbf{1}$ and all reflections $\mathcal R_c$, each optionally composed with that species' conjugation gauge. The two species may have different reflection centers, $c_A\neq c_B$. A state counts as invariant if $|\bra\Psi\Theta\ket\Psi|>1-10^{-8}$ for some enumerated $\Theta$ commuting with $H$. The enumeration is not exhaustive over all product antiunitaries. ``Non-invariant'' therefore means ``not protected by an enumerated $\Theta$'', and the scan supports, but does not prove, the absence of other protections.
+
+\begin{table}[h]
+\caption{Test of Theorem~\ref{M-thm:1} on $27{,}046$ eigenstates selected by the criteria above. Translation-invariant rings have an on-site attractive term $V(0)=-8t$. ``$V$ even'': $V(\pm1)=0.7t$; ``$V$ odd'': $V(+1)=0.7t$, $V(-1)=-0.3t$. Because $V(0)$ is the only value $-8t$, any mirror center must have $\delta=0$, so ``$V$ odd'' is not mirror symmetric about any center. The offset-center-mirror class has $V(0)=V(1)=-8t$, random $V(r)=V(1-r)$ otherwise, and $t_B=0.7t_A$; it is protected only by $(\mathcal R_c\mathscr K)\otimes(\mathcal R_{c+1}\mathscr K)$. Restricting the search to coincident mirror centers ($c_A=c_B$) classifies all 927 states in this class as non-invariant with $J=0$ (median $|J|=9\times10^{-16}$). ``Invariant'': left invariant by an enumerated product antiunitary symmetry of $H$. Ring classes with $n=1$ use $N=3$--$8$ and five flux pairs $(\phi_A,\phi_B)$; ring classes with $n=2$ use $N=4$--$7$ and three flux pairs. Random classes use $150$ ($n=1$) or $25$ ($n=2$) instances with $N=3$--$7$ or $N=4$--$6$. Median $|J|$ of the non-invariant states: $0.33t$, $0.045t$, $0.24t$, $0.24t$ for the four non-invariant classes, in table order.}
+\label{tab:scan}
+\begin{ruledtabular}
+\begin{tabular}{p{0.38\textwidth}rrlrl}
+Class & admissible & invariant & max $|J|$ (invariant) & non-invariant & $|J|>10^{-6}$ \\ \hline
+translation-invariant ring, $n=1$, $V$ even & 778 & 778 & $9.3\times10^{-13}$ & 0 & -- \\
+same, on-site $V$ only & 780 & 780 & $1.7\times10^{-14}$ & 0 & -- \\
+same, $V$ odd & 781 & 0 & -- & 781 & 100\% \\
+same, offset-center mirror $V(r)=V(1-r)$, $t_B=0.7t_A$ & 927 & 927 & $2\times10^{-13}$ & 0 & -- \\
+random-coupling ring, mirror-symmetric, flux, $n=1$ & 4025 & 4025 & $1.5\times10^{-13}$ & 0 & -- \\
+random-coupling ring, no spatial symmetry imposed, complex phases, $n=1$ & 4269 & 0 & -- & 4269 & 99.7\% \\
+random-coupling ring, no spatial symmetry imposed, real $H$ (protected by $\mathscr K$), $n=1$ & 4080 & 4080 & $0$ & 0 & -- \\
+ring, $n=2$ fermions, $V$ even & 2135 & 2135 & $2.6\times10^{-13}$ & 0 & -- \\
+ring, $n=2$ fermions, $V$ odd & 2160 & 0 & -- & 2160 & 100\% \\
+ring, $n=2$ hard-core bosons, $V$ even & 2140 & 2140 & $3.3\times10^{-12}$ & 0 & -- \\
+ring, $n=2$ hard-core bosons, $V$ odd & 2159 & 0 & -- & 2159 & 100\% \\
+random-coupling ring, mirror-symmetric, $n=2$ fermions, flux & 2812 & 2812 & $8.7\times10^{-12}$ & 0 & -- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Ordinary repulsive Hubbard triangle, doublon band, $U=8t$ unless stated. Here $\max|J|$ is the largest absolute current between complete Schmidt spectral blocks, as defined in Eq.~\eqref{M-app:eq:Jdef}. The first two rows have $t_\downarrow=t_\uparrow$ and two spectral blocks (Prop.~\ref{M-app:prop:swap}); their zero entries follow from stationarity (Prop.~\ref{M-app:prop:degobs}). Currents assigned to individual Schmidt vectors within a degenerate eigenspace depend on the chosen basis. Numerical residuals are retained in the remaining rows. With $t_\downarrow=t_\uparrow$ and $V(\pm1)=(0.7,-0.3)t$, two basis choices within the degenerate eigenspace give individual-channel currents differing by about $0.036t$; those values are basis dependent and are not true block currents. The remaining rows have $t_\downarrow=0.7\,t_\uparrow$. ``Flux'' is $\phi=0.5$ on both species.}
+\label{tab:doublon}
+\begin{ruledtabular}
+\begin{tabular}{llllll}
+Setting & $E/t$ & Schmidt spectrum $\mathbf{p}$ & $\max|J|/t$ & $\Neg$ & $W/\Neg$ \\ \hline
+$t_\downarrow=t_\uparrow$, $V$ even, chiral doublet ($\omega,\bar\omega$) & 8.2749 & (0.522, 0.239, 0.239) & 0 & 0.94538 & 1.00000 \\
+$t_\downarrow=t_\uparrow$, $V$ even, $C_3$ charge 1 & 8.7446 & (0.439, 0.439, 0.123) & 0 & 0.90279 & 1.00000 \\
+$t_\downarrow=0.7t_\uparrow$, $V$ even, chiral doublet & 8.2081 & (0.490, 0.280, 0.230) & $1\times10^{-16}$ & 0.95976 & 1.00000 \\
+$t_\downarrow=0.7t_\uparrow$, $V$ even, flux, lowest doublon & 8.1093 & (0.439, 0.312, 0.249) & $3\times10^{-16}$ & 0.97941 & 1.00000 \\
+$t_\downarrow=0.7t_\uparrow$, $V(\pm1)=(0.7,-0.3)t$, chiral doublet & 8.2144 & (0.495, 0.278, 0.227) & 0.179 & 0.95735 & 0.99983 \\
+same, $U=16t$ & 16.1033 & (0.410, 0.311, 0.279) & 0.189 & 0.98993 & 0.99999 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For one particle per species, let $P_{\rm pair}=\sum_a|aa\rangle\langle aa|$ and $P_{\rm sing}=\mathbf1_9-P_{\rm pair}$, whose rank is six. The doublon-decay model mixes the specified chiral doublon $|\psi_{\rm d}\rangle$ with the uniform singlon state:
+\begin{equation}
+\rho_{\rm sing}(\varepsilon)=(1-\varepsilon)|\psi_{\rm d}\rangle\langle\psi_{\rm d}|+\frac{\varepsilon}{6}P_{\rm sing}.
+\label{eq:singlon-noise}
+\end{equation}
+The separate white-noise model for the attractive contact state $|\psi_{\rm c}\rangle$ is $\rho_{\rm white}(\varepsilon)=(1-\varepsilon)|\psi_{\rm c}\rangle\langle\psi_{\rm c}|+\varepsilon\mathbf1_9/9$, with $0\le\varepsilon\le1$. In each case $\varepsilon^*$ is the boundary up to which the stated positive witness or negativity persists. Under uniform admixture of the singlon manifold with weight $\varepsilon$, the chiral doublon state at $U=8t$ keeps $W>0$ up to $\varepsilon^*=0.654$. At every sampled $\varepsilon\le0.5$, $W=\Neg$ to four digits; at $\varepsilon=0.7$, $\Neg=0$. For the attractive contact trimer at $U=8t$ under white noise, the grid-based thresholds are approximately $\varepsilon^*=0.725$ for $W$ and $0.780$ for $\Neg$. The largest difference between bisection and the grid thresholds over the four interaction strengths is $5.31\times10^{-4}$.
+
+\textbf{Data behind main-text Tables~\ref{M-tab:interaction_controls} and \ref{M-tab:zero_current_mixtures}.} Table~\ref{tab:fig1} lists the values. The model is constructed in the occupation basis. For the Gibbs state of the mirror-asymmetric Hamiltonian, the stored temperature samples bracket the sign change of $W$ between $T/t=2.45265$ and $2.51347$, while $\Neg$ is positive at $T/t=2.75673$ and numerically zero at $2.81755$ (main-text Fig.~\ref{M-fig:3}). These are sampling brackets, not statistical confidence intervals or thermodynamic transition temperatures. As $T\to0$, the Gibbs state tends to the equal chiral mixture.
+
+\begin{table}[h]
+\caption{Values behind main-text Tables~\ref{M-tab:interaction_controls} and \ref{M-tab:zero_current_mixtures}. Two-species triangle, $t_B=-t_A=-t$, positive-current chiral state; ``mixture'' and ``Gibbs'' refer to the mirror-asymmetric Hamiltonian. For the four pure-state rows, $(V(0),V(1),V(2))/t$ is respectively $(0,0,0)$, $(-8,0,0)$, $(-8,-8,0)$ and $(-8,0.5,-0.5)$. On-site attraction means $V(r)=-U\delta_{r,0}$ with $U>0$; the offset-center mirror obeys $V(r)=V(1-r)$. The physical-current and spectral-current columns are divided by $t$; $\max|J|$ refers to complete Schmidt spectral blocks, as in main-text Table~\ref{M-tab:interaction_controls}. The auxiliary pair-coherence circulation $j_{\rm pair}=(2/3)\sum_a\Img\rho_{aa,(a+1)(a+1)}$ is dimensionless; indices are modulo three. The one-sided chiralities are $D_X=\tfrac12\|\rho_X-\rho_X^*\|_1$, distinct from currents. The signed $J^{(T)}$ uses the oriented momentum edges $0\leftarrow1$, $1\leftarrow2$, $2\leftarrow0$, with momenta in units of $2\pi/3$; stationarity makes these three values equal [Eq.~\eqref{eq:Jest}]. Main-text Table~\ref{M-tab:zero_current_mixtures} and Fig.~\ref{M-fig:3} display its magnitude. Entries below $10^{-14}$ are written as 0. Schmidt spectra of the mixed states contain a doubly degenerate value (Prop.~\ref{M-app:prop:Kdeg}), so their block currents vanish while $J^{(T)}$ does not (Prop.~\ref{M-app:prop:mixed}).}
+\label{tab:fig1}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccc@{\hspace{1.2em}}l}
+State & $j_{\rm avg}/t$ & $j_{\rm pair}$ & $\max|J|/t$ & $J^{(T)}/t$ & $\Neg$ & $W$ & $D_A$ & $D_B$ & spec.\ of $\rho_A$ \\ \hline
+No interaction & 0.2887 & 0.1925 & 0 & 0 & 0 & 0 & 0 & 1 & (1) \\
+On-site attraction & 0.1319 & 0.5302 & 0 & 0 & 0.8774 & 0.8774 & 0.115 & 0.342 & (0.599, 0.258, 0.143) \\
+Offset-center mirror & 0.2236 & 0.2790 & 0 & 0 & 0.5874 & 0.2248 & 0.141 & 0.633 & (0.803, 0.169, 0.028) \\
+Mirror asymmetric & 0.1322 & 0.5298 & 0.1547 & $-0.1547$ & 0.8768 & 0.8764 & 0.115 & 0.342 & (0.600, 0.258, 0.142) \\
+equal chiral mixture & 0 & 0 & 0 & $-0.1547$ & 0.4196 & 0.4176 & 0 & 0 & (0.600, 0.200, 0.200) \\
+Gibbs, $T=0.5t$ & 0 & 0 & 0 & $-0.1587$ & 0.2689 & 0.2671 & 0 & 0 & (0.572, 0.214, 0.214) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Additional checks of the analytical results}\label{sec:additionalchecks}
+
+\textbf{Main-text Table~\ref{M-tab:interaction_controls} and Fig.~\ref{M-fig:2}: numerical conventions.}
+Within each ground-state doublet used for the four controls and the response scan, we diagonalize the species-averaged physical-current operator and select its positive-current eigenvector. The flux derivative uses the whole-ring phase and the forward direction $a\to a+1$.
+The response scan retains 33 equally spaced samples over $|\lambda/t|\le0.8$; every second exact-current marker is drawn (17 markers), while the analytic line uses all samples. The slope is the two-term response, not a fit. The signed current labels follow decreasing Schmidt weights; the source circulation uses the opposite edge direction.
+The table displays magnitudes below $10^{-14}$ as zero. We use a $10^{-9}$ eigenvalue-merging tolerance to assemble full spectral projectors; this tolerance is separate from display rounding and from the $10^{-10}$ numerical-zero acceptance bound used in the independent reconstruction. The fixed-$K$ residual in Fig.~\ref{M-fig:2}(b) is below $4\times10^{-16}t$.
+Appendix~\ref{M-app:sec:anchoredcross} specifies the common energy, sector eigenstates, and phase anchor; the fixed-$K$ bars show $\bm{\phi}_1$, while the cross-$K$ bars show the stated superposition of $\bm{\phi}_1$ and $\bm{\phi}_2$. The two bars at equal weight belong to one Schmidt spectral block, not to two momentum sectors. No fixed-sector $J^{(T)}$ is assigned to the cross-$K$ superposition.
+
+In 2000 random pure states ($d_A,d_B\le4$) with random $H_{AB}$, the largest ratio of the current-based lower bound to the actual linear entropy was $0.454$. This is a sampled maximum, not an optimal constant.
+
+We checked the mirror condition of Appendix~\ref{M-app:sec:rings} numerically for $N=4$--$7$, $V(r)=V(1-r)$ random, $t_B=0.6\,t_A$ and unequal fluxes: all $|J|<10^{-13}$ in the twelve sampled mirror-symmetric instances, whereas the four mirror-asymmetric controls have median $|J|$ between $0.0483t$ and $0.115t$.
+
+The species-exchange constraint of Proposition~\ref{M-app:prop:swap} was checked numerically: every eigenstate at $N=3$--$5$ with flux $0.5$ on both species and $V(\pm1)=(0.7,-0.3)t$ has such a degenerate pair (Schmidt gaps $<10^{-14}$). Making the hoppings unequal, $t_B=0.7\,t_A$, lifts the degeneracy for all of these states: every Schmidt gap exceeds $10^{-7}$.
+
+\phantomsection\label{case:fixedsector}
+For identical species on the triangle, the symmetry-resolved currents can remain nonzero while the complete-block currents vanish. This is the spectral masking discussed in main-text Sec.~\ref{M-par:resolution}: complete-block aggregation removes the resolved circulation. Take $t_A=t_B=t$, a phase $0.3$ on every bond of both species, $\mathbf{V}=(0.2,1.7,-0.8)t$ (no mirror center), and $K=0$. The sector energies $(-3.62860577,\,1.61350620,\,3.11509957)t$ are nondegenerate and $\Phi=-1.225913565293$. All three eigenstates have Schmidt weights of the form $(p,p',p')$ and block currents below $10^{-16}t$. Their symmetry-resolved current magnitudes $|J^{(T)}|$ are $0.0204t$, $0.0917t$ and $0.0713t$. We obtained these values by building the full $9\times9$ Hamiltonian and the spectral projectors of $\rho_A$. Over 300 random identical-species instances (2700 sector eigenstates), the number of blocks never exceeds two and $\max|J|=2.3\times10^{-15}t$. With $t_A\neq t_B$ (300 random instances, 2700 eigenstates), every eigenstate has distinct Schmidt weights (smallest gap $1.9\times10^{-5}$), $|J-J^{(T)}|<2\times10^{-15}t$, and $J\neq0$ in all of them. With $t_A\neq t_B$ and a mirror-symmetric $V$ (1800 eigenstates), every block current is below $4\times10^{-15}t$.
+
+Numerically, for $N=3$--$7$ and 40 random instances each (random hoppings, fluxes and $V$), mirror-symmetric $V$ gives $\max|J^{(T)}|=5.0\times10^{-13}t$ and $\max|\sin\Phi|=5.2\times10^{-14}$ over all nondegenerate sectors. For generic $V$, every eigenstate of every sector has $|J^{(T)}|>10^{-8}t$. Outside this family the Schmidt basis depends on the state, and the analogue of $\Phi(C)$ mixes state and Hamiltonian data.
+
+For $t_A=-t_B=t$, $V(0)=-8t$ and $V(\pm1)=\pm\lambda$, Eq.~\eqref{M-app:eq:linresp} gives the exact oriented slope $-0.30996198$ at $\lambda=0$ for the ground member in each chiral sector. In order $K=+2\pi/3,-2\pi/3$, varying the coupling at fixed state gives $-0.33772817,-0.45396391$ (relative errors $8.96\%,46.46\%$). The change of eigenvector supplies the rest. At $\lambda=0.5t$ the exact magnitude is $0.1547t$ and the linear estimate is $0.1550t$.
+
+The circulation is odd under $\mathscr K$ (Prop.~\ref{M-app:prop:odd}): the two members of the doublet carry $J_{12}=J_{23}=J_{31}=\pm0.154703\,t$ at $\lambda=0.5t$.
+
+For $\phi_A=0$, $\phi_B=\pi$, $V(0)=-8t$, $V(\pm1)=(0.7,-0.3)t$, the ground-doublet value falls from $0.156t$ at $N=3$ to $0.034t$ at $N=8$.
+
+Direct numerical comparison gives $|W-\Neg|<10^{-15}$ for the attractive contact trimer at $U/t=2,8$. The $N=3$--$8$ rings at $U=8t$ and the repulsive contact doublon bands sampled at $U/t\in\{4,8,16,32\}$ and common flux $\phi\in\{0,0.5\}$ also agree at the displayed precision (Sec.~\ref{sec:numerics}). For the sampled mirror-asymmetric families, $W/\Neg$ also remains close to one. For the chiral ground doublet with $V(\pm1)=(0.7,-0.3)t$ at $N=3$--$8$, $W/\Neg=0.9995$--$0.9996$. For the sampled mirror-asymmetric doublon bands at zero flux, $W/\Neg\ge0.9939$ at $U=4t$ and $W/\Neg\ge0.9994$ at $U/t=8,16,32$.
+
+For the mirror-asymmetric triangle and high-temperature coefficient in Appendix~\ref{M-app:thermal}, the numerical values of $(T/t)^2J^{(T)}_\circ/t$ are $-0.5883$, $-1.3397$, $-1.8270$, $-2.0308$, $-2.0446$ and $-2.0448$ at $T/t=2$, 4, 8, 32, 256 and 2048.
+
+\subsection{Superpositions in a degenerate energy subspace}\label{sec:crosshistory}
+
+For the mirror-asymmetric ring, Fig.~\ref{M-fig:2}(b) and Appendix~\ref{M-app:sec:anchoredcross} specify the relative phase and give the current of a cross-sector superposition. Mirror symmetry protects a state only when that state is invariant under the product antiunitary. In the contact model with $t_B=-t_A$ and $V(0)=-8t$, equal-weight conjugate-sector superpositions have $|J|<2\times10^{-16}t$, whereas unequal weights give a sampled maximum of $0.0244t$. For identical species with contact interaction the sampled maximum is $0.04593t$. Each maximum is over 543 superpositions of the lowest degenerate pair.
+
+\subsection{Computational checks and provenance}\label{sec:completionstats}
+For the readouts in Sec.~\ref{M-sec:exp}, systematic-error tests use twenty independently seeded realizations. A separate tensor-index reconstruction checks the eight specified controls, the three-channel dark example, spectral projectors and partial-transpose negativity.
+
+The extrema from finite phase grids refer to the sampled points. The accompanying reproducibility records identify the numerical platform and random-number generator used for each comparison.
+
+\subsection{Correlation bounds and spectral moments}\label{sec:v014checks}
+For the Gibbs example, two independent calculations compare an explicit $9\times9$ site Hamiltonian and partial traces with three $3\times3$ momentum Hamiltonians and a common partition function. Tolerances are $5\times10^{-12}$ for state identities and residuals, $10^{-11}$ between constructions and $2\times10^{-11}$ for spectral moments. Marginal eigenvalues are grouped at $10^{-10}$.
+
+For the main-text Gibbs example, $t_A=t$, $t_B=-t$, $\mathbf V=(-8,0.5,-0.5)t$, $T=20t$, and the total flux is $\phi_A=0.2$, not the phase on each bond. Uniform forward A bonds carry phase $0.2/3$ and B bonds carry zero phase. The site basis is $|a,b\rangle$ with index $3a+b$; $|k\rangle=3^{-1/2}\sum_a e^{ika}|a\rangle$, with $k_m=2\pi m/3$ for $m=0,1,2$. The two constructions differ by at most $8.4\times10^{-17}$ in density-matrix entries and $2.3\times10^{-16}t$ in true currents. The stationarity residual is below $5.6\times10^{-17}t$. The minimum partial-transpose eigenvalue is $0.0851297138$, while the stronger purity criterion in Appendix~\ref{M-app:separable} certifies separability. The values are $C_{\rm spec}=0.01918049723$ nats and $I(A{:}B)=0.01918049792$ nats. With $\|H_{AB}\|_\infty=8t$, the lower bound in Eq.~\eqref{M-eq:correlation-bound} is $1.97022\times10^{-7}$ nats. The physical current is $j_A=-0.0001629375710t$; $j_B=3.95\times10^{-12}t$ is retained as a numerical value, not an exact zero claim.
+
+\begin{table}[h]
+\caption{Independent controls at $T=20t$, with $t_A=t$, $t_B=-t$ and zero site energies. Unless specified, $\mathbf{V}=(-8,0.5,-0.5)t$ and $\phi_B=0$. The current orientation is $0\leftarrow1$, $1\leftarrow2$, $2\leftarrow0$. Spectral ranks refer to complete eigenspaces. The last row deliberately changes the total flux by treating $0.2$ as a bond phase; it tests the convention and is not the primary state.}
+\label{tab:v014controls}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Case & ranks & $\max|J|/t$ & $J^{(T)}_\circ/t$ & $\Tr\rho^2$ \\
+\hline
+$\phi_A=0.2$ & $(1,1,1)$ & $0.00502183187$ & $-0.00502183187$ & $0.11662437836$ \\
+Zero flux & $(1,2)$ & $0$ & $-0.00502182818$ & $0.11662491387$ \\
+Contact $\mathbf{V}=(-8,0,0)t$, $\phi_A=0.2$ & $(1,1,1)$ & $<9\times10^{-17}$ & $<10^{-16}$ (absolute) & $0.11659756446$ \\
+Bond phase $0.2$, hence $\phi_A=0.6$ & $(1,1,1)$ & $0.00502186050$ & $-0.00502186050$ & $0.11662022144$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The zero-flux control merges two momentum channels, giving true $J=0$ despite $J^{(T)}\ne0$. The contact control has distinct marginal weights but vanishing currents to numerical precision. The deliberately wrong phase changes the marginal probabilities to $(0.36640889,0.32219283,0.31139828)$ and $j_A$ to $-0.000463091094t$, while the high-temperature circulation changes only slightly. Agreement in that circulation alone therefore does not validate the flux convention.
+
+For the noisy dark pair, independent checks at $\eta=0.1$ and $1/8$ confirm identical complete marginals, stationarity, opposite true currents and purities $0.12$ and $0.125$. The positive-oriented currents are $0.01145405322\Delta$ and $0.01431756653\Delta$, respectively. At $\eta=0$ the marginal is one rank-three block and the current matrix is a single zero entry. The pure state at $\eta=1$ provides a check on the sign and scaling of the current. Degenerate pure-state controls also distinguish the two entropies: Schmidt probabilities $(0.4,0.4,0.2)$ give $C_{\rm spec}=H(0.8,0.2)=0.50040242$ nats and $S(\rho_A)=1.05492017$ nats, while a maximally entangled qutrit pair has $C_{\rm spec}=0$ and $S(\rho_A)=\ln3$.
+
+For the white-noise family the exact separable interval with nonzero currents extends to $\eta_{\rm sep}=0.2143691844$ (Appendix~\ref{M-app:noisy-dark}). Direct partial transposition gives zero minimum eigenvalue at the endpoint and a negative one above it. Separability up to and including the endpoint follows from the pure-state random robustness.
+
+The finite tests satisfy Eq.~\eqref{M-eq:correlation-bound}; its general validity rests on the analytic proof, not these samples. The cubic identity and the moments $m=0,1,2$ were independently checked in each sector for $\mathbf{V}/t=(-8,0.5,-0.5)$, $(-8,0,0)$ and $(0.3,-1.2,2.7)$; the largest dimensionless residual is $2.7\times10^{-14}$ after dividing each moment of order $m$ by $t^{m+1}$. For the primary interaction the coefficient is $-2.04478220338t^3$. At $T/t=100,200,400$, $(T/t)^2J^{(T)}_\circ/t$ is $-2.0433618583$, $-2.0444283467$ and $-2.0446939037$, approaching the coefficient in Eq.~\eqref{M-app:eq:thermal-polynomial}. These finite-temperature checks test the coefficient at the stated points; a uniform remainder bound would require a separate argument.
+
+\subsection{Independent checks of the exact triangle and snapshot formulas}\label{sec:v016checks}
+Independent finite matrices test the sector and thermal currents in Eqs.~\eqref{M-eq:exact-triangle} and~\eqref{M-eq:thermal-exact}, the snapshot identity in Eq.~\eqref{M-eq:snapshot} and the error model of Sec.~\ref{sec:snapshot}. Errors below are absolute in the corresponding matrix units.
+
+For 80 random Hermitian three-channel matrices, inversion of the three energy moments agreed with direct eigenvector currents to $2.00\times10^{-15}$. Fifteen thermal boundary cases, including repeated energies, compared a matrix exponential with the positive simplex integral in Eq.~\eqref{M-app:eq:positive-divdiff}; their maximum difference was $2.51\times10^{-16}$. A separate near-degenerate phase-$10^{-5}$ case gave $3.97\times10^{-12}$ for moment inversion. Ten full nine-dimensional snapshot operators included constant interactions, all three offset-mirror arrangements and zero hopping; their maximum elementwise difference from the position-diagonal estimator was $1.34\times10^{-15}$. Reversing the edge orientation or omitting the average factor each produced an error exceeding $3.27$ in a nonzero control. A fixed-amplitude phase derivative with centered step $10^{-5}$ agreed with the eigenstate current to $2.26\times10^{-11}$.
+
+The error model was also checked against 1000 independently drawn probability distributions, outcome-dependent retention laws, confusion matrices and interaction calibrations. No systematic bias exceeded the bound in Eq.~\eqref{eq:snapshot-error}. For $\mathbf{P}=(0.2,0.5,0.3)$, $\mathbf{V}=(-8,0.5,-0.5)t$, $M=40$ and $\delta=0.05$, exact enumeration of all 861 multinomial outcomes gave coverage $0.9982754174$ for the ideal-score Hoeffding interval. This enumeration checks the analytical guarantee. These checks concern the stated finite-dimensional identities and conditional measurement model.
+
+Calibration/simulation examples (v0.23 SM lines 334–374)
+
+\textit{Independent finite checks.} A nine-dimensional calculation tests the analytic constants, both current signs, finite-time evolution and 260 nonzero-systematic implementations. The largest tested deterministic estimator bias was $0.00259646$, within the conservative deterministic allowance $0.03335805$. One specified imperfect positive-state implementation gives mean $0.11481515$; synthetic endpoint counts $(358435,391175)$ yield $\widehat J=0.10913333$ and interval $[0.06565910,0.15260756]$. These generated counts illustrate the estimator, while the analytic bound supplies the coverage guarantee. The identity and finite-difference tolerances are $2\times10^{-12}$ and $2\times10^{-10}$.
+
+\subsection{Two-transmon compilation and experimental budgets}\label{sec:chip-design}
+For main-text Fig.~\ref{M-fig:dark-readout} and Sec.~\ref{M-sec:chip}, use hardware digits $a,b=0,1,2$. A local unitary $L$ prepares the three bright amplitudes from $|0\rangle$. With $S|a,b\rangle=|a,b+a\bmod3\rangle$ and $U_{\rm enc}=S(L\otimes I)$, the entire nine-dimensional evolution is
+\[
+U_{\rm enc}\,\exp(-iu|00\rangle\langle00|)\,U_{\rm enc}^\dagger .
+\]
+Apply $U_{\rm enc}^\dagger$ first. For each dark preparation use two adjacent rotations and a diagonal frame on $A$ to prepare its complex amplitudes, then apply $S$.
+
+\textit{Native operations.} The Q5/Q6 gate is $CZ^\dagger|a,b\rangle=e^{-2\pi iab/3}|a,b\rangle$~\cite{GossChip}. Fourier conjugation on $B$ gives either direction of $S$. To synthesize the central phase, use $a,b,b+a,b-a$ over $\mathbb Z_3$. Their zero indicators sum to $1+3\,\mathbf1_{a=b=0}$. Apply $-u/3$ to each zero indicator, computing and uncomputing each sum or difference on $B$ with $S$ or $S^\dagger$. The product gives the joint phase up to a scalar. After its removal the compiled operator agreed with the matrix exponential within $1.1\times10^{-14}$ in operator norm over 65 angles. Counts below include the local Fourier rotations.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+Stage & $CZ^\dagger$ & Rotations & Frames & Time ($\mu$s)\\ \hline
+Preparation & 1 & 8 & 3 & 0.82\\
+Local reversal & 0 & 0 & 1 & 0\\
+Evolution at $u=\pi/2$ & 6 & 40 & 16 & 4.68
+\end{tabular}
+\end{center}
+Using the measured 580 ns entangler and an assumed 30 ns per rotation gives the sequential times above, before reset and detection. The programmed phase sets $u$. Diagonal frames take zero time and propagate to subsequent drives relative to the interaction phase.
+
+\textit{Illustrative noise model.} After each timed operation, apply independent four-level ladder relaxation and Markovian dephasing. Use the Q5/Q6 central values for $T_1^{01}=(45,58)$, $T_1^{12}=(33,28)$, $T_{2,\mathrm{Ramsey}}^{01}=(36,76)$ and $T_{2,\mathrm{Ramsey}}^{12}=(10,18)$, all in $\mu$s (Supplementary Table 2 of Ref.~\cite{GossChip}). The model uses independent phase diffusion on the projectors onto levels $\ge1$ and $\ge2$, with rates chosen to reproduce those two adjacent coherences. The higher coherences follow from that assumption. After each entangling gate, a site in hardware level 2 leaks to level 3 with probability 0.002, and the model adds a 0.015-rad error on $|22\rangle$ in hardware notation. It applies a 0.02-rad adjacent-level preparation rotation, gives the paired dark vector with coefficients $\mathbf x=(2,-1,0)^T/\sqrt5$ an extra phase $-0.01u$ immediately before the compiled evolution, flips the binary readout with probability 0.02 and shifts the recorded detection probabilities by 0.002 in opposite directions in the two arms. These error amplitudes are design inputs. The reported single-gate process fidelity does not determine them. Let $p$ be the probability of hardware level 1 on $A$ in the simulated state just before detection. For $|\Psi_\pm\rangle$, the probability that the detector reports this outcome is $0.96p+0.02\pm0.002$, with the sign set by the preparation. At a quarter period the report probabilities round to 0.480 and 0.228. The unrounded probabilities give a contrast of 0.252425. Doubling the relaxation and dephasing rates gives a contrast of 0.14984. Retaining the nominal model, the finite-difference estimates from the report probabilities at $u=0.15$ are $+0.06183$ and $-0.05938$ in units of $\Delta$.
+
+\textit{Sample sizes for the readout tests.} Allocate failure probability 0.04 to counts and 0.01 to independently established calibration caps within each task. With $n$ independent trials per arm, a two-sided Hoeffding half-width for the difference of binary means is $h=\sqrt{\ln(2/0.04)/n}$. At $n=512$ and differential readout/drift bias at most 0.02, the lower confidence endpoint is at least $0.252425-2h-0.02\simeq0.05760$ on the counting event at the design mean. This bound concerns distinguishability of the device outputs. For simultaneous signs, take $10^6$ trials per arm and endpoint at $u=0,0.15$ ($4\times10^6$ total). The two difference intervals have counting half-width $h_s=\sqrt{\ln(4/0.04)/10^6}$. The ideal finite-time curvature allowance is $u\sqrt{10}/28$ in current units. For each preparation, take the probability that the detector reports hardware level 1 at $u=0.15$ minus the corresponding probability at $u=0$. Its systematic bias is the deviation of that difference from the ideal change in probability. Let $j_{\min}\simeq0.05938$ be the smaller magnitude of the two modeled current estimates in units of $\Delta$. At these design means, a sufficient condition to resolve both signs is that the upper bound on the absolute bias for each preparation lie below $2u(j_{\min}-u\sqrt{10}/28)-2h_s\simeq0.00844$. Relative to the ideal endpoint differences, the modeled errors are 0.01608 and 0.01603. Both exceed the 0.01273 allowance of this criterion at the same delay even in the infinite-sample limit. Independently certified calibration bounds for a sign test under the target Hamiltonian are given in Sec.~\ref{sec:kick-budget}.
+
+\textit{Two finite delays on each preparation.} In each trial record whether the detector reports hardware level 1. For each dark preparation define $D$ as its report probability at $\pi/2$ minus that at $3\pi/2$, and $D_* = 4J_{1\leftarrow2}/\Delta$ as the ideal difference. Interleave both delays and both preparations. The simulated probabilities at the two delays are $(0.48010,0.22944)$ for the positive-current state and $(0.22767,0.48151)$ for the negative-current state. The absolute biases $|D-D_*|$ are 0.20750 and 0.20432. Doubling the decoherence rates gives differences $+0.14551,-0.14863$ and biases 0.31265 and 0.30954. The programmed angle changes between delays; the ideal periodicity imposes no periodicity on device errors.
+
+Use $n=20{,}000$ independent binary trials at each delay for each preparation ($80{,}000$ readouts). Write $\widehat D$ for the difference of observed fractions. Hoeffding's inequality for the difference of two independent means and a union bound over both preparations give $|\widehat D-D|\le h=\sqrt{\ln(4/0.04)/n}=0.0151743$ simultaneously with probability at least 0.96. Suppose a separate joint calibration bounds $|D-D_*|\le c=0.210$ in both preparations with confidence 0.99. The simultaneous current intervals are then $\Delta[\widehat D-(c+h),\widehat D+(c+h)]/4$ with coverage at least 0.95. Their half-width is $0.05629\Delta$. For either target $|D_*|=0.458162>2(c+h)=0.45035$, so on the joint event both intervals exclude zero with the correct signs. The modeled biases at the nominal settings meet the assumed cap; the doubled-rate biases exceed it.
+The nominal maximum bias lies $0.002499$ below the specified cap. At this shot count the strict ceiling is $c<|D_*|/2-h=0.213907$ (rounded). The remaining margin $|D_*|-2(c+h)=0.007814$ is $1.7\%$ of the ideal difference. A two-point fit $D=\kappa D_*+b$ gives $(\kappa,b)=(0.55057,-0.00159)$ at nominal noise and $(0.32100,-0.00156)$ at doubled decoherence. These fits describe the two simulated inputs. A sign certificate based on gain would require an independently bounded positive gain, offset and residual error for the target preparations.
+One way to establish the cap independently is to characterize the complete pulse, evolution and detection sequence at each delay using trusted, informationally complete reference preparations. Let $F$ be the difference of the two detection effects referred to the input space, $F_*$ its ideal counterpart, and $d$ a trace-distance bound on preparation error. Since $\|F_*\|_\infty\le1$, a simultaneous upper bound on $\|F-F_*\|_\infty+2d$ suffices. Include phase and timing drift, reference-state errors and leakage in the calibration event. A restriction to the logical subspace requires a separate leakage bound. The 80,000 readouts exclude these calibration samples. The independent references are needed even when the modeled bias falls within the cap.
+
+For marginal equivalence, include the leakage level and measure the probabilities of the four levels and both Hermitian coherence quadratures for each of six pairs, on each subsystem in each preparation. A conservative separate-setting design uses $64\times10^6$ trials. For $10^6$ trials per setting the simultaneous half-width for the 32 arm differences is $h_m=2\sqrt{\ln(64/0.04)/10^6}$. The Frobenius bound on trace distance gives radius $\sqrt{10}\,h_m$ for each subsystem. At the modeled maximum distance 0.00288 and differential trace calibration cap 0.005, the nominal unbiased tomographic means give a planned upper endpoint of 0.04224. Allowing the unknown analysis bias to shift the estimates in the adverse direction gives $0.00288+2(0.01718)+2(0.005)<0.04725$, still below a preassigned 0.05 equivalence margin. With 200,000 unpulsed trials per arm and endpoint and a residual difference cap 0.004, the corresponding design bounds the drift in the probability of detecting $A$ in paper level 2 (hardware level 1) for each preparation by 0.02198. Calibration counts are separate. For example, 175,282 labeled trials for each of 16 binary detector conditions bound all 16 conditional probabilities to 0.005 with failure probability 0.005. Preparation of those references, rotation axes, stationarity and stability require additional calibration; task-wise 95\% intervals do not give a simultaneous 95\% certificate for the entire experiment.
+
+A joint preparation check is available for the rank-one target. Measure the bright probability $p_V$ by applying calibrated $U_{\rm enc}^\dagger$ and detecting $00$. For an arbitrary input state, purification and trace-distance contraction bound its joint displacement without a phase flip under the target by $2|\sin(u/2)|\sqrt{p_V(1-p_V)}$. Thus an upper bound on the bright-state probability constrains drift even when the probability of a local outcome stays constant. The full two-qutrit Hamiltonian has an eight-dimensional dark space. Within the paired subspace, joint measurements on real and imaginary superpositions of the two dark basis vectors can probe a residual splitting that leaves the bright probability unchanged. An independent bound on the compiled evolution is needed to transfer the stationarity check to the device.
+
+\subsection{Independent checks of the phase-flip identities}\label{sec:kickchecks}
+Direct calculations construct finite bipartite matrices directly and compare commutator rates with matrix-exponential evolution. In the test ensemble, 60 stationary random cases cover $\dim\mathcal H_A=2,3,4$ and $\dim\mathcal H_B=2,3$; 24 nonstationary cases test the unpulsed-rate subtraction. The prospective tolerances were $2\times10^{-10}$ for identities and inequality violations, and $2\times10^{-7}$ for centered finite-time derivatives. The maximum general-phase rate residual was $8.89\times10^{-16}$; the maximum finite-difference discrepancy was $7.33\times10^{-11}$.
+
+For the masked Gibbs state of main-text Table~\ref{M-tab:zero_current_mixtures}, the marginal weights are $(0.5717973063,\allowbreak 0.2141013468,\allowbreak 0.2141013468)$. A phase reversal on the first, rank-one complete block gives complete-block slopes $(0,0)$ to $4.5\times10^{-16}t$. Resolving the same measurement into momentum channels gives $(0,\allowbreak -0.3174164006,\allowbreak +0.3174164006)t$; the two branch derivatives in the rank-two block are $\pm0.3174164006t$. This is spectral masking under one fixed complete-block pulse, rather than evidence for a nonzero true $J$. For the separable flux Gibbs example of main-text Eq.~\eqref{M-app:eq:separable-true}, the corresponding nonzero slopes are $\pm0.01004366374t$. The pure dark pair gives $\pm0.2290810645\Delta$, and its separable noisy extension at $\eta=1/8$ gives $\pm0.02863513306\Delta$.
+
+The verification also tested 256 combined systematic-error cases and 256 finite-time inequalities, with no bound violation. A forward-difference sequence halving $\tau$ from $0.04$ to $0.0025$ gave final convergence order $0.9983$, consistent with the first-order bias bound. Exact sums over two independent binomial samples tested 50 probability/count combinations at $\delta=0.05$ and $N=20,60$; the largest interval failure probability was $3.25\times10^{-5}$. These finite examples supplement the analytic Hoeffding guarantee. Near-degenerate controls expose increasing projector sensitivity at fixed tomography perturbation. Tests deliberately replacing the quarter-turn slope by $R$ alone, or identifying a degenerate branch slope with true block current, fail on the specified controls.
+
+Sampling validation, systematic errors, preparation convergence and geometric scans (v0.23 SM lines 520–699)
+
+their individual guarantees do not imply a joint $95\%$ success guarantee.
+
+The twist rows below use two triangles of radius $R$, a relative angle $\alpha$ and interaction range $\xi>0$, with $V(r)=-U\exp[-(2-2\cos(2\pi r/3+\alpha))R^2/\xi^2]$, $U>0$, $t_B=-t_A=-t$ and zero added flux. The selected $\alpha$ values and scan grid are specified in Secs.~\ref{sec:geometry} and \ref{sec:twistscan}; $\xi=1.3R$ fixes the range in these two rows.
+
+Table~\ref{tab:twolayer} separates the nominal width counts from the sufficient power counts. In row order, numerical evaluation of Eq.~\eqref{eq:gappowerexact} gives nominal-budget powers $0.51257$, $0.49475$ and $0.49218$; each sufficient-budget power exceeds $0.999999$. Thus the width plans give roughly one-half detection probability here, whereas the sufficient bound is conservative.
+
+An independent simulation of the momentum gap test uses twenty independent seeds and 400 multinomial samples per seed and condition. At the nominal counts, detections are $4126$, $4006$ and $3952$ out of 8000, with marginal 95\% Clopper--Pearson intervals $[0.50473,0.52676]$, $[0.48973,0.51177]$ and $[0.48299,0.50502]$. Each sufficient-count case gives $8000/8000$, with interval $[0.999539,1]$.
+
+The two nulls are a uniform momentum distribution and the fixed-$K=2\pi/3$ ground state with $t_A=t_B=t$, $\mathbf{V}/t=(-8,0.5,-0.5)$ and zero flux. The latter has a symmetry-forced equal pair, $\mathbf{p}=(0.4003981,0.4003981,0.1992037)$ in momentum order. Both are tested at all six sample sizes. The uniform null has zero false certifications per 8000 trials at each budget; its upper interval endpoint is $0.000461$. The equal-pair null gives 2--6 false certifications per 8000 trials; its largest marginal upper endpoint is $0.001632$. Its numerically evaluated false-certification probabilities are below $5.6\times10^{-4}$, consistent with the analytical $0.05$ familywise bound. The gap study contains 18 state-and-shot-count combinations, each tested in 8000 simulated experiments, for 144000 experiments in total. One experiment consists of $M$ momentum measurements. This study is separate from the correlator study in Sec.~\ref{sec:statistics}. Numerical checks include normalization, permutation invariance and direct small-count enumeration; no observed gap is substituted for the model gap in planning.
+
+\begin{table}[h]
+\caption{Shot counts for measuring circulation and resolving the Schmidt weights for the three specified states. The circulation column retains the existing Hoeffding planning convention (95\% confidence, nominal power $0.9$; Table~\ref{tab:Jshots} and Sec.~\ref{sec:twistscan}). We use a separate momentum measurement setting for the weight gaps. $M_{\rm nom}$ fixes interval width, while $M_{\rm suff}$ obeys Eq.~\eqref{eq:gappower} for $\alpha_{\rm gap}=\beta_{\rm gap}=0.05$. The twist angles are $0.65(\pi/3)$ at $U=8t$ and $0.75(\pi/3)$ at $U=16t$. Budgets use unrounded model gaps. Each sufficient count guarantees at least 95\% ideal gap-detection power; it is not a minimum-shot claim or a joint guarantee with the circulation test.}
+\label{tab:twolayer}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+State & $|J^{(T)}|/t$ & \shortstack{shots for\\$J^{(T)}\neq0$} & $\Delta p$ & $M_{\rm nom}$ & $M_{\rm suff}$ \\ \hline
+Mirror asymmetric, $\lambda=0.5t$, $U=8t$ & 0.155 & 8496 & 0.11546 & 719 & 2873 \\
+twist, $\xi=1.3R$, $U=8t$ & 0.205 & 1596 & 0.09644 & 1030 & 4118 \\
+twist, $\xi=1.3R$, $U=16t$ & 0.698 & 444 & 0.12577 & 606 & 2422 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Shots per setting (total in parentheses) to exclude $J^{(T)}=0$ at 95\% confidence (two-sided), ideal readout, for power $1/2$ and $0.9$. The weights $w_s$ follow from Eqs.~\eqref{eq:Jest} and \eqref{eq:Jcirc}.}
+\label{tab:Jshots}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+State (mirror-asymmetric interaction) & $J^{(T)}/t$ & settings & $\sum_sw_s^2$ & ${\rm sd}(\hat J)\sqrt M/t$ & Hoeffding, $1/2$ & Hoeffding, $0.9$ & Gaussian, $0.9$ \\ \hline
+chiral state & $-0.1547$ & 12 & 1.199 & 0.891 & 370 (4440) & 708 (8496) & 349 (4188) \\
+Gibbs, $T=0.5t$ & $-0.1587$ & 36 & 3.597 & 1.264 & 1054 (37944) & 1821 (65556) & 666 (23976) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Twenty-seed statistical validation}\label{sec:statistics}
+
+Each readout condition uses twenty independent random streams. The reported bias, coverage, power and false-positive rates distinguish counting noise from the specified systematic errors. For disorder the target is the Fourier reconstruction with the clean calibration matrix; the complete-block current is recorded separately.
+
+The study covers 309 conditions with 1,787,040 retained trials. Section~\ref{sec:protJ} gives the separate gap test using momentum outcomes.
+
+Table~\ref{tab:twentyseed} reports the five ideal planning-budget cases. The companion data retain every per-seed and pooled condition with bias, RMSE, coverage and detection counts, plus marginal 95\% Clopper--Pearson intervals. These intervals describe each binomial proportion separately, not all conditions simultaneously. For each of the 108 noisy-$W$ conditions, the lower bound did not exceed the true $W$ in any retained trial. Among the 39 finite-shot $J$ error cells, the lowest nominal coverage is $7633/8000=0.954125$, with 95\% interval $[0.949310,0.958606]$, for the combined model, chiral state and 708 shots per setting. This is a description of that error model, not a calibration-independent 95\% guarantee. The corresponding contact-control cells contain 32 false positives in 104000 trials across 13 different conditions; per-cell intervals, rather than a single pooled binomial interval, are reported in the data.
+
+The disorder extension uses the clean-Hamiltonian Fourier observable as its target and records true spectral-block currents separately. Positive-disorder cells contain 4000 trials each; zero-disorder supplement cells contain only 20, and their wider confidence intervals are retained. Gaussian budget columns remain analytic normal-approximation estimates. No hardware time is inferred from these counts.
+
+\begin{table}[h]
+\caption{Ideal twenty-seed validation of the nominal sampling budgets. Each row has 8000 trials. Detection means power for nonzero signals and false-positive rate for the contact Gibbs control. Brackets are marginal 95\% Clopper--Pearson intervals. Coverage targets the stated $W$ or $J^{(T)}$, not a different spectral resolution.}
+\label{tab:twentyseed}
+\begin{ruledtabular}
+\small
+\begin{tabular}{lrrll}
+State / observable & shots per setting & $n$ & Detection [95\% CI] & Coverage [95\% CI] \\
+\hline
+$W$: chiral mixture & 840 & 8000 & 0.91687 [0.91061,0.92283] & 1.00000 [0.99954,1.00000] \\
+$W$: Gibbs & 2060 & 8000 & 0.90287 [0.89618,0.90928] & 1.00000 [0.99954,1.00000] \\
+$J^{(T)}$: chiral state & 708 & 8000 & 0.89800 [0.89116,0.90455] & 0.99950 [0.99872,0.99986] \\
+$J^{(T)}$: Gibbs & 1821 & 8000 & 0.90012 [0.89335,0.90661] & 1.00000 [0.99954,1.00000] \\
+$J^{(T)}$: on-site-attraction Gibbs & 1821 & 8000 & 0.00000 [0.00000,0.00046] & 1.00000 [0.99954,1.00000] \\
+\end{tabular}
+
+\end{ruledtabular}
+\end{table}
+
+\section{Systematic errors, preparation, and parameter scans}\label{sec:systematics}
+This section supplies the error models and preparation checks discussed in Sec.~\ref{M-sec:exp}; the ideal estimator contracts remain in Sec.~\ref{sec:protocol}.
+
+\subsection{Errors in the pair-coherence readout}\label{sec:Werrors}
+
+\textit{Systematic errors.} The separable coherence control is $|+\rangle_A|+\rangle_B$, with $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ in the site basis. We model a pulse-area error $\theta=(\pi/4)(1+\eta)$, a pulse-phase error $\varphi\to\varphi+\delta\varphi$, site misassignment with probability $r$ (to either other site), atom loss with probability $\ell$ per species (outcome 0; counted as leakage in the $q_{\rm leak}$ setting), and a residual on-site interaction during the pulse, $\kappa$ in units of the readout tunneling. With the local generators $G_X$ of Sec.~\ref{sec:protW} lifted to the joint space, the pulse is $U_{\rm err}=\exp\{-i(\pi/4)[(1+\eta_A)G_A(\varphi_A+\delta\varphi_A)+(1+\eta_B)G_B(\varphi_B+\delta\varphi_B)-\kappa P_{\rm pair}]\}$. Each species is then lost with probability $\ell$; conditional on retention it is assigned its actual site with probability $1-r$ or either other site with probability $r/2$. This detector map acts independently on the two species. ``Common'' errors are the same in every setting. ``Drift'' errors are drawn once per setting, with 400 draws per seed and 8000 in total for each stochastic condition. Table~\ref{tab:Wsys} lists the resulting bias of $W$ at infinite shots. Three features matter. First, a common phase offset multiplies every $c_{ab}$ by a phase and leaves $W$ exact. Second, a common pulse-area error enters only at second order, because the admixture of $Z_AZ_B$ cancels in $\langle XX\rangle-\langle YY\rangle$. Third, in these error models, misassignment and loss reduce the reconstructed pair coherences and bias $W$ downward, making entanglement harder to detect. For independent, zero-mean Gaussian phase errors of rms $s_X$, redrawn on each shot with the same distribution in every setting, phase averaging multiplies $|c_{ab}|$ by $e^{-(s_A^2+s_B^2)/2}$ and biases $W$ downward. This analytical shot-to-shot model complements the per-setting drift simulated in Table~\ref{tab:Wsys}. Upward biases come from phase drift between settings, which admixes $\bra{ab}\rho\ket{ba}$, and, at the $10^{-3}$ level, from a residual interaction during the pulse. For the two separable states with $W=0$, the largest observed upward infinite-shot biases over the specified finite error grids are $0.05837$ for the $V(r)=0$ product state and $0.03535$ for $\ket+\ket+$, both under phase drift of rms $0.1$ rad. These sample maxima are not uniform calibration bounds. The finite-shot study uses 8000 repetitions per cell for nine error models, six states and $M=500,2000$ (108 cells). Every recorded lower interval covered the true $W$; the 36 separable-state cells contained zero false positives in 288000 trials. Those totals are descriptive across heterogeneous cells; each cell has its own binomial interval in the data package. A guarantee for every admissible error would require calibration bounds beyond these simulations of the stated error models.
+
+\begin{table}[h]
+\caption{Bias $W_{\rm sys}-W$ of the infinite-shot estimate. For drift errors, the mean is taken over 8000 simulated error realizations (400 per seed, 20 seeds). Parentheses give their standard deviation, computed with divisor 8000 and expressed in units of the last quoted digit. Deterministic conditions repeat identically over 20 seeds. The last two columns are separable states with $W=0$. Combined model: pulse-area drift $3\%$ rms, phase drift $0.05$ rad rms, $r=1\%$, $\ell=2\%$, $\kappa=0.05$.}
+\label{tab:Wsys}
+\begin{ruledtabular}
+\small
+\begin{tabular}{lcccccc}
+Error & \shortstack{On-site\\attraction} & \shortstack{Mirror\\asymmetric} & mixture & Gibbs, $T=0.5t$ & \shortstack{No interaction\\product} & $\ket+\ket+$ \\ \hline
+pulse area $+5\%$, common & $-0.0041$ & $-0.0045$ & $-0.0023$ & $-0.0014$ & $-0.0021$ & $+0.0000$ \\
+pulse area $5\%$ rms, drift & $-0.0056(28)$ & $-0.0057(30)$ & $-0.0028(26)$ & $-0.0018(24)$ & $-0.0020(9)$ & $-0.0003(17)$ \\
+phase offsets $0.2,-0.1$ rad, common & $+0.0000$ & $+0.0000$ & $+0.0000$ & $-0.0000$ & $+0.0000$ & $+0.0000$ \\
+phase $0.1$ rad rms, drift & $-0.0068(325)$ & $-0.0065(319)$ & $-0.0023(32)$ & $-0.0015(22)$ & $-0.0010(164)$ & $-0.0001(49)$ \\
+misassignment $r=3\%$ & $-0.1065$ & $-0.1064$ & $-0.0661$ & $-0.0528$ & $-0.0293$ & $-0.0293$ \\
+loss $\ell=5\%$ & $-0.1343$ & $-0.1342$ & $-0.0895$ & $-0.0748$ & $-0.0487$ & $-0.0487$ \\
+residual interaction $\kappa=0.2$ & $-0.0024$ & $-0.0025$ & $+0.0008$ & $+0.0010$ & $-0.0038$ & $-0.0236$ \\
+combined & $-0.0929(152)$ & $-0.0928(151)$ & $-0.0589(12)$ & $-0.0482(10)$ & $-0.0311(77)$ & $-0.0352(14)$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Errors in the current readout and site disorder}\label{sec:Jerrors}
+
+\textit{Systematic errors.} Reconstructing $J^{(T)}$ requires both measured coherences and the calibrated sector Hamiltonian in Eq.~\eqref{eq:Jest}. For each sector and realization, the Fourier output-phase model uses $[D_A^{\rm out}(K)\otimes D_B^{\rm out}(K)]U_{\rm pre}(K)$ with $(D_X^{\rm out})_{mm}=e^{i\zeta_{X,m}}$ in the relabeled site basis and independent $\zeta_{X,m}\sim\mathcal N(0,s^2)$. The unitary-error model instead uses $[e^{-isG_A}\otimes e^{-isG_B}]U_{\rm pre}(K)$. Each $G_X$ is formed from a $3\times3$ matrix $Z_X$ with independent standard-normal real and imaginary entries as $G_X=(Z_X+Z_X^\dagger)/(2\|(Z_X+Z_X^\dagger)/2\|_\infty)$. Draws are independent across species, sectors and realizations; the chosen Fourier error is fixed across the subsequent correlator settings of that sector. In both models, Fourier errors act before the pair-rotation pulses; the detector confusion map acts after them. Table~\ref{tab:Jsys} lists the bias at infinite shots. For the contact interaction the exact value is zero, so the entry is a false signal. Calibration errors of $V$ enter at first order, $\delta J\sim2|\rho^{(K)}_{k'k}|\,\delta\tilde V$. A mirror-even error leaves the contact control at zero, because its coherences are real in the mirror gauge. Phase errors are the most demanding. A common offset of the rotation phases rotates every $c_{ab}$ by the same phase. This is harmless for $W$, but for $J^{(T)}$ it shifts the phase of the coherences relative to $H_K$, by $0.01t$ at $0.02$~rad. Misassignment and loss shrink $J^{(T)}$ by about 7\% for $r=1\%$ and $\ell=2\%$. Phase and Fourier errors can make the reconstructed currents fail the zero-net-flow relation $\sum_{k'}J^{(T)}_{k\leftarrow k'}=0$ expected for a stationary state. The three edge estimates then become unequal. Their spread, in the last column, is 7--12 times the rms bias for Fourier errors and common phase offsets, and about 3 times for drifts; it serves as a calibration signal. The spread also responds to the sampled $V$-calibration errors. In the modeled uniform misassignment and loss, all three edge estimates shrink equally and their spread remains at numerical zero. Identifying a specific error source or bounding its bias requires independently characterized error channels. The contact control provides a phase-sensitive zero reference and can reveal mirror-odd calibration errors. Using this reference to estimate or correct phase offsets requires a separately specified calibration model. Misassignment and loss shrink $J^{(T)}$ in the modeled cases; their rates require independently characterized detection probabilities.
+
+\begin{table}[h]
+\caption{Bias of $\hat J_{\rm circ}$ at infinite shots, mean / rms over 6000 draws (300 per seed, 20 seeds), in units of $t$. Last column: rms, over draws, of the range (maximum minus minimum) of the three edge estimates for the mirror-asymmetric chiral state. Deterministic errors are repeated with the same values. Phase-stable model: pulse-area drift $1\%$ rms, phase drift $0.01$ rad rms, $r=1\%$, $\ell=2\%$, $\kappa=0.02$. Combined model as in Table~\ref{tab:Wsys}.}
+\label{tab:Jsys}
+\begin{ruledtabular}
+\small
+\begin{tabular}{lcccc}
+Error & \shortstack{Mirror asymmetric,\\chiral} & \shortstack{Mirror asymmetric,\\Gibbs} & \shortstack{On-site attraction,\\Gibbs} & edge spread \\ \hline
+each $V(r)$ off by $0.3\%$ of $U$ (rms) & $-0.0000/0.0057$ & $-0.0000/0.0057$ & $+0.0001/0.0059$ & 0.0040 \\
+each $V(r)$ off by $1\%$ of $U$ (rms) & $-0.0001/0.0191$ & $+0.0002/0.0196$ & $-0.0002/0.0194$ & 0.0133 \\
+mirror-even $V$ error, $1\%$ of $U$ & $+0.0000/0.0002$ & $+0.0000/0.0002$ & $-0.0000/0.0000$ & 0.0016 \\
+Fourier output phases, $0.02$ rad rms & $+0.0003/0.0126$ & $+0.0002/0.0078$ & $-0.0000/0.0079$ & 0.1495 \\
+Fourier error $e^{-i0.02G_A}\otimes e^{-i0.02G_B}$, $\|G_X\|_\infty=1$ & $+0.0001/0.0051$ & $+0.0000/0.0033$ & $-0.0000/0.0033$ & 0.0609 \\
+rotation phases, common offset $0.02$ rad & $+0.0104/0.0104$ & $+0.0073/0.0073$ & $+0.0074/0.0074$ & 0.0733 \\
+rotation phases, drift $0.01$ rad rms & $+0.0002/0.0094$ & $-0.0001/0.0060$ & $-0.0000/0.0060$ & 0.0305 \\
+pulse area, drift $3\%$ rms & $+0.0004/0.0017$ & $+0.0004/0.0008$ & $+0.0000/0.0007$ & 0.0056 \\
+misassignment $1\%$, loss $2\%$ & $+0.0106/0.0106$ & $+0.0108/0.0108$ & $-0.0000/0.0000$ & 0.0000 \\
+phase-stable model & $+0.0105/0.0137$ & $+0.0110/0.0123$ & $-0.0001/0.0056$ & 0.0289 \\
+combined model & $+0.0113/0.0445$ & $+0.0108/0.0293$ & $-0.0002/0.0276$ & 0.1430 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Site disorder.} Independent Gaussian site energies $\epsilon_{X,a}$ with mean zero and standard deviation $\sigma$, drawn independently across sites, species and realizations, break translation and mirror symmetry with probability one for $\sigma>0$. Then $[\rho_A,T_A]\neq0$ and Prop.~\ref{M-app:prop:mixed} no longer applies. The readout of Eq.~\eqref{eq:Jcirc} still measures the Fourier-basis circulation $J^{\rm Fourier}_{k\leftarrow k'}=2\Img\Tr(\rho\hat Q_kH_{\rm clean}\hat Q_{k'})$, where $H_{\rm clean}$ is the clean Hamiltonian used for calibration and $\rho$ is the state in the disordered model. This is no longer a Schmidt current. Without flux, any $\sigma>0$ splits the doublet into real eigenstates, whose block currents vanish by Corollary~\ref{M-app:cor:pure}, while $J^{\rm Fourier}$ changes by less than 1\%: over 4000 draws per condition it is $-0.154745\pm0.000147t$ at $\sigma=0.01t$ and $-0.155441\pm0.001572t$ at $\sigma=0.1t$ for the ground state, and $-0.158868\pm0.000265t$ at $\sigma=0.1t$ for the Gibbs state at $T=0.5t$. Here the uncertainties are standard deviations across the 4000 disorder realizations, computed with divisor 4000. At $\sigma=0.1t$ the contact ground and Gibbs states give $-0.000023\pm0.001388t$ and $-0.0000009\pm0.0001949t$, respectively. The relation of $J^{\rm Fourier}$ to the block current remains to be bounded through the rotation of the spectral projectors, of Davis--Kahan type~\cite{DavisKahan1970}, $\|\delta P_n\|=O(\|\delta\rho_A\|/\gamma)$ with $\gamma$ the Schmidt gap. With an extra flux $\phi_B=0.3$, the doublet splits by $\Delta=0.118t$ and the disorder-averaged magnitude of the ground-state block current decreases with disorder strength: mean magnitudes $0.143013t$, $0.106062t$ and $0.040935t$ over 4000 draws each for $\sigma=0.01$, $0.03$ and $0.1t$.
+
+\subsection{Preparation}\label{sec:prep}
+
+\textit{Adiabatic ramp.} Translations conserve the sector momentum $K$, so the chiral state can be prepared inside one sector. Start from the $V(r)=0$ ground state of the sector $K=-2\pi/3$, the product of $k_A=0$ and $k_B=K$, and ramp all $V(r)$ as $s(\tau)V(r)$ with $s:0\to1$. The in-sector gap is smallest at $s=0$, where it equals $3t$, and grows to $7.3t$. We compare midpoint-exponential evolution at 400, 800 and 1600 equal steps for both $\phi_B=0,0.3$, linear and smooth $s=\sin^2(\pi\tau/2\tau_{\rm r})$ ramps, and durations $\tau_{\rm r}t/\hbar=2,5,10,20,40$ (20 clean conditions). With nonzero added flux, we choose the momentum sector containing the ground state of the final Hamiltonian without disorder. At zero flux and 1600 steps, the linear and smooth fidelities at $5\hbar/t$ are $0.99536$ and $0.99938$; the smooth value at $10\hbar/t$ is $0.99998$. The $V(r)=0$ state with definite $k_B$ can itself be prepared as the ground state at an extra flux $\phi_B$ (below).
+
+For each endpoint we record the fidelity $F=|\langle\psi_{\rm target,clean}|\psi\rangle|^2$, target-sector weight, $W$, $\Neg$ and the signed mean of the three oriented edges in Eq.~\eqref{eq:Jcirc}. The final state need not be stationary, so the three edges need not agree. For each fixed realization $d$, we compare an observable at successive time-step counts. We quantify the decrease in this difference by the base-two logarithm of the ratio between successive differences:
+\begin{equation}
+\Delta_{n,d}(O)=|O_{2n,d}-O_{n,d}|,\qquad
+\nu_{n,d}(O)=\log_2\frac{\Delta_{n,d}(O)}{\Delta_{2n,d}(O)}.
+\label{eq:ramprefinement}
+\end{equation}
+We report $\nu_{n,d}$ only when both increments exceed $10^{-12}$. For changes between runs with the same realization, we retain signed changes, mean absolute changes and maximum absolute changes separately. Independently assembled Hamiltonians and adaptive DOP853 solutions check every clean condition and the first, 100th and 200th realizations of each nonzero-disorder group, plus both zero-disorder controls (40 trajectories). Tightening $(\mathrm{rtol},\mathrm{atol})$ from $(10^{-11},10^{-13})$ to $(10^{-12},10^{-14})$ changes each of the five listed observables by less than $4.7\times10^{-11}$, with currents in units of $t$.
+
+Table~\ref{tab:rampconvergence} reports the largest observed discrepancies. All clean fidelities agree at five decimal places between the finest grid and the tighter reference, with both the last refinement and reference discrepancy below $5\times10^{-6}$. The other listed clean quantities and all disorder-group summaries satisfy the corresponding four-decimal check with threshold $5\times10^{-5}$. These are observed numerical-stability checks over the stated conditions, not rigorous discretization-error bounds; disorder spread is reported separately. Norm, sector and positivity checks, together with an independent partial-transpose/Schmidt check of $\Neg$, provide additional implementation controls.
+
+\begin{table}[h]
+\caption{Ramp precision checks for dimensionless $F$, sector weight, $W$ and $\Neg$, and signed edge mean divided by $t$. Clean columns maximize over all 20 conditions. The disorder refinement column maximizes the paired change over all 1202 realizations; its reference column covers only the 20 preselected disorder trajectories. The reference is the tighter adaptive solution. Values are observed absolute discrepancies, not error bars or disorder standard deviations.}
+\label{tab:rampconvergence}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Observable & \shortstack{clean\\800 to 1600} & \shortstack{clean\\1600 vs reference} & \shortstack{disorder\\400 to 800} & \shortstack{disorder\\800 vs reference} \\ \hline
+$F$ & $4.12\times10^{-7}$ & $1.37\times10^{-7}$ & $1.47\times10^{-6}$ & $1.72\times10^{-7}$ \\
+sector weight & $1.40\times10^{-14}$ & $3.09\times10^{-12}$ & $1.41\times10^{-6}$ & $1.72\times10^{-7}$ \\
+$W$ & $5.97\times10^{-6}$ & $1.99\times10^{-6}$ & $1.33\times10^{-6}$ & $3.92\times10^{-7}$ \\
+$\Neg$ & $5.73\times10^{-6}$ & $1.91\times10^{-6}$ & $1.41\times10^{-6}$ & $3.55\times10^{-7}$ \\
+signed edge mean$/t$ & $6.40\times10^{-6}$ & $2.13\times10^{-6}$ & $7.68\times10^{-7}$ & $1.48\times10^{-7}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Branch selection.} For a mirror-symmetric interaction, added flux preserves the protecting product antiunitary (Corollary~\ref{M-app:cor:ring}). The numerical example below uses a mirror-asymmetric interaction.
+
+Take $t_A=t$, $t_B=-t$, $\mathbf V=(-8,0.5,-0.5)t$ and $\phi_A=0$. At zero added flux the two chiral branches and their mixture share $J^{(T)}$ by Prop.~\ref{M-app:prop:mixed}, while $W$ changes from $0.876$ in a pure branch to $0.418$ in the mixture. The total fluxes $\phi_B=0.3$ and $1$ give doublet splittings $\Delta=0.118t$ and $0.382t$, respectively. At $T=0.05t$ the corresponding Gibbs values of $W$ are $0.750$ and $0.837$, and at $T=0.1t$ they are $0.573$ and $0.809$. At $T=0.05t$, the resolved current stays close to its zero-flux value $-0.155t$, with values $-0.152t$ and $-0.145t$ at the two added fluxes.
+
+\textit{Disorder during the ramp.} The full nine-dimensional evolution uses 200, 400 and 800 midpoint-exponential steps for a smooth ramp of $20\hbar/t$. Static site energies remain present throughout the ramp. A single PCG64 stream with seed 1107 supplies both species' site energies in flux, disorder-strength and realization order, including the zero-disorder draws. The same stored energies are reused at every resolution. There are 200 realizations for each $\sigma/t=0.01,0.03,0.1$ at each flux, and one zero-disorder control per flux, giving 1202 realizations in eight groups.
+
+At 800 steps, the mean target-sector weights are $0.9837$, $0.8579$ and $0.3560$ for increasing nonzero disorder without flux, and $0.9964$, $0.9663$ and $0.8230$ with $\phi_B=0.3$. The mean signed Fourier edge average stays within about $1\%$ of the corresponding clean endpoint, and mean $W$ remains above $0.70$. The state evolves with the disordered Hamiltonian, while the Fourier edges use the clean calibration Hamiltonian of Sec.~\ref{sec:Jerrors}; this average is not a true spectral-block current or automatically a stationary circulation. Each realization's last-step change in the five reported observables is below $1.5\times10^{-6}$. The data retain all endpoints, individual edges, paired differences, reference comparisons and standard deviations across each disorder ensemble, computed with the number of realizations as divisor. The latter quantify disorder variation and do not measure time-discretization error.
+
+\subsection{Geometric mirror breaking}\label{sec:geometry}
+
+\textit{Geometric realization.} Rotate the triangle of species $B$ by a twist angle $\alpha$ relative to that of species $A$, both on a ring of radius $R$. For the Gaussian distance interaction $V(r)=-8t\,\exp[-(2-2\cos(2\pi r/3+\alpha))R^2/\xi^2]$ with $0<R/\xi<\infty$, the condition $V(r)=V(\delta-r)$ holds for some $\delta\in\mathbb Z_3$ if and only if $\alpha\in(\pi/3)\mathbb Z$. A reflection exchanges two distinct indices $r,s$; injectivity of the exponential in $\cos\theta$ makes equality of their interaction values equivalent to $\sin[\alpha+\pi(r+s)/3]=0$. For $\xi=0.6R$, $t_B=-t_A$ and no flux, the chiral doublet is the ground state at all 41 sampled angles in $0\le\alpha\le\pi/3$. Its $|J|$ vanishes at $\alpha=0$ and $\pi/3$ (below $10^{-15}t$) and reaches $3.3\times10^{-3}t$ at $\alpha\approx0.63\,(\pi/3)$. Over the same range, $j_{\rm avg}$ grows from $0.132t$ to $0.288t$ and $\Neg$ falls from $0.877$ to $0.081$, as the pair separates. Longer-range interactions avoid this trade-off: for $\xi\gtrsim R$ the scan of Sec.~\ref{sec:twistscan} finds $|J|=0.2$--$0.8t$ with $\Neg>0.5$.
+
+\subsection{Mirror breaking by a twist: parameter scan}\label{sec:twistscan}
+
+We scanned the twist model of Sec.~\ref{sec:geometry}, $V(r)=f(2\pi r/3+\alpha)$ with $f(\theta)=-U\exp[-(2-2\cos\theta)R^2/\xi^2]$, over $\xi/R\in\{0.3,0.4,0.5,0.6,0.8,1.0,1.3,1.6,2.0\}$, 19 angles $0<\alpha<\pi/3$, $U\in\{2,4,8,16\}t$ and $|t_B|/t_A\in\{0.4,0.7,1.0,1.3,1.6\}$ with $t_B<0$, without flux (3420 points). At every point the ground state lies in a chiral sector. Table~\ref{tab:twist} lists the largest $|J^{(T)}|$ of the ground state subject to $\Neg>0.5$. At these points the Schmidt weights are distinct (smallest gap $0.033$), and the magnitudes of matched block and momentum edges agree to $2\times10^{-15}t$. Among the sampled ground states with $\Neg>0.5$, the largest $|J^{(T)}|$ is below $10^{-4}t$ for $\xi\le0.4R$ and reaches $0.023t$ at $\xi=0.6R$. For $\xi\ge R$, the mirror breaking no longer requires separating the pair, and $|J^{(T)}|$ reaches $0.5$--$0.8t$ at $\Neg\approx0.8$. At $|t_B|=t_A$, $\xi=1.3R$ gives $|J|=0.205t$ ($\Neg=0.669$) at $U=8t$ and $0.698t$ ($\Neg=0.829$) at $U=16t$. Excluding $J^{(T)}=0$ with nominal 90\% power then needs $1.6\times10^3$ and $4.4\times10^2$ correlator shots in total (Hoeffding). Resolving the Schmidt weights requires the additional momentum measurements in Table~\ref{tab:twolayer}. The largest value on the grid, $0.791t$, is at the edge $U=16t$. Within the sampled parameters, these points combine a sizable momentum-resolved current with $\Neg>0.5$. A device design based on these scan points would additionally need to account for twist-induced changes in the hoppings and readout calibration.
+
+\begin{table}[h]
+\caption{Twist scan: largest $|J^{(T)}|$ of the ground state with $\Neg>0.5$. Upper block: best over $\alpha$, $U$ and $|t_B|$ for each range $\xi$. Lower block: $|t_B|=t_A$, best over $\alpha$ and $\xi$ for each $U$ ($U=2t$ has no point with $\Neg>0.5$).}
+\label{tab:twist}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Range or strength & $|J^{(T)}|/t$ & $\xi/R$ & $\alpha/(\pi/3)$ & $U/t$ & $|t_B|/t_A$ & $\Neg$ \\ \hline
+$\xi=0.6R$ & 0.0227 & 0.6 & 0.75 & 16 & 0.4 & 0.610 \\
+$\xi=0.8R$ & 0.2358 & 0.8 & 0.80 & 16 & 0.4 & 0.787 \\
+$\xi=1.0R$ & 0.5412 & 1.0 & 0.80 & 16 & 0.4 & 0.850 \\
+$\xi=1.3R$ & 0.7906 & 1.3 & 0.80 & 16 & 0.4 & 0.850 \\
+$\xi=1.6R$ & 0.7912 & 1.6 & 0.75 & 16 & 0.4 & 0.850 \\
+$\xi=2.0R$ & 0.6273 & 2.0 & 0.70 & 16 & 0.4 & 0.814 \\ \hline
+$U=4t$ & 0.0377 & 1.3 & 0.40 & 4 & 1.0 & 0.506 \\
+$U=8t$ & 0.2048 & 1.3 & 0.65 & 8 & 1.0 & 0.669 \\
+$U=16t$ & 0.6984 & 1.3 & 0.75 & 16 & 1.0 & 0.829 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Additional graph, Kramers and purification results (v0.23 SM lines 701–740)
+
+\section{Further structural properties}\label{sec:extensions}
+These extensions concern the structural questions raised in Secs.~\ref{M-sec:internal} and \ref{M-sec:exp}. They are separate from the core proofs in Appendices~\ref{M-app:sec:defs}--\ref{M-app:kick}.
+
+\subsection{Capacity weights and ancilla tests}\label{sec:capacity}
+The cycle-space and entropy-rate identities are given in Appendix~\ref{M-app:cycles}.
+Fix a graph with symmetric weights $w_{nm}>0$ on its edges and zero weights elsewhere. For antisymmetric edge arrays, use $(\operatorname{div}J)_n=\sum_mJ_{n\leftarrow m}$, $(\nabla\mathbf g)_{n\leftarrow m}=g_n-g_m$ and $\langle J,K\rangle_{w^{-1}}=\sum_{n<m:w_{nm}>0}J_{n\leftarrow m}K_{n\leftarrow m}/w_{nm}$. The weighted Laplacian is $(L_w\mathbf g)_n=\sum_mw_{nm}(g_n-g_m)$. Solving $L_w\mathbf g=\operatorname{div}J$ with zero mean on each connected component defines $J^{\nabla}=w\nabla\mathbf g$ and $J^{\rm cyc}=J-J^{\nabla}$; the latter has zero divergence. The squared cycle norm is $\|J^{\rm cyc}\|_{w^{-1}}^2=\sum_{n<m:w_{nm}>0}(J^{\rm cyc}_{n\leftarrow m})^2/w_{nm}$. The graph and weights are part of this decomposition's definition.
+
+Let $\tau_{A'}=\sum_\alpha u_\alpha|\alpha\rangle\langle\alpha|$ be an uncorrelated ancilla state, with positive $u_\alpha$ summing to one. The choice of edge weights matters for the size of $J^{\rm cyc}$. Assume that the products $p_nu_\alpha$ of system and ancilla eigenvalues are pairwise distinct, so adjoining the ancilla does not merge spectral blocks. With uniform weights, adjoining an uncorrelated ancilla to $A$, $\rho\to\rho\otimes\tau_{A'}$ and $H\to H\otimes\mathbf{1}$, gives $J_{(n\alpha)\leftarrow(m\beta)}=\delta_{\alpha\beta}u_\alpha J_{n\leftarrow m}$ with the ancilla eigenvalues defined above. The squared norm $\sum_{n<m}(J_{n\leftarrow m})^2$ of a divergence-free $J$ is then multiplied by $\Tr\tau^2$.
+
+A dimensionless graph example illustrates the role of the chosen edge set. On the unit-weight complete graph $K_3$, the vertex potential $\mathbf f=(1,0,-1)^T$ generates $J_{n\leftarrow m}=f_n-f_m$. For $\mathbf u=(0.7,0.3)^T$, form $J'=\operatorname{diag}(0.7J,0.3J)$ on six vertices in copy order. Assign weight one to all 15 unordered edges of complete $K_6$, including the zero-current edges between copies. Its zero-mean potential is $\mathbf g=(0.35,0,-0.35,0.15,0,-0.15)^T$. The cycle part $J'^\circ_{i\leftarrow j}=J'_{i\leftarrow j}-(g_i-g_j)$ then gives the dimensionless squared norm $\sum_{i<j}(J'^\circ_{i\leftarrow j})^2=1.74$. On the disjoint union of the two $K_3$ copies, the extended current remains a pure gradient.
+
+To preserve the decomposition when an uncorrelated ancilla is added, we use the actual coupling support graph and weight each edge by an upper bound on the current its coupling can support. For mixed states, these capacity weights are $w_{nm}=2\sqrt{q_nq_m}\,\|\Pi_nH\Pi_m\|$ (operator norm), on the support graph $\{\Pi_nH\Pi_m\neq0\}$. By the Cauchy--Schwarz inequality, $|J_{n\leftarrow m}|\le w_{nm}$. The ancilla multiplies $q_n$ by $u_\alpha$ and leaves $\|\Pi_nH\Pi_m\|$ unchanged within a copy, and the coupling between different copies vanishes. Hence the support graph splits into copies, and on copy $\alpha$ both $J$ and $w$ are multiplied by $u_\alpha$. The weighted split $J=w\nabla\mathbf{g}+J^{\rm cyc}$, with $L_w\mathbf{g}={\rm div}J$, is therefore unchanged copy by copy, and $\sum_{n<m}(J^{\rm cyc}_{nm})^2/w_{nm}$ is exactly invariant. The assumed pairwise distinction of $p_nu_\alpha$ prevents block mergers in this construction. In 20 random examples evaluated on the actual mixed state $\rho\otimes\tau$, the cycle norm changed by less than $5\times10^{-16}$, and $\max|J|/w=0.58$. For pure states with nondegenerate Schmidt weights, write $|\Psi\rangle=\sum_nc_n|u_nw_n\rangle$, $|c_n|^2=p_n$ and $H_{nm}=\langle u_nw_n|H|u_mw_m\rangle$ in the chosen paired-basis phase convention. The simpler choice $2\sqrt{p_np_m}|H_{nm}|$ gives $J_{nm}/w_{nm}=\sin\theta_{nm}$, with $\theta_{nm}=\arg(c_n^*H_{nm}c_m)$; it is not defined for the mixed state produced by the ancilla.
+
+\subsection{Real Schmidt pairs and Kramers degeneracy}\label{sec:realpairs}
+
+\begin{proposition}[$\Theta$-real Schmidt pairs]\label{prop:real}
+Assume $\Theta H\Theta^{-1}=H$ and $\Theta\ket\Psi=\ket\Psi$ for a pure state. Let $s_n$ be a nondegenerate Schmidt value with Schmidt vector $|u_n\rangle$. Then $|u_n\rangle$ can be rephased so that $\Theta_A|u_n\rangle=|u_n\rangle$, and its partner $|w_n\rangle=s_n^{-1}\bra{u_n}_A\ket\Psi$ satisfies $\Theta_B|w_n\rangle=|w_n\rangle$. Consequently $H_{nm}\in\mathbb R$ in Eq.~\eqref{M-app:eq:Jpure}.
+\end{proposition}
+\begin{proof}
+The vector $\Theta_A|u_n\rangle$ has reduced-state eigenvalue $s_n^2$, so nondegeneracy gives $\Theta_A|u_n\rangle=e^{i\beta}|u_n\rangle$. The rephased vector $|u_n'\rangle=e^{i\beta/2}|u_n\rangle$ obeys $\Theta_A|u_n'\rangle=|u_n'\rangle$. On product states, antiunitarity gives $\Theta_B(\langle u|x\rangle|y\rangle)=\langle u|x\rangle^*\Theta_B|y\rangle=\langle\Theta_Au|\Theta_Ax\rangle\Theta_B|y\rangle$. Antilinear extension therefore gives $\Theta_B(\bra u_A|\Phi\rangle)=\bra{\Theta_Au}_A\Theta|\Phi\rangle$ for every joint state $|\Phi\rangle$. Applying this identity to the rephased $|u_n\rangle$ and $|\Psi\rangle$ gives $\Theta_B|w_n\rangle=|w_n\rangle$. Finally, with $\ket n=\ket{u_nw_n}$, $H_{nm}=\braket{\Theta n}{\Theta Hm}^*=\braket n{H\Theta m}^*=H_{nm}^*$.
+\end{proof}
+
+\begin{remark}[Degenerate spectra and Kramers pairs]\label{rem:deg}
+(i) If $\rho_A$ has a degenerate nonzero eigenvalue, the currents between individual vectors inside that eigenspace depend on the basis. The block currents~\eqref{M-app:eq:Jdef} remain well defined, and Theorem~\ref{M-thm:1} applies to them without any nondegeneracy assumption. (ii) If $\Theta_A^2=-\mathbf{1}$, every eigenvalue of the $\Theta_A$-invariant operator $\rho_A$ has even multiplicity (Kramers), so the reduced state never selects unique individual Schmidt vectors. (iii) For a pure $\Theta$-invariant state with $\Theta_A^2=+\mathbf{1}$, every eigenspace of $\rho_A$ has an orthonormal basis of $\Theta_A$-fixed vectors. The resulting Schmidt basis is $\Theta$-fixed by the argument of Prop.~\ref{prop:real}, and in it all individual currents vanish. Other bases of a degenerate eigenspace need not give zero individual ``currents''. Section~\ref{sec:numerics} gives an example in which the two implementations pick different bases of a degenerate eigenspace and report different individual values.
+\end{remark}
+
+\subsection{Local versus purification chirality}\label{sec:PS}
+
+Fix a product antiunitary $\Theta=\Theta_A\otimes\Theta_B$ that commutes with $H$ and maps the two members of a chiral doublet onto each other, $\Psi_-=\Theta\Psi_+$. We keep this comparison operation $\Theta$ fixed relative to the Hamiltonian, physical basis and allowed operations. Changing the reference can change the chirality diagnostic; the quantities below are not invariant under arbitrary local unitaries. Indeed, every bipartite pure state can be brought to the real form $\sum_ns_n|nn\rangle$ by some $U_A\otimes U_B$, so any ``LU-invariant imaginarity'' of a bipartite pure state vanishes. Lemma~\ref{M-app:lem:ptrace} gives $\rho_A^-=\Theta_A\rho_A^+\Theta_A^{-1}$. We define the local chirality and the global chirality
+\begin{equation}
+D_A=\tfrac12\big\|\rho_A^+-\Theta_A\rho_A^+\Theta_A^{-1}\big\|_1 ,\qquad
+D_{AB}=\tfrac12\big\|\rho^+-\Theta\rho^+\Theta^{-1}\big\|_1=\sqrt{1-|\braket{\Psi_+}{\Psi_-}|^2}.
+\end{equation}
+$D_A$ is nonincreasing under local real operations on $A$, i.e., channels that commute with conjugation by $\Theta_A$ (real operations in the sense of the imaginarity resource theory~\cite{Wu2021}, with $\Theta_A$ as the reference conjugation). This follows from the contractivity of the trace norm, since such a channel maps the pair $(\rho_A,\Theta_A\rho_A\Theta_A^{-1})$ to $(\Lambda\rho_A,\Theta_A\Lambda(\rho_A)\Theta_A^{-1})$.
+
+$D_A$ is a one-sided quantity, not a property of the entanglement. A product state of two chiral orbitals ($V(r)=0$), $\rho_A=|k\rangle\langle k|$ with $\Theta_A|k\rangle=|-k\rangle$, has $D_A=1$, the maximal value, and no entanglement at all. For states of Schmidt rank $\ge2$, call a doublet purification (P) type if $D_A=D_B=0<D_{AB}$, where $D_B$ is defined analogously to $D_A$: neither marginal distinguishes the two partners. Call it Schmidt-vector (S) type if the true Schmidt currents vanish while $D_A>0$. These mutually exclusive conditions describe the chosen doublet and reference. Some states satisfy neither, and the labels define neither additive components of chirality nor distinct phases. The paired dark states in Appendix~\ref{M-app:sec:dark} provide a P example for occupation-basis conjugation, since their marginals coincide and the two states are orthogonal. Their opposite nonzero complete-block currents give the explicit limit on reconstruction from $(\rho_A,\rho_B,H)$ discussed in main-text Sec.~\ref{M-par:marginal-info}: joint coherence information can distinguish the circulation directions when neither marginal distinguishes the states.
+
+For the numerical ring examples below, $D_A$ uses occupation-basis conjugation on $A$. Mirror protection establishes $J=0$ for the protected states; it does not by itself establish $D_A>0$ for this diagnostic reference. With $\phi_A=0$, $\phi_B=\pi$, $V(0)=-8t$ and $V(\pm1)=0.7t$, the protected chiral ground doublets have $D_A=0.10$--$0.13$ for $N=3$--$8$ and satisfy the S condition. The zero-flux contact Hubbard triangle likewise has $J=0$ in its doublon band, with $D_A=0.28$ at $U=8t$ and $0.065$ at $U=32t$ for the chiral members, while its $C_3$-neutral member has $D_A=0$ and does not satisfy the S condition. The labels therefore cannot be assigned from mirror symmetry alone.
+
+For three regions $A,B,C$, lift $K_{AB}=-\ln\rho_{AB}$ and $K_{BC}=-\ln\rho_{BC}$ on their supports to $ABC$ by tensoring with identities. The tripartite modular commutator $\mathcal J_{\rm mod}=i\Tr(\rho_{ABC}[K_{AB},K_{BC}])$ is invariant under $U_A\otimes U_B\otimes U_C$. A nonzero value suffices to exclude a real state in every such product basis. This differs from bipartite $J$ and is a weaker obstruction than on-site chirality: each region permits internally nonlocal unitaries~\cite{KimShiKatoAlbert2022}.

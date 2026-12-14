@@ -1,0 +1,40 @@
+{
+  "readout": {
+    "counts": {
+      "frame": 3,
+      "rotation": 7,
+      "entangler": 1
+    },
+    "sequential_us": 0.7899999999999999
+  },
+  "with_preparation": {
+    "counts": {
+      "frame": 6,
+      "rotation": 15,
+      "entangler": 2
+    },
+    "sequential_us": 1.6099999999999999
+  },
+  "ideal_score_on_plus_minus": [
+    -0.801783725737277,
+    0.801783725737277
+  ],
+  "prediction_for_perfect_final_detector": [
+    {
+      "gate_model": "nominal gates",
+      "score_on_plus_minus": [
+        -0.7335245101877109,
+        0.733509310991896
+      ]
+    },
+    {
+      "gate_model": "doubled decoherence",
+      "score_on_plus_minus": [
+        -0.6725392908255495,
+        0.6725804678509993
+      ]
+    }
+  ],
+  "final_effect": "joint ideal Z01 score on A times B=0; all trials included; leakage score 0",
+  "calibration": "joint readout errors and setting drift not modeled; these means are not sign certificates"
+}

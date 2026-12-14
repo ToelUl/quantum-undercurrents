@@ -1,0 +1,40 @@
+{
+  "source": "https://doi.org/10.1103/PhysRevX.11.021036",
+  "radial_interpolation": {
+    "near_kHz": 4.2,
+    "diagonal_kHz": 1.37,
+    "depth_kHz": 5.958284023668639,
+    "range_um": 0.8694498775713483
+  },
+  "target": {
+    "spacing_um": 0.752,
+    "radius_um": 0.4341674024305986,
+    "height_um": 0.6016,
+    "twist_deg": 20,
+    "distances_um": [
+      0.6202085155682647,
+      1.013768230172806,
+      0.8968785049876637
+    ],
+    "V_over_h_kHz": [
+      -5.264652594266406,
+      -1.6961446560772957,
+      -2.7023486717879095
+    ],
+    "V_over_t": [
+      -3.096854467215533,
+      -0.9977321506337034,
+      -1.5896168657575938
+    ],
+    "mean_V_over_h_kHz": -3.2210486407105368,
+    "hbar_over_t_us": 93.62055475993844,
+    "five_hbar_over_t_ms": 0.4681027737996922
+  },
+  "separate_lifetime_setting": {
+    "detuning_over_2pi_MHz": 30,
+    "Omega_over_2pi_MHz": 9.25,
+    "bare_lifetime_us": 30.5,
+    "half_filling_fraction": 0.3,
+    "reference_loss_lifetime_ms": 0.3849817384952521
+  }
+}

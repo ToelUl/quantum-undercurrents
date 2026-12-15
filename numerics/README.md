@@ -90,7 +90,7 @@ The replay verifies the package digests and compares the outputs of the twelve o
 
 ## Two inputs at one delay
 
-With 512 shots per input, the 96% two-sided Hoeffding half-width for the difference is 0.08741. The independent 99% calibration allowance is 0.02. Inserting the nominal difference 0.252425 into the lower confidence endpoint gives 0.14501. Under the nominal sampling model, with probability at least 95% the endpoint from repeated data is at least 0.05760. The first row of SM Table S6 uses this second guarantee for the preparation contrast in Fig. 2(b) (Sec. III B and SM S2 C). The short-time slope and the two-delay sign test have separate trial budgets. See the peak probabilities in `circuit_results.json`.
+With 512 shots per input, the 96% two-sided Hoeffding half-width for the difference is 0.08741. The independent 99% calibration allowance is 0.02. Inserting the nominal difference 0.252425 into the lower confidence endpoint gives 0.14501. Under the nominal sampling model, with probability at least 95% the endpoint from repeated data is at least 0.05760. Sec. III A reports this comparison at a single delay. Figure 2(b) shows the ideal curves. Sec. III B describes the circuit model. SM S2 C derives the bound reported in the first row of Table S6. The short-time slope and the two-delay sign test have separate trial budgets. See the peak probabilities in `circuit_results.json`.
 
 ## Calibration using three auxiliary inputs
 

@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMERICS = ROOT / "numerics"
-MANIFEST_HASH = "d2ca515b08eaa4e731dc458b21851fb50a8f1bea0b0345a1b0b95ec8ec82a82d"
+MANIFEST_HASH = "2ee3d18aa581ab69cc94236d6df8f6c50eabcce65f5757bae8a340a759871eed"
 
 
 class ReproductionTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class ReproductionTests(unittest.TestCase):
         self.assertIn(f'version: "{version}"', (ROOT / "CITATION.cff").read_text("utf-8"))
         for guide in (ROOT / "README.md", NUMERICS / "README.md"):
             text = guide.read_text("utf-8")
-            for locator in (version, "Fig. 5(a)", "Eq. (26)", "Eq. (29)", "Table S6",
+            for locator in (version, "Sec. III A", "Sec. III B", "Fig. 5(a)", "Eq. (26)", "Eq. (29)", "Table S6",
                             "Eq. (S23)", "Table S10", "Fig. S1", "table_v_low_temperature"):
                 self.assertIn(locator, text, guide.name)
         example = json.loads((NUMERICS / "example-replay-report.json").read_bytes())

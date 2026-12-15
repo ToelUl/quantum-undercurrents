@@ -1,6 +1,6 @@
 # Two-qutrit design, verification and resource assumptions
 
-This design note uses the v0.20r4 model. For the v0.29 presentation see Sec. III B, Fig. 2(b) and SM S2 C, Table S6. The preparation contrast, short-time slope and two-delay sign test have different calibration requirements.
+This design note uses the v0.20r4 model. In v0.29, Sec. III A describes the 512 trials per preparation, Fig. 2(b) shows the ideal curves, and Sec. III B describes the circuit model. See SM S2 C and Table S6 for the trial budgets. The preparation contrast, short-time slope and two-delay sign test have different calibration requirements.
 
 The deliverable concerns the effective digital Hamiltonian and ideal or modeled records. No laboratory shots were taken. Run `python -B replay.py --workdir new-replay` from this directory with NumPy and SciPy to generate the circuit results in a fresh directory. Running `circuit.py` directly writes beside the script. The output records the exact interpreter, package versions, executable source hash and all deterministic scenario settings. The nine-dimensional target is the v0.20r4 Hamiltonian on the full bipartite logical space, including its zero action off the paired span. Simulated time is in units of ħ/Δ. Dark signs use the oriented real basis x=(2,−1,0)/√5, y=v×x. The preparation, kick and measurement all use the digit map 1,2,3 (paper) to 0,1,2 (hardware).
 

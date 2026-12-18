@@ -1,19 +1,31 @@
 # Quantum Undercurrents
 
-Numerical supplement **v0.29-r5** for *Quantum Undercurrents: Hidden Schmidt Circulation in Stationary States* (manuscript v0.29, 12 December 2026 numbering), by Qian-Rui Lee and Daw-Wei Wang. The code, model inputs, synthetic count summaries and reference outputs are in [numerics/](numerics/README.md). The commands below use the repository root. If you have the standalone numerical supplement, start with its own [guide](numerics/README.md).
+Code and reference data for [*Quantum Undercurrents: Hidden Schmidt Circulation in Stationary States*](https://arxiv.org/abs/2612.28408) by Qian-Rui Lee and Daw-Wei Wang.
 
-## License and citation
+[arXiv:2612.28408v1 (PDF)](https://arxiv.org/pdf/2612.28408v1) · [Numerical supplement v0.29-r5](https://github.com/ToelUl/quantum-undercurrents/releases/tag/v0.29-r5) · [Find a calculation](#from-a-question-to-the-calculation) · [How to cite](#license-and-citation)
 
-The Python code and tests use the [MIT License](LICENSE). Copyright (c) 2026 Qian-Rui Lee
+**Can stationary states with identical marginals carry opposite currents?** [Table I](https://arxiv.org/pdf/2612.28408v1#page=7) shows what happens when three separable stationary states share both marginals, the Hamiltonian and the one-sided discord on A. The current from block 2 to block 1 is zero for one state and has opposite signs for the other two.
 
-Original documentation and licensable numerical data use [CC BY 4.0](numerics/LICENSE-DATA.md). The article, manuscript excerpts, artwork and third-party content are excluded. See the [scope and suggested credit](numerics/LICENSE-DATA.md) and [citation metadata](CITATION.cff).
+Each block is a full eigenspace of the reduced state on A. Flip the phase of block 1 and resume evolution under the original Hamiltonian. The initial slope of the block-2 population reveals the sign of the pre-flip current. [Compare the three rows](numerics/example-replay-report.json#L26-L60) without installing anything.
 
-## Replay the archived results
+## Reproduce Table I
 
-Start in the repository root with Python **3.12.13**. In a virtual environment, install NumPy and SciPy at the versions used to generate the reference data. The replay and measurement functions then run offline.
+Run these commands from the repository root in a Python **3.12.13** virtual environment.
 
 ```shell
 python -m pip install -r requirements.txt
+python -B numerics/edge_checks.py --table-i
+```
+
+For the **standalone ZIP**, follow the [setup instructions](numerics/README.md#standalone-zip) and run `python -B edge_checks.py --table-i` from the extracted directory.
+
+In `rows`, compare `J_1_from_2_over_Delta` with `level2_initial_slope_in_Delta_over_hbar`. By [Eq. (15)](https://arxiv.org/pdf/2612.28408v1#page=7), the slope is twice the current in these units. Round each column separately to match the printed table.
+
+## Replay the archived results
+
+The commands below use the repository root. For the ZIP, see the [standalone replay commands](numerics/README.md#reproduce-the-archived-numerical-records). The [numerical supplement](numerics/README.md) includes model inputs, synthetic counts and reference outputs. The replay and measurement functions run offline after installation.
+
+```shell
 python -c "from pathlib import Path; Path('results').mkdir(exist_ok=True)"
 python -B numerics/replay.py --report results/replay.json
 python -B numerics/ring-crosscheck.py --output results/gibbs.json
@@ -23,16 +35,18 @@ The replay verifies 105 file digests and recomputes 14 reference records. For th
 
 ### From a question to the calculation
 
+The references below follow the [arXiv v1 PDF](https://arxiv.org/pdf/2612.28408v1). The [Supplemental Material (SM)](https://arxiv.org/pdf/2612.28408v1#page=36) begins on page 36.
+
 | Question | Paper location | Entry point or result |
 | --- | --- | --- |
-| Can the current reverse at fixed marginals? | Secs. II–III, Table I, Appendix A 4 e | [edge_checks.py](numerics/edge_checks.py) builds the three states. Compare each current and post-flip slope in `results/replay.json` → `table_I.rows`. The optimized discord proof is in SM S5. |
-| What do 512 trials per input measure? | Sec. III A (contrast), Fig. 2(b) (ideal curves), Sec. III B (circuit model), SM S2 C and Table S6 (budget) | [circuit.py](numerics/circuit.py) models the one-delay preparation contrast. [check_certificate.py](numerics/check_certificate.py) tests the separate two-delay sign calibration. |
-| Which current does the ring model resolve? | Eqs. (3), (22), Fig. 3, Tables II–III, SM Table S2 | [a1_common.py](numerics/support/statistics/generators/a1_common.py) groups complete blocks. [a1_readout.py](numerics/support/statistics/generators/a1_readout.py) evaluates fixed momentum edges. |
-| How does breaking a mirror change the current? | Fig. 4, Fig. 5(a), Eq. (26), Appendix D 1 | [geometry_check.py](numerics/geometry_check.py) evaluates the twisted geometry. [linresp_check.py](numerics/linresp_check.py) compares both response terms with a finite difference. |
-| What can a position image tell us? | Sec. V, Eq. (29), Appendix D 5, SM S2 E–F | [triangle_check.py](numerics/triangle_check.py) computes the displacement scores. [ring-crosscheck.py](numerics/ring-crosscheck.py) gives five Gibbs cases in `results/gibbs.json`. |
-| When do two momenta share one block? | Secs. IV C and V, SM Table S4 and S2 H | [block_labels.py](numerics/block_labels.py) assigns the modes at [11 parameter points](numerics/block-labels.json). See `momentum_block_labels.cases_verified` in the replay. |
-| Can entanglement survive at zero block current? | SM S4 A–B, Eq. (S23), Table S10, Fig. S1 | Compare `witness` and `negativity` in [a1_common.py](numerics/support/statistics/generators/a1_common.py). The case key `table_v_low_temperature` identifies the Gibbs row of SM Table S10. |
-| How many independent measurements are needed? | SM S2 G–I, Tables S7–S9 | [regenerate.py](numerics/support/regenerate.py) runs the witness and signed-current simulations. The marginal-gap test uses independent momentum data. |
+| Can the current reverse at fixed marginals? | Secs. II–III, [Table I and Eq. (15)](https://arxiv.org/pdf/2612.28408v1#page=7), Appendix A 4 e | [edge_checks.py](numerics/edge_checks.py) builds the three states. Compare each current and post-flip slope in `results/replay.json` → `table_I.rows`. The optimized discord proof is in SM S5. |
+| What do 512 trials per input measure? | Sec. III A (contrast), Fig. 2(b) (ideal curves), Sec. III B (circuit model), SM S2 C and [Table S6](https://arxiv.org/pdf/2612.28408v1#page=44) (budget) | [circuit.py](numerics/circuit.py) models the one-delay preparation contrast. [check_certificate.py](numerics/check_certificate.py) tests the separate two-delay sign calibration. |
+| Which current does the ring model resolve? | Eqs. (3), (22), [Fig. 3](https://arxiv.org/pdf/2612.28408v1#page=11), Tables II–III, SM Table S2 | [a1_common.py](numerics/support/statistics/generators/a1_common.py) groups complete blocks. [a1_readout.py](numerics/support/statistics/generators/a1_readout.py) evaluates fixed momentum edges. |
+| How does breaking a mirror change the current? | Fig. 4, [Fig. 5(a)](https://arxiv.org/pdf/2612.28408v1#page=16), Eq. (26), Appendix D 1 | [geometry_check.py](numerics/geometry_check.py) evaluates the twisted geometry. [linresp_check.py](numerics/linresp_check.py) compares both response terms with a finite difference. |
+| What can a position image tell us? | Sec. V, [Eq. (29)](https://arxiv.org/pdf/2612.28408v1#page=18), Appendix D 5, SM S2 E–F | [triangle_check.py](numerics/triangle_check.py) computes the displacement scores. [Compare the first two cases](numerics/triangle-results.json#L8-L102) to see how similar momentum circulations can give different block currents. [ring-crosscheck.py](numerics/ring-crosscheck.py) gives five Gibbs cases in `results/gibbs.json`. |
+| When do two momenta share one block? | Secs. IV C and V, SM [Table S4](https://arxiv.org/pdf/2612.28408v1#page=40) and S2 H | [block_labels.py](numerics/block_labels.py) assigns the modes at [11 parameter points](numerics/block-labels.json). See `momentum_block_labels.cases_verified` in the replay. |
+| Can entanglement survive at zero block current? | SM S4 A–B, Eq. (S23), [Table S10 and Fig. S1](https://arxiv.org/pdf/2612.28408v1#page=55) | Compare `witness` and `negativity` in [a1_common.py](numerics/support/statistics/generators/a1_common.py). The case key `table_v_low_temperature` identifies the Gibbs row of SM Table S10. |
+| How many independent measurements are needed? | SM S2 G–I, [Table S7](https://arxiv.org/pdf/2612.28408v1#page=50) and [Tables S8–S9](https://arxiv.org/pdf/2612.28408v1#page=52) | [regenerate.py](numerics/support/regenerate.py) runs the witness and signed-current simulations. The marginal-gap test uses independent momentum data. |
 
 ## Regenerate seed 0
 
@@ -82,4 +96,31 @@ The positive orientation is `k1 -> k0 -> k2 -> k1`. In this zero-flux example tw
 
 `python -B -m unittest discover -s tests -v` checks the [supplement manifest](numerics/manifest-sha256.json), replay, Gibbs cross-check and both measurement imports. Run the separate seed-0 commands above to test fresh sampling.
 
-The standalone `Quantum-Undercurrents-numerics-v029-r5.zip` contains the 106 files in `numerics/`, including the manifest. Compare the ZIP’s SHA-256 with the separate `.sha256` file before extraction. On Windows use `Get-FileHash -Algorithm SHA256 Quantum-Undercurrents-numerics-v029-r5.zip`. On Linux use `sha256sum -c Quantum-Undercurrents-numerics-v029-r5.zip.sha256`. GitHub’s automatic source archives contain the full repository and have different checksums.
+The [standalone ZIP](https://github.com/ToelUl/quantum-undercurrents/releases/tag/v0.29-r5) `Quantum-Undercurrents-numerics-v029-r5.zip` contains the 106 files in `numerics/`, including the manifest. Compare the ZIP’s SHA-256 with the separate `.sha256` file before extraction. On Windows use `Get-FileHash -Algorithm SHA256 Quantum-Undercurrents-numerics-v029-r5.zip`. On Linux use `sha256sum -c Quantum-Undercurrents-numerics-v029-r5.zip.sha256`. GitHub’s automatic source archives contain the full repository and have different checksums.
+
+## License and citation
+
+For the physics, cite Qian-Rui Lee and Daw-Wei Wang, [*Quantum Undercurrents: Hidden Schmidt Circulation in Stationary States*](https://arxiv.org/abs/2612.28408), arXiv:2612.28408 [quant-ph] (2026).
+
+<details>
+<summary>BibTeX for the preprint</summary>
+
+```bibtex
+@misc{LeeWang2026QuantumUndercurrents,
+  author        = {Lee, Qian-Rui and Wang, Daw-Wei},
+  title         = {{Quantum Undercurrents: Hidden Schmidt Circulation in Stationary States}},
+  year          = {2026},
+  eprint        = {2612.28408},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.28408}
+}
+```
+
+</details>
+
+If you use the code or data, please also cite Qian-Rui Lee and Daw-Wei Wang, [*Quantum Undercurrents: Numerical Supplement*, v0.29-r5](https://github.com/ToelUl/quantum-undercurrents/releases/tag/v0.29-r5). [CITATION.cff](CITATION.cff) contains the software citation.
+
+The Python code and tests use the [MIT License](LICENSE). Copyright (c) 2026 Qian-Rui Lee
+
+Original documentation and licensable numerical data use [CC BY 4.0](numerics/LICENSE-DATA.md). The article, its Supplemental Material, manuscript excerpts, artwork and third-party content are excluded. See the [license scope and suggested credit](numerics/LICENSE-DATA.md).
